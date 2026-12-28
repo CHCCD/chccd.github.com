@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>一起討論｜換頁轉場示範</title>
+<script>try{if(sessionStorage.getItem('slow'))document.documentElement.classList.add('slow')}catch{}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="transition.css?v=5e67dd96">
+</head>
+<body>
+<main class="wrap">
+<div class="bar"><a href="transition-list.html">回列表</a><label><input type="checkbox" id="slow"> 慢動作</label></div>
+<div class="item">
+<img src="../images/n08.jpg" width="800" height="500" alt="兩位同事一起看平板" style="view-transition-name: photo-3">
+<div><h1>一起討論</h1><p>把做到一半的畫面拿給別人看，問題會更早發現。</p></div>
+</div>
+</main>
+<script>(()=>{const b=document.querySelector('#slow'),h=document.documentElement;b.checked=h.classList.contains('slow');b.addEventListener('change',()=>{h.classList.toggle('slow',b.checked);try{b.checked?sessionStorage.setItem('slow','1'):sessionStorage.removeItem('slow')}catch{}})})()</script>
+</body>
+</html>

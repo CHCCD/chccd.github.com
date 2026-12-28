@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卡片對齊範例：標題、說明、按鈕都在同一條線｜文網</title>
+<meta name="description" content="標題有長有短，卡片裡的說明和按鈕就高低不齊。這個範例用 CSS subgrid 讓整排卡片的每一段都對齊，附 HTML、CSS 原始碼、缺少欄位時的處理，以及和 flex 做法的比較。">
+<link rel="canonical" href="https://chccd.github.io/example_subgrid_card.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="卡片對齊範例：標題、說明、按鈕都在同一條線｜文網">
+<meta property="og:description" content="標題有長有短，卡片裡的說明和按鈕就高低不齊。這個範例用 CSS subgrid 讓整排卡片的每一段都對齊，附 HTML、CSS 原始碼、缺少欄位時的處理，以及和 flex 做法的比較。">
+<meta property="og:url" content="https://chccd.github.io/example_subgrid_card.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=ba7c1f50">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "卡片裡的標題和按鈕，怎麼對齊", "description": "標題有長有短，卡片裡的說明和按鈕就高低不齊。這個範例用 CSS subgrid 讓整排卡片的每一段都對齊，附 HTML、CSS 原始碼、缺少欄位時的處理，以及和 flex 做法的比較。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_subgrid_card.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "卡片的標題和按鈕對齊", "item": "https://chccd.github.io/example_subgrid_card.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 卡片對齊</nav>
+<h1 class="phrase">卡片裡的標題和按鈕，<wbr>怎麼對齊</h1>
+<p>三張卡片的標題和說明長度都不一樣。切換下面的按鈕，看同一排的每一段有沒有對齊。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="卡片的標題和按鈕對齊示範" class="tall" style="--mh:720px" height="400" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 32px 20px;
+}
+.card {
+  display: grid;
+  grid-row: span 4; /* 卡片裡有四段，就占四列 */
+  grid-template-rows: auto 1fr auto auto; /* 舊瀏覽器：至少按鈕會靠下 */
+  grid-template-rows: subgrid; /* 用外層的列，整排一起對齊 */
+  gap: 10px;
+  padding: 24px;
+}
+.card a { grid-row: 4; } /* 少了尺寸，按鈕也留在最下面 */
+&lt;/style&gt;&lt;style&gt;body{background:#dfe9e4}.cards{--rows:subgrid}.card{grid-template-rows:var(--rows);align-content:start;background:#fff}.card&gt;*{margin:0}.card h2{font-size:25px;font-weight:900;line-height:1.4;padding-bottom:10px;border-bottom:3px solid #17c489}.card p{font-size:17px}.card strong{font-size:17px;color:#b8371a}.card a{display:block;padding:11px 16px;text-align:center;font-weight:700;color:#fff;background:#007a4f;text-decoration:none}.card a:hover{background:#005c3b}@media(max-width:560px){body{padding:12px}.cards{grid-template-columns:1fr 1fr;gap:16px 8px}.card{padding:14px}.card h2{font-size:19px}.card p,.card strong{font-size:15px}.card a{padding:11px 4px;font-size:15px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;cards&quot;&gt;
+  &lt;article class=&quot;card&quot;&gt;
+    &lt;h2&gt;木頭書桌&lt;/h2&gt;
+    &lt;p&gt;桌面夠寬，放得下螢幕和筆記本。&lt;/p&gt;
+    &lt;strong&gt;寬 120 公分&lt;/strong&gt;
+    &lt;a href=&quot;#&quot;&gt;看商品&lt;/a&gt;
+  &lt;/article&gt;
+  &lt;article class=&quot;card&quot;&gt;
+    &lt;h2&gt;可以調整高度的站立書桌&lt;/h2&gt;
+    &lt;p&gt;坐著或站著都能用。桌板後面有收線槽，電線不會垂下來，移動高度時也不會被扯到。&lt;/p&gt;
+    &lt;strong&gt;寬 140 公分&lt;/strong&gt;
+    &lt;a href=&quot;#&quot;&gt;看商品&lt;/a&gt;
+  &lt;/article&gt;
+  &lt;article class=&quot;card&quot;&gt;
+    &lt;h2&gt;桌上檯燈&lt;/h2&gt;
+    &lt;p&gt;燈臂可以轉向，看書和打字都照得到。&lt;/p&gt;
+    &lt;strong&gt;高 45 公分&lt;/strong&gt;
+    &lt;a href=&quot;#&quot;&gt;看商品&lt;/a&gt;
+  &lt;/article&gt;
+&lt;/div&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+<div class="ctls" data-sel=".cards" data-prop="--rows" data-unit="" data-start="subgrid"><div class="pick" role="group" aria-label="卡片對齊方式"><button type="button" data-v="subgrid" aria-pressed="true">對齊</button><button type="button" data-v="none" aria-pressed="false">不對齊</button></div></div>
+<p class="tip">為了看出差別，手機上的示範固定排兩欄。</p>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;div class="cards"&gt;
+  &lt;article class="card"&gt;
+    &lt;h2&gt;木頭書桌&lt;/h2&gt;
+    &lt;p&gt;桌面夠寬，放得下螢幕和筆記本。&lt;/p&gt;
+    &lt;strong&gt;寬 120 公分&lt;/strong&gt;
+    &lt;a href="#"&gt;看商品&lt;/a&gt;
+  &lt;/article&gt;
+  &lt;article class="card"&gt;
+    &lt;h2&gt;可以調整高度的站立書桌&lt;/h2&gt;
+    &lt;p&gt;坐著或站著都能用。桌板後面有收線槽，電線不會垂下來，移動高度時也不會被扯到。&lt;/p&gt;
+    &lt;strong&gt;寬 140 公分&lt;/strong&gt;
+    &lt;a href="#"&gt;看商品&lt;/a&gt;
+  &lt;/article&gt;
+  &lt;article class="card"&gt;
+    &lt;h2&gt;桌上檯燈&lt;/h2&gt;
+    &lt;p&gt;燈臂可以轉向，看書和打字都照得到。&lt;/p&gt;
+    &lt;strong&gt;高 45 公分&lt;/strong&gt;
+    &lt;a href="#"&gt;看商品&lt;/a&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 32px 20px;
+}
+.card {
+  display: grid;
+  grid-row: span 4; /* 卡片裡有四段，就占四列 */
+  grid-template-rows: auto 1fr auto auto; /* 舊瀏覽器：至少按鈕會靠下 */
+  grid-template-rows: subgrid; /* 用外層的列，整排一起對齊 */
+  gap: 10px;
+  padding: 24px;
+}
+.card a { grid-row: 4; } /* 少了尺寸，按鈕也留在最下面 */</code></pre>
+<p class="note">示範另外加了字型、顏色、留白和對齊開關，手機上固定排兩欄。這個範例不需要 JavaScript。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>讓卡片共用同一組列</h3><p>一般的卡片各排各的，彼此不知道對方多高。寫了 subgrid，標題列的高度就由同一排最長的標題決定。</p><code>grid-template-rows: subgrid;</code></div>
+<div><h3>有幾段，就占幾列</h3><p>卡片裡有標題、說明、尺寸、按鈕四段，所以寫 span 4。少寫一列，最後兩段就會擠在同一格裡疊在一起。</p><code>grid-row: span 4;</code></div>
+<div><h3>最常卡住的地方</h3><p>其中一張卡片少了尺寸，按鈕就會往上補位，又對不齊了。直接指定按鈕在第幾列，就不怕資料有缺。</p><code>.card a { grid-row: 4; }</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">做法比較</h2>
+<div class="prose">
+<h3 id="compare">三種對齊方法怎麼選</h3>
+<div class="tw"><table>
+<thead><tr><th>做法</th><th>標題</th><th>說明</th><th>按鈕</th><th>適合</th></tr></thead>
+<tbody>
+<tr><td>flex，按鈕加 margin-top: auto</td><td>沒對齊</td><td>沒對齊</td><td>對齊</td><td>只在意按鈕</td></tr>
+<tr><td>固定標題高度</td><td>對齊</td><td>對齊</td><td>看情況</td><td>不建議，字一多就被切掉</td></tr>
+<tr><td>subgrid</td><td>對齊</td><td>對齊</td><td>對齊</td><td>整排都要整齊</td></tr>
+</tbody>
+</table></div>
+<p>只要按鈕靠下的話，flex 就夠用，不用特地改成 subgrid。</p>
+<h3 id="where">最常用到的地方</h3>
+<ul>
+<li>商品列表：商品名稱、規格、價格、購物車按鈕。</li>
+<li>方案比較：方案名稱、價格、包含的項目、選擇按鈕。</li>
+<li>服務項目、團隊介紹、文章列表。</li>
+</ul>
+<h3 id="count">後台會增減欄位怎麼辦</h3>
+<p>subgrid 的列數是固定的，不會自己增加。後台可能多出一個「促銷標籤」時，先把它算進去，例如改成 span 5，再用 grid-row 指定每一段的位置。沒有標籤的卡片，那一列會是空的。</p>
+<p>整排都沒有標籤時，那一列的高度是 0，但前後的間距還在。間距不要設太大，看起來就不明顯。</p>
+<h3 id="gap">卡片裡的間距可以自己設</h3>
+<p>卡片會沿用外層的 gap。範例的外層上下間距是 32px，直接用在卡片裡太鬆，所以在 .card 另外寫 gap: 10px。</p>
+<h3 id="title">標題差太多，先改文字</h3>
+<p>一張卡片的標題只有四個字，另一張有三行，對齊之後短的那張會空一大塊。這時候改短標題，比調整程式有效。建議同一排的標題相差不超過一行。</p>
+<h3 id="mobile">手機排成一欄時</h3>
+<p>一排只有一張卡片，就沒有對齊的問題，每一段會回到自己需要的高度。同一段程式碼不用另外改。</p>
+<h3 id="related">相關範例</h3>
+<ul>
+<li><a href="example_auto_grid.html">不寫斷點的格線版面</a>：一排幾張由寬度決定，就是這裡用的外層寫法。</li>
+<li><a href="example_container_card.html">放哪裡都好看的卡片</a>：卡片依照自己的寬度換排法。</li>
+</ul>
+<h3 id="source">參考資料</h3>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Subgrid" target="_blank" rel="noopener noreferrer nofollow">MDN：Subgrid</a></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>117+</b></li><li>Edge<b>117+</b></li><li>Safari<b>16+</b></li><li>Firefox<b>71+</b></li></ul>
+<p>更舊的瀏覽器不認得 subgrid，會用前一行的設定。標題和說明不會對齊，但按鈕還是整齊地排在最下面。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_auto_textarea.html" style="grid-column:span 3">會跟著內容長高的留言框</a>
+<a class="tile s" href="example_view_transition.html" style="grid-column:span 2">換頁時照片滑到定位</a>
+<a class="tile r" href="example_scroll_reveal.html" style="grid-column:span 1">捲動時淡入</a>
+<a class="tile n" href="example_dark_mode.html" style="grid-column:2 / span 2">深色模式切換不閃白</a>
+<a class="tile gd" href="example_popover_tip.html" style="grid-column:span 3">點問號跳出提示泡泡</a>
+<a class="tile r" href="example_fluid_type.html" style="grid-column:span 2">字級縮放計算器</a>
+<a class="tile s" href="example_mixed_spacing.html" style="grid-column:span 2">中英文混排的間距和標點</a>
+<a class="tile g full" href="example_tabs.html" style="grid-column:span 2">手機也好用的頁籤</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
-<link rel="stylesheet" href="css/site.css?v=4d9c3f67">
+<link rel="stylesheet" href="css/site.css?v=ba7c1f50">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "文網前端實作範例庫", "url": "https://chccd.github.io/", "inLanguage": "zh-Hant-TW", "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "會自己收合的 RWD 選單", "url": "https://chccd.github.io/example_rwd_menu.html"}, {"@type": "ListItem", "position": 2, "name": "邊打邊檢查的表單", "url": "https://chccd.github.io/example_form_validation.html"}, {"@type": "ListItem", "position": 3, "name": "一條曲線決定動畫手感", "url": "https://chccd.github.io/example_css_easing.html"}, {"@type": "ListItem", "position": 4, "name": "不寫斷點的格線版面", "url": "https://chccd.github.io/example_auto_grid.html"}, {"@type": "ListItem", "position": 5, "name": "圖片前後對照", "url": "https://chccd.github.io/example_image_compare.html"}, {"@type": "ListItem", "position": 6, "name": "閱讀進度條", "url": "https://chccd.github.io/example_reading_progress.html"}]}</script>
 </head>
@@ -218,6 +218,27 @@
 </div>
 <div><h3><a href="example_popover_tip.html">點問號跳出提示泡泡</a></h3><code class="live">&lt;button popovertarget="tip"&gt;</code></div>
 </article>
+<article class="ex w4" id="ex-align" data-cat="lay">
+<div class="stage pale">
+<div class="aln"><div><strong>木頭書桌</strong><p>放得下螢幕和筆記本。</p><span>看商品</span></div><div><strong>可以調整高度的站立書桌</strong><p>坐著或站著都能用，後面有收線槽，電線不會垂下來。</p><span>看商品</span></div></div>
+<label class="chk"><input type="checkbox" checked> 用 subgrid 對齊每一段</label>
+</div>
+<div><h3><a href="example_subgrid_card.html">卡片的標題和按鈕對齊</a></h3><code class="live">grid-template-rows: subgrid;</code></div>
+</article>
+<article class="ex w4" id="ex-area" data-cat="ui">
+<div class="stage n">
+<div class="gro"><label for="demo-area">多打幾行，框會長高</label><textarea id="demo-area" rows="2" placeholder="在這裡打字"></textarea></div>
+<button class="rvl-b" type="button">再加一行</button>
+</div>
+<div><h3><a href="example_auto_textarea.html">會跟著內容長高的留言框</a></h3><code class="live">field-sizing: content;</code></div>
+</article>
+<article class="ex w4" id="ex-page" data-cat="mov">
+<div class="stage g">
+<div class="pgs"><div class="pgs-l"><button type="button" aria-label="放大：在木桌上使用筆電"><img src="images/n01.jpg" width="800" height="500" alt="" loading="lazy"></button><button type="button" aria-label="放大：在空白筆記本上寫字"><img src="images/n05.jpg" width="800" height="500" alt="" loading="lazy"></button><button type="button" aria-label="放大：木桌上的手機、繪圖板和咖啡"><img src="images/n06.jpg" width="800" height="500" alt="" loading="lazy"></button><button type="button" aria-label="放大：兩位同事一起看平板"><img src="images/n08.jpg" width="800" height="500" alt="" loading="lazy"></button></div><div class="pgs-d" hidden><img src="images/n01.jpg" width="800" height="500" alt="" loading="lazy"><button class="rvl-b" type="button">回列表</button></div></div>
+<p class="tbs-t">點一張照片，看它怎麼滑到定位。</p>
+</div>
+<div><h3><a href="example_view_transition.html">換頁時照片滑到定位</a></h3><code class="live">view-transition-name: photo;</code></div>
+</article>
 </div>
 </section>
 
@@ -255,6 +276,6 @@
 <p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
 </footer>
 <script src="js/site.js?v=650cb4f4"></script>
-<script src="js/home.js?v=2407b7d5"></script>
+<script src="js/home.js?v=93705511"></script>
 </body>
 </html>

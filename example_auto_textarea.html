@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自動長高的留言框：一行 CSS，附舊瀏覽器寫法｜文網</title>
+<meta name="description" content="打字打到第四行，留言框就自己長高，不用在小框裡捲來捲去。用 CSS field-sizing 一行完成，並附上舊瀏覽器用的 JavaScript。可以直接試打，也能複製完整原始碼。">
+<link rel="canonical" href="https://chccd.github.io/example_auto_textarea.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="自動長高的留言框：一行 CSS，附舊瀏覽器寫法｜文網">
+<meta property="og:description" content="打字打到第四行，留言框就自己長高，不用在小框裡捲來捲去。用 CSS field-sizing 一行完成，並附上舊瀏覽器用的 JavaScript。可以直接試打，也能複製完整原始碼。">
+<meta property="og:url" content="https://chccd.github.io/example_auto_textarea.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=ba7c1f50">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "會跟著內容長高的留言框", "description": "打字打到第四行，留言框就自己長高，不用在小框裡捲來捲去。用 CSS field-sizing 一行完成，並附上舊瀏覽器用的 JavaScript。可以直接試打，也能複製完整原始碼。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_auto_textarea.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "會跟著內容長高的留言框", "item": "https://chccd.github.io/example_auto_textarea.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 留言框</nav>
+<h1 class="phrase">會跟著內容<wbr>長高的留言框</h1>
+<p>在框裡多打幾行，或按「填入長一點的內容」，看留言框怎麼跟著長高。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="會跟著內容長高的留言框示範" class="tall" style="--mh:640px" height="540" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+textarea {
+  field-sizing: content; /* 高度跟著內容 */
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(3lh + 30px);  /* 一開始三行高，30px 是上下內距加邊框 */
+  max-height: calc(12lh + 30px); /* 超過十二行，才在框裡捲動 */
+  padding: 12px 14px;
+  border: 3px solid #101010;
+  font: inherit;
+  resize: none;
+}
+&lt;/style&gt;&lt;style&gt;body{background:#dfe9e4}.ask{max-width:640px;margin:0 auto;padding:26px 28px;background:#fff}.ask label{display:block;margin-bottom:8px;font-size:19px;font-weight:900}textarea{display:block;margin-bottom:14px;font-size:18px;line-height:1.7;color:#101010;background:#fff;border-radius:0}textarea::placeholder{color:#5b6964}.ask button{min-height:50px;padding:0 24px;font:inherit;font-weight:700;color:#fff;background:#007a4f;border:0;cursor:pointer}.ask button.fill{color:#101010;background:#e9f0ed}.ask p{min-height:1.7em;margin:10px 0 0}@media(max-width:560px){body{padding:12px}.ask{padding:18px}.ask button{padding:0 16px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;form class=&quot;ask&quot;&gt;&lt;label for=&quot;message&quot;&gt;想詢問的內容&lt;/label&gt;
+&lt;textarea id=&quot;message&quot; name=&quot;message&quot; rows=&quot;3&quot; maxlength=&quot;1000&quot; placeholder=&quot;例如：想改版公司網站，希望手機上更好操作&quot;&gt;&lt;/textarea&gt;
+&lt;button&gt;送出&lt;/button&gt; &lt;button type=&quot;button&quot; class=&quot;fill&quot;&gt;填入長一點的內容&lt;/button&gt;&lt;p role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;script&gt;
+// 只有不支援 field-sizing 的瀏覽器才需要這一段
+const box = document.querySelector(&#x27;#message&#x27;);
+
+if (!CSS.supports(&#x27;field-sizing&#x27;, &#x27;content&#x27;)) {
+  const grow = () =&gt; {
+    const y = scrollY;
+    const border = box.offsetHeight - box.clientHeight;
+    box.style.height = &#x27;auto&#x27;; // 先縮回去，刪字時才會變矮
+    box.style.height = box.scrollHeight + border + &#x27;px&#x27;;
+    scrollTo(scrollX, y); // 避免整頁跳一下
+  };
+  box.addEventListener(&#x27;input&#x27;, grow);
+  addEventListener(&#x27;resize&#x27;, grow);
+  grow();
+}
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});(()=&gt;{const b=document.querySelector(&#x27;#message&#x27;),f=document.querySelector(&#x27;.fill&#x27;),p=document.querySelector(&#x27;.ask p&#x27;);f.onclick=()=&gt;{b.value=b.value?&#x27;&#x27;:&#x27;你好，我想詢問網站改版。目前的網站用了很多年，手機上字很小，選單也不好點。\n\n希望保留原本的文章，另外增加線上預約。\n\n想先了解大概的流程、需要準備哪些資料，以及大約要多久。謝謝！&#x27;;f.textContent=b.value?&#x27;清空&#x27;:&#x27;填入長一點的內容&#x27;;b.dispatchEvent(new Event(&#x27;input&#x27;,{bubbles:true}))};document.querySelector(&#x27;.ask&#x27;).onsubmit=e=&gt;{e.preventDefault();p.textContent=&#x27;這是示範，不會真的送出。&#x27;}})();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+<div class="ctls" data-sel="#message" data-prop="field-sizing" data-unit="" data-start="content"><div class="pick" role="group" aria-label="留言框高度"><button type="button" data-v="content" aria-pressed="true">自動長高</button><button type="button" data-v="fixed" aria-pressed="false">固定高度</button></div></div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;form class="ask"&gt;
+  &lt;label for="message"&gt;想詢問的內容&lt;/label&gt;
+  &lt;textarea id="message" name="message" rows="3" maxlength="1000"
+    placeholder="例如：想改版公司網站，希望手機上更好操作"&gt;&lt;/textarea&gt;
+  &lt;button&gt;送出&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>textarea {
+  field-sizing: content; /* 高度跟著內容 */
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(3lh + 30px);  /* 一開始三行高，30px 是上下內距加邊框 */
+  max-height: calc(12lh + 30px); /* 超過十二行，才在框裡捲動 */
+  padding: 12px 14px;
+  border: 3px solid #101010;
+  font: inherit;
+  resize: none;
+}</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>// 只有不支援 field-sizing 的瀏覽器才需要這一段
+const box = document.querySelector('#message');
+
+if (!CSS.supports('field-sizing', 'content')) {
+  const grow = () =&gt; {
+    const y = scrollY;
+    const border = box.offsetHeight - box.clientHeight;
+    box.style.height = 'auto'; // 先縮回去，刪字時才會變矮
+    box.style.height = box.scrollHeight + border + 'px';
+    scrollTo(scrollX, y); // 避免整頁跳一下
+  };
+  box.addEventListener('input', grow);
+  addEventListener('resize', grow);
+  grow();
+}</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>一行 CSS 就會長高</h3><p>field-sizing: content 讓框的大小跟著內容走。打字、貼上、刪字，高度都會馬上跟著變，不必寫程式計算。</p><code>field-sizing: content;</code></div>
+<div><h3>一定要設上下限</h3><p>沒有下限，空的留言框只剩一行高，看起來像姓名欄位。沒有上限，貼一篇長文會把送出按鈕推到很遠。</p><code>min-height: calc(3lh + 30px);</code></div>
+<div><h3>最常卡住的地方</h3><p>用 JavaScript 做的時候，忘了先把高度縮回去。結果只會長高，刪掉文字也不會變矮。</p><code>box.style.height = &#x27;auto&#x27;;</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">表單細節</h2>
+<div class="prose">
+<h3 id="old">CSS 和 JavaScript 的結果一樣嗎</h3>
+<p>我們在 Chrome 用 300px 寬的留言框各填 0、60、100、400 個字，兩種做法量到的高度完全相同。所以支援的瀏覽器用 CSS，其他的用 JavaScript，使用者看不出差別。</p>
+<p>兩個都不支援也沒關係，留言框會維持 rows="3" 的高度，在框裡捲動，照樣可以填寫和送出。</p>
+<h3 id="lh">lh 是什麼</h3>
+<p>1lh 就是一行文字的高度。用它來設定「三行高」「十二行高」，之後改了字級或行高，不必重新計算。因為範例用了 border-box，還要加上上下內距和邊框，12 + 12 + 3 + 3 剛好是 30px。</p>
+<h3 id="others">其他欄位也能用嗎</h3>
+<div class="tw"><table>
+<thead><tr><th>欄位</th><th>加上 field-sizing 之後</th><th>建議</th></tr></thead>
+<tbody>
+<tr><td>多行輸入（textarea）</td><td>高度跟著內容</td><td>最適合</td></tr>
+<tr><td>下拉選單（select）</td><td>寬度跟著目前選到的項目</td><td>適合放在工具列，選項長短差很多時</td></tr>
+<tr><td>單行輸入（input）</td><td>寬度跟著打的字</td><td>一般表單不要用，欄位會長短不一</td></tr>
+</tbody>
+</table></div>
+<p>單行輸入如果沒有設 min-width，空的時候只剩游標那麼寬，幾乎看不到。</p>
+<h3 id="size">留言框一開始要多高</h3>
+<ul>
+<li><strong>備註、短留言：</strong>兩到三行。</li>
+<li><strong>詢問表單：</strong>三到五行。框的大小會暗示對方該寫多少，太小的框容易只收到一句話。</li>
+<li><strong>文章、履歷自傳：</strong>八行以上，上限也要放寬。</li>
+</ul>
+<h3 id="form">順便檢查這幾件事</h3>
+<ul>
+<li>欄位名稱要用 label 寫在框外面。placeholder 一打字就消失，不能取代名稱。</li>
+<li>字級至少 16px。比 16px 小時，iPhone 點進欄位會自動放大整個畫面。</li>
+<li>有字數限制就先寫出來，不要等送出才說太長。</li>
+<li>送出按鈕放在留言框下面，框長高時按鈕會跟著往下，不會被蓋住。</li>
+</ul>
+<h3 id="related">相關範例</h3>
+<ul>
+<li><a href="example_form_validation.html">邊打邊檢查的表單</a>：格式不對時馬上提醒。</li>
+</ul>
+<h3 id="source">參考資料</h3>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/field-sizing" target="_blank" rel="noopener noreferrer nofollow">MDN：field-sizing</a></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>123+</b></li><li>Edge<b>123+</b></li><li>Safari<b>26.2+</b></li><li>Firefox<b>152+</b></li></ul>
+<p>這裡列的是 field-sizing 的版本。更舊的瀏覽器會改用範例裡的 JavaScript，一樣會長高。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_view_transition.html" style="grid-column:span 3">換頁時照片滑到定位</a>
+<a class="tile s" href="example_mixed_spacing.html" style="grid-column:span 2">中英文混排的間距和標點</a>
+<a class="tile r" href="example_scroll_reveal.html" style="grid-column:span 1">捲動時淡入</a>
+<a class="tile n" href="example_popover_tip.html" style="grid-column:2 / span 2">點問號跳出提示泡泡</a>
+<a class="tile gd" href="example_fluid_type.html" style="grid-column:span 3">字級縮放計算器</a>
+<a class="tile r" href="example_dark_mode.html" style="grid-column:span 2">深色模式切換不閃白</a>
+<a class="tile s" href="example_tabs.html" style="grid-column:span 2">手機也好用的頁籤</a>
+<a class="tile g full" href="example_scroll_snap_carousel.html" style="grid-column:span 2">不裝套件的圖片輪播</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>

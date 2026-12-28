@@ -202,6 +202,29 @@
     e.preventDefault(); const n = (to + tabs.length) % tabs.length; pickTab(n); tabs[n].focus({ preventScroll: true });
   });
 
+  $('#ex-align .chk input').addEventListener('change', (e) => { $('#ex-align .aln').classList.toggle('off', !e.target.checked); live('ex-align', 'grid-template-rows: ' + (e.target.checked ? 'subgrid' : 'none') + ';'); });
+
+  const area = $('#demo-area'), addL = $('#ex-area .rvl-b'), lines = ['你好，我想詢問網站改版。', '目前手機上的字很小。', '希望保留原本的文章。', '想先了解流程和時間。', '謝謝！'];
+  const growA = () => {
+    if (!CSS.supports('field-sizing', 'content')) { const b = area.offsetHeight - area.clientHeight; area.style.height = 'auto'; area.style.height = area.scrollHeight + b + 'px'; }
+    live('ex-area', 'field-sizing: content; /* 高 ' + area.offsetHeight + 'px */');
+  };
+  let lineN = 0;
+  area.addEventListener('input', growA);
+  addL.addEventListener('click', () => { if (lineN === lines.length) { area.value = ''; lineN = 0; } else area.value += (area.value ? '\n' : '') + lines[lineN++]; addL.textContent = lineN === lines.length ? '清空' : '再加一行'; growA(); });
+
+  const pgL = $('#ex-page .pgs-l'), pgD = $('#ex-page .pgs-d'), pgI = $('img', pgD), pgB = $$('button', pgL); let pgAt = 0;
+  // 名字只在切換的時候掛上，平常不留著
+  const swap = (from, to, run) => {
+    if (!document.startViewTransition || mq.matches) { run(); return; }
+    from.style.viewTransitionName = 'home-photo';
+    const t = document.startViewTransition(() => { from.style.viewTransitionName = ''; run(); to.style.viewTransitionName = 'home-photo'; });
+    t.ready.catch(() => {}); // 連點太快時，前一次會取消
+    t.finished.finally(() => { to.style.viewTransitionName = ''; });
+  };
+  pgB.forEach((b, i) => b.addEventListener('click', () => { pgAt = i; const m = $('img', b); swap(m, pgI, () => { pgI.src = m.src; pgI.alt = b.getAttribute('aria-label').slice(3); pgL.hidden = true; pgD.hidden = false; $('button', pgD).focus({ preventScroll: true }); }); live('ex-page', 'view-transition-name: photo-' + (i + 1) + ';'); }));
+  $('button', pgD).addEventListener('click', () => swap(pgI, $('img', pgB[pgAt]), () => { pgD.hidden = true; pgL.hidden = false; pgB[pgAt].focus({ preventScroll: true }); }));
+
   /* ---------- 分類 ---------- */
   const cbar = $('.cats'), cbs = $$('button', cbar), exs = $('.exs'), cards = $$('.ex', exs), cs = $('[role=status]', cbar);
   const only = (c, quiet) => {
