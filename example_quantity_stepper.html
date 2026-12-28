@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>數量加減按鈕範例：限制庫存，也能直接打字｜文網</title>
+<meta name="description" content="購物車的數量加減按鈕，可以按、可以打字，不會低於 1 或超過庫存，並即時更新小計。滑鼠滾輪不會誤改數量。附 HTML、CSS、JavaScript 原始碼和購物車設計建議。">
+<link rel="canonical" href="https://chccd.github.io/example_quantity_stepper.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="數量加減按鈕範例：限制庫存，也能直接打字｜文網">
+<meta property="og:description" content="購物車的數量加減按鈕，可以按、可以打字，不會低於 1 或超過庫存，並即時更新小計。滑鼠滾輪不會誤改數量。附 HTML、CSS、JavaScript 原始碼和購物車設計建議。">
+<meta property="og:url" content="https://chccd.github.io/example_quantity_stepper.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "購物車數量加減，不會變成負數", "description": "購物車的數量加減按鈕，可以按、可以打字，不會低於 1 或超過庫存，並即時更新小計。滑鼠滾輪不會誤改數量。附 HTML、CSS、JavaScript 原始碼和購物車設計建議。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_quantity_stepper.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "購物車的數量加減", "item": "https://chccd.github.io/example_quantity_stepper.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 數量加減</nav>
+<h1 class="phrase">購物車數量加減，<wbr>不會變成負數</h1>
+<p>庫存只有 8 個。試試按到底、直接打 99，或把數字清空再點旁邊。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="購物車的數量加減示範" class="tall" style="--mh:370px" height="370" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+.qty { display: inline-flex; border: 3px solid #101010; }
+.qty button, .qty input { width: 56px; height: 56px; border: 0; text-align: center; }
+.qty button[aria-disabled=&quot;true&quot;] { color: #8a9691; cursor: not-allowed; }
+
+/* 拿掉瀏覽器內建的小箭頭 */
+.qty input { appearance: textfield; font-variant-numeric: tabular-nums; }
+.qty input::-webkit-inner-spin-button { appearance: none; }
+&lt;/style&gt;&lt;style&gt;body{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-height:100vh;background:#dfe9e4}.cart-item{width:min(560px,100%);margin:0 auto;padding:26px 28px;background:#fff}.cart-item h2{margin:0 0 14px;font-size:26px;font-weight:900}.qty button{font:inherit;font-size:26px;font-weight:900;color:#fff;background:#007a4f;cursor:pointer}.qty button[aria-disabled=true]{background:#e9f0ed}.qty input{font:inherit;font-size:22px;font-weight:900;color:#101010;background:#fff;border-radius:0}.sum{margin:14px 0 0;font-size:24px;font-weight:900}.note{margin:4px 0 0;min-height:3.4em;font-weight:700;color:#a02c12}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;cart-item&quot; data-price=&quot;480&quot;&gt;
+  &lt;h2&gt;桌上檯燈&lt;/h2&gt;
+  &lt;div class=&quot;qty&quot; role=&quot;group&quot; aria-label=&quot;桌上檯燈的數量&quot;&gt;
+    &lt;button type=&quot;button&quot; data-step=&quot;-1&quot; aria-label=&quot;減少一個&quot;&gt;−&lt;/button&gt;
+    &lt;input type=&quot;number&quot; value=&quot;1&quot; min=&quot;1&quot; max=&quot;8&quot; inputmode=&quot;numeric&quot; aria-label=&quot;數量&quot;&gt;
+    &lt;button type=&quot;button&quot; data-step=&quot;1&quot; aria-label=&quot;增加一個&quot;&gt;＋&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;sum&quot;&gt;&lt;/p&gt;
+  &lt;p class=&quot;note&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;/div&gt;&lt;script&gt;
+for (const item of document.querySelectorAll(&#x27;.cart-item&#x27;)) {
+  const input = item.querySelector(&#x27;input&#x27;);
+  const note = item.querySelector(&#x27;.note&#x27;);
+  const sum = item.querySelector(&#x27;.sum&#x27;);
+  const price = Number(item.dataset.price);
+  const min = Number(input.min);
+  const max = Number(input.max);
+
+  function set(value, message = &#x27;&#x27;) {
+    const count = Math.min(max, Math.max(min, value));
+    input.value = count;
+    note.textContent = message;
+    sum.textContent = `小計 ${(count * price).toLocaleString(&#x27;zh-TW&#x27;)} 元`;
+    item.querySelector(&#x27;[data-step=&quot;-1&quot;]&#x27;).setAttribute(&#x27;aria-disabled&#x27;, String(count === min));
+    item.querySelector(&#x27;[data-step=&quot;1&quot;]&#x27;).setAttribute(&#x27;aria-disabled&#x27;, String(count === max));
+  }
+
+  item.addEventListener(&#x27;click&#x27;, (event) =&gt; {
+    const button = event.target.closest(&#x27;[data-step]&#x27;);
+    if (!button) return;
+    const next = Number(input.value) + Number(button.dataset.step);
+    if (next &gt; max) set(max, `庫存只有 ${max} 個。`);
+    else if (next &lt; min) set(min, &#x27;最少要買 1 個。不需要的話，請從購物車移除。&#x27;);
+    else set(next);
+  });
+
+  // 打完字離開欄位時才檢查，不要邊打邊改
+  input.addEventListener(&#x27;change&#x27;, () =&gt; {
+    const value = Math.floor(Number(input.value));
+    if (value &gt; max) set(max, `庫存只有 ${max} 個，已改成 ${max}。`);
+    else if (!(value &gt;= min)) set(min, &#x27;數量要是 1 以上，已改成 1。&#x27;);
+    else set(value);
+  });
+
+  // 游標停在欄位上捲動頁面時，不要改到數量
+  input.addEventListener(&#x27;wheel&#x27;, () =&gt; input.blur());
+
+  set(Number(input.value));
+}
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;div class="cart-item" data-price="480"&gt;
+  &lt;h2&gt;桌上檯燈&lt;/h2&gt;
+  &lt;div class="qty" role="group" aria-label="桌上檯燈的數量"&gt;
+    &lt;button type="button" data-step="-1" aria-label="減少一個"&gt;−&lt;/button&gt;
+    &lt;input type="number" value="1" min="1" max="8" inputmode="numeric" aria-label="數量"&gt;
+    &lt;button type="button" data-step="1" aria-label="增加一個"&gt;＋&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;p class="sum"&gt;&lt;/p&gt;
+  &lt;p class="note" role="status"&gt;&lt;/p&gt;
+&lt;/div&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>.qty { display: inline-flex; border: 3px solid #101010; }
+.qty button, .qty input { width: 56px; height: 56px; border: 0; text-align: center; }
+.qty button[aria-disabled="true"] { color: #8a9691; cursor: not-allowed; }
+
+/* 拿掉瀏覽器內建的小箭頭 */
+.qty input { appearance: textfield; font-variant-numeric: tabular-nums; }
+.qty input::-webkit-inner-spin-button { appearance: none; }</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>for (const item of document.querySelectorAll('.cart-item')) {
+  const input = item.querySelector('input');
+  const note = item.querySelector('.note');
+  const sum = item.querySelector('.sum');
+  const price = Number(item.dataset.price);
+  const min = Number(input.min);
+  const max = Number(input.max);
+
+  function set(value, message = '') {
+    const count = Math.min(max, Math.max(min, value));
+    input.value = count;
+    note.textContent = message;
+    sum.textContent = `小計 ${(count * price).toLocaleString('zh-TW')} 元`;
+    item.querySelector('[data-step="-1"]').setAttribute('aria-disabled', String(count === min));
+    item.querySelector('[data-step="1"]').setAttribute('aria-disabled', String(count === max));
+  }
+
+  item.addEventListener('click', (event) =&gt; {
+    const button = event.target.closest('[data-step]');
+    if (!button) return;
+    const next = Number(input.value) + Number(button.dataset.step);
+    if (next &gt; max) set(max, `庫存只有 ${max} 個。`);
+    else if (next &lt; min) set(min, '最少要買 1 個。不需要的話，請從購物車移除。');
+    else set(next);
+  });
+
+  // 打完字離開欄位時才檢查，不要邊打邊改
+  input.addEventListener('change', () =&gt; {
+    const value = Math.floor(Number(input.value));
+    if (value &gt; max) set(max, `庫存只有 ${max} 個，已改成 ${max}。`);
+    else if (!(value &gt;= min)) set(min, '數量要是 1 以上，已改成 1。');
+    else set(value);
+  });
+
+  // 游標停在欄位上捲動頁面時，不要改到數量
+  input.addEventListener('wheel', () =&gt; input.blur());
+
+  set(Number(input.value));
+}</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>按鈕和打字都要能用</h3><p>買一兩個，按加號最快。買五十個，沒有人想按五十次。所以中間一定要是可以打字的欄位。</p><code>type=&quot;number&quot;</code></div>
+<div><h3>到底了要說為什麼</h3><p>按鈕變灰，客人不知道是壞了還是沒貨。用 aria-disabled，按了還會有反應，才能顯示「庫存只有 8 個」。</p><code>aria-disabled=&quot;true&quot;</code></div>
+<div><h3>最常卡住的地方</h3><p>邊打邊檢查會很難用。想打 12，才打 1 就被判斷；想清空重打，馬上又跳回 1。離開欄位時再檢查就好。</p><code>&#x27;change&#x27;</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">購物車設計</h2>
+<div class="prose">
+<h3 id="zero">減到 0 要不要直接刪除</h3>
+<div class="tw"><table>
+<thead><tr><th>地方</th><th>建議</th></tr></thead>
+<tbody>
+<tr><td>商品頁</td><td>最少 1 個，不能再減</td></tr>
+<tr><td>購物車</td><td>最少 1 個，旁邊另外放「移除」</td></tr>
+<tr><td>點餐頁，還沒加入的品項</td><td>可以是 0</td></tr>
+</tbody>
+</table></div>
+<p>減到 0 就消失，很容易手滑。如果一定要這樣做，要提供「復原」。</p>
+<h3 id="size">按鈕要夠大</h3>
+<p>加和減靠在一起，按錯就是反效果。每個至少 44px，中間隔著數字。手機上不要做成上下兩個小箭頭。</p>
+<h3 id="stock">庫存要由後台再確認</h3>
+<p>畫面上的庫存是打開網頁那一刻的數字，過幾分鐘可能就被買走了。送出訂單時後台一定要再檢查，不夠的話告訴客人還剩幾個。</p>
+<h3 id="limit">說清楚限制</h3>
+<ul>
+<li>每人限購幾個，直接寫在數量旁邊。</li>
+<li>一次要買一箱（例如 12 個），設定 step="12"，min 也改成 12。</li>
+<li>大量採購，超過某個數量就顯示「請與我們聯絡報價」。</li>
+</ul>
+<h3 id="number">type="number" 適合什麼</h3>
+<p>只適合真的要拿來計算的數字。電話、統編、郵遞區號、信用卡號不是數量，用它會讓開頭的 0 不見，請看<a href="example_tax_id_check.html">統一編號檢查</a>的做法。</p>
+<h3 id="source">參考資料</h3>
+<ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/number" target="_blank" rel="noopener noreferrer nofollow">MDN：input type="number"</a></li></ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>84+</b></li><li>Edge<b>84+</b></li><li>Safari<b>15.4+</b></li><li>Firefox<b>80+</b></li></ul>
+<p>這裡列的是 appearance 不用加前綴的版本。更舊的瀏覽器會多出小箭頭，功能一樣正常。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_password_toggle.html" style="grid-column:span 3">顯示密碼的按鈕</a>
+<a class="tile s" href="example_youtube_facade.html" style="grid-column:span 2">YouTube 影片點了才載入</a>
+<a class="tile r" href="example_countdown.html" style="grid-column:span 1">活動倒數計時</a>
+<a class="tile n" href="example_article_toc.html" style="grid-column:2 / span 2">自動產生的文章目錄</a>
+<a class="tile gd" href="example_taiwan_address.html" style="grid-column:span 3">台灣縣市鄉鎮選單</a>
+<a class="tile r" href="example_open_now.html" style="grid-column:span 2">現在有沒有營業</a>
+<a class="tile s" href="example_print_styles.html" style="grid-column:span 2">網頁列印得漂亮</a>
+<a class="tile g full" href="example_zhuyin_ruby.html" style="grid-column:span 2">國字旁邊標注音</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>

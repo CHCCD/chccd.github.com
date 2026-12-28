@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>評分星星範例：可點選、支援鍵盤，也能顯示 4.3 顆｜文網</title>
+<meta name="description" content="用一般的單選欄位做星星評分，滑鼠、觸控、鍵盤都能操作，送出表單時直接帶數字。另附顯示平均分數的做法，4.3 顆星也畫得準。附 HTML、CSS、JavaScript 原始碼。">
+<link rel="canonical" href="https://chccd.github.io/example_star_rating.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="評分星星範例：可點選、支援鍵盤，也能顯示 4.3 顆｜文網">
+<meta property="og:description" content="用一般的單選欄位做星星評分，滑鼠、觸控、鍵盤都能操作，送出表單時直接帶數字。另附顯示平均分數的做法，4.3 顆星也畫得準。附 HTML、CSS、JavaScript 原始碼。">
+<meta property="og:url" content="https://chccd.github.io/example_star_rating.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "評分星星，鍵盤也能操作", "description": "用一般的單選欄位做星星評分，滑鼠、觸控、鍵盤都能操作，送出表單時直接帶數字。另附顯示平均分數的做法，4.3 顆星也畫得準。附 HTML、CSS、JavaScript 原始碼。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_star_rating.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "可以點的評分星星", "item": "https://chccd.github.io/example_star_rating.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 評分星星</nav>
+<h1 class="phrase">評分星星，<wbr>鍵盤也能操作</h1>
+<p>點星星，或用鍵盤左右鍵選。下面的拉桿可以改平均分數，看半顆星怎麼畫。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="可以點的評分星星示範" class="tall" style="--mh:390px" height="400" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+.stars { display: flex; }
+.stars label { position: relative; cursor: pointer; }
+.stars label::before {
+  content: &quot;★&quot;;
+  font-size: 48px;
+  line-height: 1.2;
+  color: #aebbb5;
+}
+
+/* 選到的那一顆，和它前面的每一顆都上色 */
+.stars label:has(:checked)::before,
+.stars label:has(~ label :checked)::before { color: #b8371a; }
+
+/* 真正的選項還在，只是看不到。文字留給螢幕閱讀器 */
+.stars input, .stars span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.stars label:has(:focus-visible) { outline: 3px solid #101010; }
+
+/* 平均分數：兩色的星星，用百分比切開 */
+.average span::before {
+  content: &quot;★★★★★&quot;;
+  font-size: 30px;
+  letter-spacing: 0;
+  color: transparent;
+  background: linear-gradient(90deg, #b8371a calc(var(--score) * 20%), #aebbb5 0);
+  background-clip: text;
+}
+&lt;/style&gt;&lt;style&gt;body{background:#dfe9e4}form,.avg{max-width:620px;margin:0 auto 8px;padding:24px 28px;background:#fff}.stars{margin:0;padding:0;border:0}.stars legend{padding:0;margin-bottom:4px;font-size:20px;font-weight:900}.stars label{display:grid;place-items:center;min-width:56px}.meaning{margin:4px 0 0;font-size:20px;font-weight:700;min-height:1.7em}@media(hover:hover){.stars:hover label::before{color:#d98c78}.stars label:hover~label::before{color:#aebbb5}}.average{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 8px;font-size:19px;font-weight:700}.average span::before{line-height:1.4;-webkit-background-clip:text}.avg label{display:flex;align-items:center;gap:14px;font-weight:700}.avg input{flex:1;min-width:0;height:40px;accent-color:#007a4f}@media(max-width:560px){body{padding:12px}form,.avg{padding:18px 16px}.stars label{min-width:0;flex:1}.stars label::before{font-size:min(44px,11.5vw)}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;form&gt;&lt;fieldset class=&quot;stars&quot;&gt;&lt;legend&gt;這次的服務，你覺得如何？&lt;/legend&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;score&quot; value=&quot;1&quot; required&gt;&lt;span&gt;1 顆星，很失望&lt;/span&gt;&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;score&quot; value=&quot;2&quot; required&gt;&lt;span&gt;2 顆星，不太好&lt;/span&gt;&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;score&quot; value=&quot;3&quot; required&gt;&lt;span&gt;3 顆星，普通&lt;/span&gt;&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;score&quot; value=&quot;4&quot; required&gt;&lt;span&gt;4 顆星，滿意&lt;/span&gt;&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;score&quot; value=&quot;5&quot; required&gt;&lt;span&gt;5 顆星，非常滿意&lt;/span&gt;&lt;/label&gt;&lt;/fieldset&gt;&lt;p class=&quot;meaning&quot; role=&quot;status&quot;&gt;還沒評分&lt;/p&gt;&lt;/form&gt;&lt;div class=&quot;avg&quot;&gt;&lt;p class=&quot;average&quot; style=&quot;--score:4.3&quot;&gt;&lt;span role=&quot;img&quot; aria-label=&quot;平均 4.3 顆星，滿分 5 顆&quot;&gt;&lt;/span&gt; &lt;b&gt;4.3&lt;/b&gt;（128 則評價）&lt;/p&gt;&lt;label&gt;平均分數&lt;input type=&quot;range&quot; min=&quot;0&quot; max=&quot;5&quot; step=&quot;0.1&quot; value=&quot;4.3&quot;&gt;&lt;/label&gt;&lt;/div&gt;&lt;script&gt;
+// 把選到的意思寫出來
+const meaning = document.querySelector(&#x27;.meaning&#x27;);
+document.querySelector(&#x27;.stars&#x27;).addEventListener(&#x27;change&#x27;, (event) =&gt; {
+  meaning.textContent = event.target.nextElementSibling.textContent;
+});
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});document.querySelector(&#x27;.avg input&#x27;).addEventListener(&#x27;input&#x27;,e=&gt;{const v=Number(e.target.value).toFixed(1),p=document.querySelector(&#x27;.average&#x27;);p.style.setProperty(&#x27;--score&#x27;,v);p.querySelector(&#x27;b&#x27;).textContent=v;p.querySelector(&#x27;span&#x27;).setAttribute(&#x27;aria-label&#x27;,&#x27;平均 &#x27;+v+&#x27; 顆星，滿分 5 顆&#x27;)});document.querySelector(&#x27;form&#x27;).onsubmit=e=&gt;e.preventDefault();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;!-- 讓人評分 --&gt;
+&lt;form&gt;
+  &lt;fieldset class="stars"&gt;
+    &lt;legend&gt;這次的服務，你覺得如何？&lt;/legend&gt;
+    &lt;label&gt;&lt;input type="radio" name="score" value="1" required&gt;&lt;span&gt;1 顆星，很失望&lt;/span&gt;&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="score" value="2" required&gt;&lt;span&gt;2 顆星，不太好&lt;/span&gt;&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="score" value="3" required&gt;&lt;span&gt;3 顆星，普通&lt;/span&gt;&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="score" value="4" required&gt;&lt;span&gt;4 顆星，滿意&lt;/span&gt;&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="score" value="5" required&gt;&lt;span&gt;5 顆星，非常滿意&lt;/span&gt;&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;p class="meaning" role="status"&gt;還沒評分&lt;/p&gt;
+&lt;/form&gt;
+
+&lt;!-- 顯示平均分數 --&gt;
+&lt;p class="average" style="--score: 4.3"&gt;
+  &lt;span role="img" aria-label="平均 4.3 顆星，滿分 5 顆"&gt;&lt;/span&gt; 4.3（128 則評價）
+&lt;/p&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>.stars { display: flex; }
+.stars label { position: relative; cursor: pointer; }
+.stars label::before {
+  content: "★";
+  font-size: 48px;
+  line-height: 1.2;
+  color: #aebbb5;
+}
+
+/* 選到的那一顆，和它前面的每一顆都上色 */
+.stars label:has(:checked)::before,
+.stars label:has(~ label :checked)::before { color: #b8371a; }
+
+/* 真正的選項還在，只是看不到。文字留給螢幕閱讀器 */
+.stars input, .stars span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.stars label:has(:focus-visible) { outline: 3px solid #101010; }
+
+/* 平均分數：兩色的星星，用百分比切開 */
+.average span::before {
+  content: "★★★★★";
+  font-size: 30px;
+  letter-spacing: 0;
+  color: transparent;
+  background: linear-gradient(90deg, #b8371a calc(var(--score) * 20%), #aebbb5 0);
+  background-clip: text;
+}</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>// 把選到的意思寫出來
+const meaning = document.querySelector('.meaning');
+document.querySelector('.stars').addEventListener('change', (event) =&gt; {
+  meaning.textContent = event.target.nextElementSibling.textContent;
+});</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>底下其實是單選欄位</h3><p>五顆星就是五個選項裡選一個，瀏覽器本來就會。鍵盤操作、必填檢查、送出數字，全部不用自己寫。</p><code>type=&quot;radio&quot;</code></div>
+<div><h3>前面的星星一起亮</h3><p>點第四顆，一到四都要亮。用 :has() 找出「後面有人被選到」的星星，不用把順序倒過來寫。</p><code>label:has(~ label :checked)</code></div>
+<div><h3>最常卡住的地方</h3><p>把選項用 display: none 藏起來，鍵盤就選不到了。要用看不見但還存在的方式隱藏，才能按 Tab 和左右鍵。</p><code>clip-path: inset(50%);</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">使用建議</h2>
+<div class="prose">
+<h3 id="text">一定要說明幾顆星是什麼意思</h3>
+<p>有些人覺得三顆星是「還不錯」，有些人覺得是「很差」。旁邊寫出文字，大家的標準才會一樣，收到的分數也比較有參考價值。</p>
+<h3 id="empty">不要預設五顆星</h3>
+<p>先幫客人選好五顆，很多人會直接送出，分數就沒有意義。一開始留空，並且設成必填。</p>
+<h3 id="avg">平均分數怎麼顯示</h3>
+<ul>
+<li>星星旁邊要有數字。4.3 和 4.5 用星星看幾乎一樣。</li>
+<li>寫出有幾則評價。兩個人給的 5.0，和兩百個人給的 4.6，可信度差很多。</li>
+<li>還沒有評價時，寫「還沒有人評價」，不要顯示 0 顆星。</li>
+</ul>
+<h3 id="google">會出現在 Google 搜尋結果嗎</h3>
+<p>畫面上有星星，不代表搜尋結果就會有。要另外加上結構化資料，而且評價必須是真的，訪客也要在網頁上看得到。替自己的公司打分數，Google 不會顯示。</p>
+<h3 id="other">不一定要用五顆星</h3>
+<div class="tw"><table>
+<thead><tr><th>想知道的事</th><th>比較好的問法</th></tr></thead>
+<tbody>
+<tr><td>這篇說明有沒有幫助</td><td>「有」和「沒有」兩個按鈕</td></tr>
+<tr><td>會不會推薦給朋友</td><td>0 到 10 分</td></tr>
+<tr><td>哪裡需要改進</td><td>勾選項目，再加一格留言</td></tr>
+<tr><td>商品好不好</td><td>五顆星加文字評價</td></tr>
+</tbody>
+</table></div>
+<h3 id="related">相關範例</h3>
+<ul><li><a href="example_read_more.html">超過三行才展開全文</a>：很長的評價怎麼顯示。</li></ul>
+<h3 id="source">參考資料</h3>
+<ul>
+<li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/radio/examples/radio-rating/" target="_blank" rel="noopener noreferrer nofollow">W3C：Rating Radio Group</a></li>
+<li><a href="https://developers.google.com/search/docs/appearance/structured-data/review-snippet" target="_blank" rel="noopener noreferrer nofollow">Google 搜尋：評論摘錄結構化資料</a></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>105+</b></li><li>Edge<b>105+</b></li><li>Safari<b>15.4+</b></li><li>Firefox<b>121+</b></li></ul>
+<p>這裡列的是 :has() 的版本。更舊的瀏覽器可以選，也會顯示文字，只是星星不會變色。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_quantity_stepper.html" style="grid-column:span 3">購物車的數量加減</a>
+<a class="tile s" href="example_password_toggle.html" style="grid-column:span 2">顯示密碼的按鈕</a>
+<a class="tile r" href="example_countdown.html" style="grid-column:span 1">活動倒數計時</a>
+<a class="tile n" href="example_print_styles.html" style="grid-column:2 / span 2">網頁列印得漂亮</a>
+<a class="tile gd" href="example_article_toc.html" style="grid-column:span 3">自動產生的文章目錄</a>
+<a class="tile r" href="example_taiwan_address.html" style="grid-column:span 2">台灣縣市鄉鎮選單</a>
+<a class="tile s" href="example_open_now.html" style="grid-column:span 2">現在有沒有營業</a>
+<a class="tile g full" href="example_youtube_facade.html" style="grid-column:span 2">YouTube 影片點了才載入</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>
