@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台灣縣市鄉鎮市區連動選單：368 區附郵遞區號｜文網</title>
+<meta name="description" content="選了縣市就列出鄉鎮市區，並自動帶出郵遞區號。包含全台 22 縣市、368 個鄉鎮市區，資料檔可以下載使用。附 HTML、JavaScript 原始碼，以及地址表單的設計建議。">
+<link rel="canonical" href="https://chccd.github.io/example_taiwan_address.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="台灣縣市鄉鎮市區連動選單：368 區附郵遞區號｜文網">
+<meta property="og:description" content="選了縣市就列出鄉鎮市區，並自動帶出郵遞區號。包含全台 22 縣市、368 個鄉鎮市區，資料檔可以下載使用。附 HTML、JavaScript 原始碼，以及地址表單的設計建議。">
+<meta property="og:url" content="https://chccd.github.io/example_taiwan_address.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "縣市鄉鎮選單，郵遞區號自動帶出", "description": "選了縣市就列出鄉鎮市區，並自動帶出郵遞區號。包含全台 22 縣市、368 個鄉鎮市區，資料檔可以下載使用。附 HTML、JavaScript 原始碼，以及地址表單的設計建議。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_taiwan_address.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "台灣縣市鄉鎮選單", "item": "https://chccd.github.io/example_taiwan_address.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 地址表單</nav>
+<h1 class="phrase">縣市鄉鎮選單，<wbr>郵遞區號自動帶出</h1>
+<p>選一個縣市，再選鄉鎮市區。下面會組成完整的地址，就是送到後台的樣子。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="台灣縣市鄉鎮選單示範" class="tall" style="--mh:590px" height="420" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+.address {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+.address .wide { grid-column: 1 / -1; }
+.address select, .address input { width: 100%; font-size: 1rem; } /* 至少 16px，iPhone 才不會放大畫面 */
+&lt;/style&gt;&lt;style&gt;body{background:#dfe9e4}.address,.out{max-width:760px;margin:0 auto;padding:26px 28px;background:#fff}.address label{display:block;font-weight:700}.address select,.address input{display:block;height:54px;margin-top:6px;padding:0 14px;font:inherit;font-size:18px;color:#101010;background:#fff;border:3px solid #101010;border-radius:0}.address select:disabled{color:#5b6964;border-color:#aebbb5}.out{padding-top:0;font-size:22px;font-weight:900;min-height:4.4em;overflow-wrap:anywhere}@media(max-width:560px){body{padding:12px}.address,.out{padding-left:16px;padding-right:16px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;form class=&quot;address&quot;&gt;&lt;label&gt;縣市&lt;select name=&quot;city&quot; autocomplete=&quot;address-level1&quot; required&gt;&lt;option value=&quot;&quot;&gt;請選擇&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;鄉鎮市區&lt;select name=&quot;district&quot; autocomplete=&quot;address-level2&quot; required disabled&gt;&lt;option value=&quot;&quot;&gt;先選縣市&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;郵遞區號&lt;input name=&quot;zip&quot; autocomplete=&quot;postal-code&quot; inputmode=&quot;numeric&quot; maxlength=&quot;6&quot;&gt;&lt;/label&gt;&lt;label class=&quot;wide&quot;&gt;路名、門牌、樓層&lt;input name=&quot;street&quot; autocomplete=&quot;address-line1&quot; placeholder=&quot;例如：環南路二段1號3樓&quot; required&gt;&lt;/label&gt;&lt;/form&gt;&lt;p class=&quot;out&quot; role=&quot;status&quot;&gt;完整地址會出現在這裡。&lt;/p&gt;&lt;script type=&quot;module&quot;&gt;
+const form = document.querySelector(&#x27;.address&#x27;);
+const { city, district, zip } = form.elements;
+
+// 資料長這樣：{ &quot;臺北市&quot;: [[&quot;中正區&quot;, &quot;100&quot;], …], … }
+const data = await fetch(&#x27;data/tw-districts.json&#x27;).then((response) =&gt; response.json());
+
+for (const name of Object.keys(data)) city.add(new Option(name, name));
+
+city.addEventListener(&#x27;change&#x27;, () =&gt; {
+  const list = data[city.value] ?? [];
+  district.replaceChildren(
+    new Option(list.length ? &#x27;請選擇&#x27; : &#x27;先選縣市&#x27;, &#x27;&#x27;),
+    ...list.map(([name]) =&gt; new Option(name, name))
+  );
+  district.disabled = !list.length;
+  zip.value = &#x27;&#x27;;
+});
+
+district.addEventListener(&#x27;change&#x27;, () =&gt; {
+  const found = data[city.value].find(([name]) =&gt; name === district.value);
+  zip.value = found ? found[1] : &#x27;&#x27;;
+});
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});(()=&gt;{const f=document.querySelector(&#x27;.address&#x27;),o=document.querySelector(&#x27;.out&#x27;);const s=()=&gt;{const e=f.elements;const t=[e.zip.value,e.city.value+e.district.value+e.street.value].filter(Boolean).join(&#x27; &#x27;);o.textContent=t||&#x27;完整地址會出現在這裡。&#x27;};f.addEventListener(&#x27;input&#x27;,()=&gt;setTimeout(s));f.addEventListener(&#x27;change&#x27;,()=&gt;setTimeout(s));f.onsubmit=e=&gt;e.preventDefault()})();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;form class="address"&gt;
+  &lt;label&gt;縣市
+    &lt;select name="city" autocomplete="address-level1" required&gt;
+      &lt;option value=""&gt;請選擇&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/label&gt;
+  &lt;label&gt;鄉鎮市區
+    &lt;select name="district" autocomplete="address-level2" required disabled&gt;
+      &lt;option value=""&gt;先選縣市&lt;/option&gt;
+    &lt;/select&gt;
+  &lt;/label&gt;
+  &lt;label&gt;郵遞區號
+    &lt;input name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="6"&gt;
+  &lt;/label&gt;
+  &lt;label class="wide"&gt;路名、門牌、樓層
+    &lt;input name="street" autocomplete="address-line1" placeholder="例如：環南路二段1號3樓" required&gt;
+  &lt;/label&gt;
+&lt;/form&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>.address {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+.address .wide { grid-column: 1 / -1; }
+.address select, .address input { width: 100%; font-size: 1rem; } /* 至少 16px，iPhone 才不會放大畫面 */</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>const form = document.querySelector('.address');
+const { city, district, zip } = form.elements;
+
+// 資料長這樣：{ "臺北市": [["中正區", "100"], …], … }
+const data = await fetch('data/tw-districts.json').then((response) =&gt; response.json());
+
+for (const name of Object.keys(data)) city.add(new Option(name, name));
+
+city.addEventListener('change', () =&gt; {
+  const list = data[city.value] ?? [];
+  district.replaceChildren(
+    new Option(list.length ? '請選擇' : '先選縣市', ''),
+    ...list.map(([name]) =&gt; new Option(name, name))
+  );
+  district.disabled = !list.length;
+  zip.value = '';
+});
+
+district.addEventListener('change', () =&gt; {
+  const found = data[city.value].find(([name]) =&gt; name === district.value);
+  zip.value = found ? found[1] : '';
+});</code></pre>
+<p class="note">示範另外加了字型、顏色和組合地址的那一行。程式用了 await，script 標籤要寫成 type="module"。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>資料和程式分開</h3><p>行政區的資料放在一個 JSON 檔，只有 8 KB。之後要改名或增加，換掉檔案就好，不必動程式。</p><code>data/tw-districts.json</code></div>
+<div><h3>郵遞區號不要鎖起來</h3><p>自動帶出三碼之後，還是讓人可以改。有些人記得自己家的六碼，寄件會更準確。</p><code>maxlength=&quot;6&quot;</code></div>
+<div><h3>最常卡住的地方</h3><p>換了縣市，卻忘了清掉原本選的鄉鎮和郵遞區號。最後送出「臺中市板橋區 220」，貨就寄丟了。</p><code>zip.value = &#x27;&#x27;;</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">資料與設計</h2>
+<div class="prose">
+<h3 id="data">下載資料</h3>
+<p><a href="data/tw-districts.json">tw-districts.json</a>：22 個縣市、368 個鄉鎮市區和三碼郵遞區號，由北到南再到東部、離島排列。可以直接放到自己的網站使用。</p>
+<ul>
+<li>我們拿兩份公開資料互相比對，368 筆的名稱和郵遞區號全部一致。</li>
+<li>沒有放釣魚臺、東沙和南沙，因為一般宅配不會寄到。</li>
+<li>縣市用正式寫法「臺」。後台原本存「台」的話，比對之前要先統一。</li>
+</ul>
+<h3 id="same">同名的行政區很多</h3>
+<p>「中正區」在臺北和基隆都有，「信義區」、「中山區」、「東區」也是。後台不要只存鄉鎮市區，縣市要一起存。新竹市和嘉義市則是全市共用一組郵遞區號。</p>
+<h3 id="six">三碼還是六碼</h3>
+<p>中華郵政從 2020 年 3 月起使用 3+3 郵遞區號，前三碼沒有改變，後面從兩碼變成三碼。一般購物網站收三碼就夠。欄位長度要能放六碼，也不要擋掉五碼的舊寫法。</p>
+<h3 id="one">一格還是分開填</h3>
+<div class="tw"><table>
+<thead><tr><th>做法</th><th>優點</th><th>缺點</th></tr></thead>
+<tbody>
+<tr><td>縣市、鄉鎮用選的</td><td>資料整齊，方便算運費</td><td>多點兩次</td></tr>
+<tr><td>整個地址一格</td><td>貼上最快</td><td>常漏寫縣市，後台要再整理</td></tr>
+</tbody>
+</table></div>
+<p>要依照地區算運費、分配業務，就用選的。只是寄一份資料，一格就好。</p>
+<h3 id="form">表單的小細節</h3>
+<ul>
+<li>門牌那一格不要再要求填縣市，很多人會重複寫一次。後台收到時可以檢查開頭有沒有重複。</li>
+<li>加上 autocomplete，瀏覽器可以幫忙填。鄉鎮選單是後來才產生的，不一定填得進去，要留意沒選到的提醒。</li>
+<li>外送、宅配有不送的地區，選完馬上提醒，不要等到結帳才說。</li>
+<li>離島運費不同時，在選單旁邊就寫清楚。</li>
+</ul>
+<h3 id="related">相關範例</h3>
+<ul><li><a href="example_tax_id_check.html">統一編號檢查</a>：結帳表單的另一個欄位。</li></ul>
+<h3 id="source">參考資料</h3>
+<ul>
+<li><a href="https://www.cna.com.tw/news/firstnews/202003020346.aspx" target="_blank" rel="noopener noreferrer nofollow">中央社：郵遞區號變 3 加 3 碼</a></li>
+<li><a href="https://twcore.mohw.gov.tw/ig/twcore/CodeSystem-postal-code3-tw.json.html" target="_blank" rel="noopener noreferrer nofollow">衛生福利部：臺灣中華郵政 3 碼郵遞區號</a></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>89+</b></li><li>Edge<b>89+</b></li><li>Safari<b>15+</b></li><li>Firefox<b>89+</b></li></ul>
+<p>這裡列的是在模組最外層直接用 await 的版本。要支援更舊的瀏覽器，把程式包進 async 函式裡就好。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_open_now.html" style="grid-column:span 3">現在有沒有營業</a>
+<a class="tile s" href="example_zhuyin_ruby.html" style="grid-column:span 2">國字旁邊標注音</a>
+<a class="tile r" href="example_countdown.html" style="grid-column:span 1">活動倒數計時</a>
+<a class="tile n" href="example_read_more.html" style="grid-column:2 / span 2">超過三行才展開全文</a>
+<a class="tile gd" href="example_copy_button.html" style="grid-column:span 3">一鍵複製優惠碼和帳號</a>
+<a class="tile r" href="example_tax_id_check.html" style="grid-column:span 2">統一編號檢查</a>
+<a class="tile s" href="example_live_search.html" style="grid-column:span 2">中文即時搜尋不亂跳</a>
+<a class="tile g full" href="example_mobile_action_bar.html" style="grid-column:span 2">手機底部的聯絡按鈕</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>營業中顯示範例：自動判斷現在有沒有開門｜文網</title>
+<meta name="description" content="網站自動顯示「營業中，到 21:00」或「休息中，明天 11:30 開始營業」。中午休息、營業到半夜、每週公休和臨時休假都能處理，並固定用台灣時間計算。附 JavaScript 原始碼。">
+<link rel="canonical" href="https://chccd.github.io/example_open_now.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="營業中顯示範例：自動判斷現在有沒有開門｜文網">
+<meta property="og:description" content="網站自動顯示「營業中，到 21:00」或「休息中，明天 11:30 開始營業」。中午休息、營業到半夜、每週公休和臨時休假都能處理，並固定用台灣時間計算。附 JavaScript 原始碼。">
+<meta property="og:url" content="https://chccd.github.io/example_open_now.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "現在營業中嗎？自動算給客人看", "description": "網站自動顯示「營業中，到 21:00」或「休息中，明天 11:30 開始營業」。中午休息、營業到半夜、每週公休和臨時休假都能處理，並固定用台灣時間計算。附 JavaScript 原始碼。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_open_now.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "現在有沒有營業", "item": "https://chccd.github.io/example_open_now.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 營業時間</nav>
+<h1 class="phrase">現在營業中嗎？<wbr>自動算給客人看</h1>
+<p>調整星期和時間，看上面的文字怎麼變。試試星期五半夜 12 點半，還在營業。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="現在有沒有營業示範" class="tall" style="--mh:700px" height="520" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+.open-status::before {
+  content: &quot;&quot;;
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.4em;
+  background: #b8371a; /* 休息中 */
+}
+.open-status.open::before { background: #17c489; } /* 營業中 */
+&lt;/style&gt;&lt;style&gt;body{background:#dfe9e4}.open-status,.sim,.hours{max-width:660px;margin:0 auto 8px;background:#fff}.open-status{padding:22px 26px;font-size:26px;font-weight:900;line-height:1.5;min-height:3.2em}.sim{display:flex;flex-wrap:wrap;align-items:end;gap:14px;padding:16px 26px;font-weight:700}.sim select{display:block;height:48px;margin-top:4px;padding:0 10px;font:inherit;border:3px solid #101010;border-radius:0;background:#fff;color:#101010}.sim .t{flex:1 1 200px}.sim input{display:block;width:100%;height:48px;margin:4px 0 0;accent-color:#007a4f}.sim button{min-height:48px;padding:0 20px;font:inherit;font-weight:700;color:#fff;background:#007a4f;border:0;cursor:pointer}.hours{width:100%;padding:14px 26px 18px;border-collapse:separate;border-spacing:0}.hours caption{padding:14px 26px 0;text-align:left;font-weight:900;background:#fff}.hours th,.hours td{padding:6px 0;text-align:left;font-size:17px}.hours th{width:8em}@media(max-width:560px){body{padding:12px}.open-status{padding:18px;font-size:22px}.sim{padding:14px 18px}.hours{padding:10px 18px 14px}.hours caption{padding:12px 18px 0}.hours th{width:5.6em}.hours th,.hours td{font-size:16px;vertical-align:top}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;p class=&quot;open-status&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;div class=&quot;sim&quot;&gt;&lt;label&gt;星期&lt;select&gt;&lt;option value=&quot;0&quot;&gt;日&lt;/option&gt;&lt;option value=&quot;1&quot;&gt;一&lt;/option&gt;&lt;option value=&quot;2&quot;&gt;二&lt;/option&gt;&lt;option value=&quot;3&quot;&gt;三&lt;/option&gt;&lt;option value=&quot;4&quot;&gt;四&lt;/option&gt;&lt;option value=&quot;5&quot;&gt;五&lt;/option&gt;&lt;option value=&quot;6&quot;&gt;六&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label class=&quot;t&quot;&gt;時間 &lt;output&gt;&lt;/output&gt;&lt;input type=&quot;range&quot; min=&quot;0&quot; max=&quot;1439&quot; step=&quot;5&quot;&gt;&lt;/label&gt;&lt;button type=&quot;button&quot;&gt;現在&lt;/button&gt;&lt;/div&gt;&lt;table class=&quot;hours&quot;&gt;&lt;caption&gt;營業時間&lt;/caption&gt;&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;星期一&lt;/th&gt;&lt;td&gt;公休&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;星期二到四&lt;/th&gt;&lt;td&gt;11:30–14:00、17:00–21:00&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;星期五、六&lt;/th&gt;&lt;td&gt;11:30–14:00、17:00–01:00&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;星期日&lt;/th&gt;&lt;td&gt;11:30–20:00&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;script&gt;
+// 從星期日開始排。打烊時間比開門早，就代表過了半夜
+const hours = [
+  [&#x27;11:30-20:00&#x27;],                // 日
+  [],                             // 一，公休
+  [&#x27;11:30-14:00&#x27;, &#x27;17:00-21:00&#x27;], // 二
+  [&#x27;11:30-14:00&#x27;, &#x27;17:00-21:00&#x27;], // 三
+  [&#x27;11:30-14:00&#x27;, &#x27;17:00-21:00&#x27;], // 四
+  [&#x27;11:30-14:00&#x27;, &#x27;17:00-01:00&#x27;], // 五
+  [&#x27;11:30-14:00&#x27;, &#x27;17:00-01:00&#x27;], // 六
+];
+const daysOff = [&#x27;2027-02-05&#x27;, &#x27;2027-02-06&#x27;]; // 臨時休假的日期
+
+const DAY = 1440; // 一天有 1440 分鐘
+const WEEK = DAY * 7;
+const minutes = (text) =&gt; text.split(&#x27;:&#x27;).reduce((h, m) =&gt; h * 60 + Number(m));
+
+// 全部換算成「從星期日 0 點起，過了幾分鐘」
+const slots = hours.flatMap((list, day) =&gt; list.map((text) =&gt; {
+  const [start, end] = text.split(&#x27;-&#x27;).map(minutes);
+  return { from: day * DAY + start, to: day * DAY + end + (end &lt;= start ? DAY : 0), end: text.split(&#x27;-&#x27;)[1], start: text.split(&#x27;-&#x27;)[0] };
+}));
+
+function getStatus(date) {
+  // 台灣時間固定比世界標準時間快 8 小時
+  const taipei = new Date(date.getTime() + 8 * 60 * 60 * 1000);
+  const clock = taipei.getUTCHours() * 60 + taipei.getUTCMinutes();
+  const now = taipei.getUTCDay() * DAY + clock;
+
+  if (daysOff.includes(taipei.toISOString().slice(0, 10))) {
+    return { open: false, text: &#x27;今天休息&#x27; };
+  }
+
+  const current = slots.find((slot) =&gt; (now - slot.from + WEEK) % WEEK &lt; slot.to - slot.from);
+  if (current) {
+    const left = (current.to - now + WEEK) % WEEK;
+    return { open: true, text: left &lt;= 30 ? `營業中，再 ${left} 分鐘打烊` : `營業中，到 ${current.end}` };
+  }
+
+  // 找出下一個開門的時間
+  const wait = (slot) =&gt; (slot.from - now + WEEK) % WEEK;
+  const next = slots.reduce((a, b) =&gt; (wait(b) &lt; wait(a) ? b : a));
+  const days = Math.floor((clock + wait(next)) / DAY);
+  const when = [&#x27;今天&#x27;, &#x27;明天&#x27;][days] ?? `星期${&#x27;日一二三四五六&#x27;[Math.floor(next.from / DAY)]}`;
+  return { open: false, text: `休息中，${when} ${next.start} 開始營業` };
+}
+
+const status = document.querySelector(&#x27;.open-status&#x27;);
+function show(date = new Date()) {
+  const { open, text } = getStatus(date);
+  if (status.textContent !== text) status.textContent = text;
+  status.classList.toggle(&#x27;open&#x27;, open);
+}
+show();
+setInterval(show, 30000); // 半分鐘更新一次
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});(()=&gt;{const s=document.querySelector(&#x27;.sim select&#x27;),r=document.querySelector(&#x27;.sim input&#x27;),o=document.querySelector(&#x27;.sim output&#x27;),b=document.querySelector(&#x27;.sim button&#x27;);let live=true;const real=show;const p=n=&gt;String(n).padStart(2,&#x27;0&#x27;);const go=()=&gt;{o.textContent=p(Math.floor(r.value/60))+&#x27;:&#x27;+p(r.value%60);const d=new Date(Date.UTC(2027,2,7+Number(s.value),0,Number(r.value))-288e5);real(d)};const now=()=&gt;{const t=new Date(Date.now()+288e5);s.value=t.getUTCDay();r.value=t.getUTCHours()*60+t.getUTCMinutes();o.textContent=p(t.getUTCHours())+&#x27;:&#x27;+p(t.getUTCMinutes());real()};s.oninput=r.oninput=()=&gt;{live=false;go()};b.onclick=()=&gt;{live=true;now()};show=function(d){if(live)real(d instanceof Date?d:new Date())};now()})();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;p class="open-status" role="status"&gt;&lt;/p&gt;
+&lt;table class="hours"&gt;
+  &lt;caption&gt;營業時間&lt;/caption&gt;
+  &lt;tr&gt;&lt;th scope="row"&gt;星期一&lt;/th&gt;&lt;td&gt;公休&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;th scope="row"&gt;星期二到四&lt;/th&gt;&lt;td&gt;11:30–14:00、17:00–21:00&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;th scope="row"&gt;星期五、六&lt;/th&gt;&lt;td&gt;11:30–14:00、17:00–01:00&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;th scope="row"&gt;星期日&lt;/th&gt;&lt;td&gt;11:30–20:00&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>.open-status::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.4em;
+  background: #b8371a; /* 休息中 */
+}
+.open-status.open::before { background: #17c489; } /* 營業中 */</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>// 從星期日開始排。打烊時間比開門早，就代表過了半夜
+const hours = [
+  ['11:30-20:00'],                // 日
+  [],                             // 一，公休
+  ['11:30-14:00', '17:00-21:00'], // 二
+  ['11:30-14:00', '17:00-21:00'], // 三
+  ['11:30-14:00', '17:00-21:00'], // 四
+  ['11:30-14:00', '17:00-01:00'], // 五
+  ['11:30-14:00', '17:00-01:00'], // 六
+];
+const daysOff = ['2027-02-05', '2027-02-06']; // 臨時休假的日期
+
+const DAY = 1440; // 一天有 1440 分鐘
+const WEEK = DAY * 7;
+const minutes = (text) =&gt; text.split(':').reduce((h, m) =&gt; h * 60 + Number(m));
+
+// 全部換算成「從星期日 0 點起，過了幾分鐘」
+const slots = hours.flatMap((list, day) =&gt; list.map((text) =&gt; {
+  const [start, end] = text.split('-').map(minutes);
+  return { from: day * DAY + start, to: day * DAY + end + (end &lt;= start ? DAY : 0), end: text.split('-')[1], start: text.split('-')[0] };
+}));
+
+function getStatus(date) {
+  // 台灣時間固定比世界標準時間快 8 小時
+  const taipei = new Date(date.getTime() + 8 * 60 * 60 * 1000);
+  const clock = taipei.getUTCHours() * 60 + taipei.getUTCMinutes();
+  const now = taipei.getUTCDay() * DAY + clock;
+
+  if (daysOff.includes(taipei.toISOString().slice(0, 10))) {
+    return { open: false, text: '今天休息' };
+  }
+
+  const current = slots.find((slot) =&gt; (now - slot.from + WEEK) % WEEK &lt; slot.to - slot.from);
+  if (current) {
+    const left = (current.to - now + WEEK) % WEEK;
+    return { open: true, text: left &lt;= 30 ? `營業中，再 ${left} 分鐘打烊` : `營業中，到 ${current.end}` };
+  }
+
+  // 找出下一個開門的時間
+  const wait = (slot) =&gt; (slot.from - now + WEEK) % WEEK;
+  const next = slots.reduce((a, b) =&gt; (wait(b) &lt; wait(a) ? b : a));
+  const days = Math.floor((clock + wait(next)) / DAY);
+  const when = ['今天', '明天'][days] ?? `星期${'日一二三四五六'[Math.floor(next.from / DAY)]}`;
+  return { open: false, text: `休息中，${when} ${next.start} 開始營業` };
+}
+
+const status = document.querySelector('.open-status');
+function show(date = new Date()) {
+  const { open, text } = getStatus(date);
+  if (status.textContent !== text) status.textContent = text;
+  status.classList.toggle('open', open);
+}
+show();
+setInterval(show, 30000); // 半分鐘更新一次</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>換算成一週裡的第幾分鐘</h3><p>每個時段都變成兩個數字，比大小就知道有沒有開。中午休息、一天開三次，寫法都一樣。</p><code>day * DAY + start</code></div>
+<div><h3>過了半夜還算前一天</h3><p>星期五開到凌晨 1 點，星期六 0 點半應該是營業中。打烊時間比開門早，就自動多加一天。</p><code>end &lt;= start ? DAY : 0</code></div>
+<div><h3>最常卡住的地方</h3><p>直接用 getHours()，拿到的是訪客電腦的時間。人在日本看你的網站，就會差一個小時。要固定換成台灣時間。</p><code>8 * 60 * 60 * 1000</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">使用建議</h2>
+<div class="prose">
+<h3 id="text">文字怎麼寫</h3>
+<div class="tw"><table>
+<thead><tr><th>情況</th><th>不好的寫法</th><th>比較好的寫法</th></tr></thead>
+<tbody>
+<tr><td>沒有開</td><td>休息中</td><td>休息中，明天 11:30 開始營業</td></tr>
+<tr><td>快打烊</td><td>營業中</td><td>營業中，再 20 分鐘打烊</td></tr>
+<tr><td>有最後點餐時間</td><td>營業到 21:00</td><td>營業到 21:00，20:30 最後點餐</td></tr>
+</tbody>
+</table></div>
+<p>不要只用紅點、綠點表示。分不出顏色的人看不懂，要有文字。</p>
+<h3 id="where">放在哪裡</h3>
+<ul>
+<li>手機版最上面，電話按鈕旁邊。</li>
+<li>聯絡我們、分店資訊的頁面。</li>
+<li>休息的時候，把「打電話」換成「留言，明天回覆你」，客人才不會白打。</li>
+</ul>
+<h3 id="holiday">過年和臨時休假</h3>
+<p>最容易出錯的是國定假日。範例的 daysOff 可以填日期，當天會顯示「今天休息」。連假前記得更新，並在網站上另外公告什麼時候恢復營業。</p>
+<p>也可以把日期放在後台，讓店裡的人自己填，不用每次請工程師改。</p>
+<h3 id="google">Google 商家也要一起改</h3>
+<p>很多客人是從 Google 地圖看營業時間，不會進到網站。兩邊寫的不一樣，客人就會白跑一趟。網站上可以加上結構化資料（openingHoursSpecification），讓搜尋引擎讀得懂。</p>
+<h3 id="cache">注意快取</h3>
+<p>這個判斷要在訪客的瀏覽器裡計算。如果在後台先算好再存成靜態網頁，過了幾小時還是顯示「營業中」。</p>
+<h3 id="related">相關範例</h3>
+<ul><li><a href="example_mobile_action_bar.html">手機底部的聯絡按鈕</a>：營業中顯示打電話，休息時換成留言。</li></ul>
+<h3 id="source">參考資料</h3>
+<ul><li><a href="https://schema.org/openingHoursSpecification" target="_blank" rel="noopener noreferrer nofollow">Schema.org：openingHoursSpecification</a></li></ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>80+</b></li><li>Edge<b>80+</b></li><li>Safari<b>13.1+</b></li><li>Firefox<b>74+</b></li></ul>
+<p>更舊的瀏覽器要把 ?? 換成一般的判斷。營業時間表是寫在 HTML 裡，程式沒執行也看得到。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_read_more.html" style="grid-column:span 3">超過三行才展開全文</a>
+<a class="tile s" href="example_zhuyin_ruby.html" style="grid-column:span 2">國字旁邊標注音</a>
+<a class="tile r" href="example_countdown.html" style="grid-column:span 1">活動倒數計時</a>
+<a class="tile n" href="example_copy_button.html" style="grid-column:2 / span 2">一鍵複製優惠碼和帳號</a>
+<a class="tile gd" href="example_tax_id_check.html" style="grid-column:span 3">統一編號檢查</a>
+<a class="tile r" href="example_live_search.html" style="grid-column:span 2">中文即時搜尋不亂跳</a>
+<a class="tile s" href="example_mobile_action_bar.html" style="grid-column:span 2">手機底部的聯絡按鈕</a>
+<a class="tile g full" href="example_vertical_text.html" style="grid-column:span 2">直排文字，數字也站好</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>活動倒數計時範例：固定台灣時間，結束自動換畫面｜文網</title>
+<meta name="description" content="活動截止倒數，固定用台灣時間計算，切換分頁再回來也準確，時間到自動顯示活動結束。數字寬度固定不會抖動。附 HTML、CSS、JavaScript 原始碼和使用建議。">
+<link rel="canonical" href="https://chccd.github.io/example_countdown.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="活動倒數計時範例：固定台灣時間，結束自動換畫面｜文網">
+<meta property="og:description" content="活動截止倒數，固定用台灣時間計算，切換分頁再回來也準確，時間到自動顯示活動結束。數字寬度固定不會抖動。附 HTML、CSS、JavaScript 原始碼和使用建議。">
+<meta property="og:url" content="https://chccd.github.io/example_countdown.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "活動倒數計時，不會越跑越慢", "description": "活動截止倒數，固定用台灣時間計算，切換分頁再回來也準確，時間到自動顯示活動結束。數字寬度固定不會抖動。附 HTML、CSS、JavaScript 原始碼和使用建議。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_countdown.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "活動倒數計時", "item": "https://chccd.github.io/example_countdown.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 倒數計時</nav>
+<h1 class="phrase">活動倒數計時，<wbr>不會越跑越慢</h1>
+<p>按「剩下 5 秒」，看時間到了會怎麼換畫面。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="活動倒數計時示範" class="tall" style="--mh:390px" height="340" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+.clock b {
+  font-variant-numeric: tabular-nums; /* 每個數字一樣寬，跳動時不會左右抖 */
+  display: inline-block;
+  min-width: 2ch;
+  text-align: right;
+}
+.clock[hidden], .ended[hidden] { display: none; }
+&lt;/style&gt;&lt;style&gt;body{background:#dfe9e4}.sale{max-width:760px;margin:0 auto;padding:28px 30px;color:#fff;background:#0b1512}.sale h2{margin:0 0 14px;font-size:26px;font-weight:900;line-height:1.45}.clock,.ended{margin:0;min-height:96px}.clock{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:20px;font-weight:700}.clock b{font-size:clamp(40px,8vw,72px);font-weight:900;line-height:1.25;color:#17c489}.ended{font-size:20px;font-weight:700}.try{display:flex;flex-wrap:wrap;gap:8px;max-width:760px;margin:14px auto 0}.try button{min-height:50px;padding:0 20px;font:inherit;font-weight:700;color:#101010;background:#fff;border:0;cursor:pointer}@media(max-width:560px){body{padding:12px}.sale{padding:22px 18px}.sale h2{font-size:22px}.clock{display:grid;grid-template-columns:auto 1fr auto 1fr}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;sale&quot; data-end=&quot;2027-12-31T23:59:59+08:00&quot;&gt;&lt;h2&gt;年終優惠，12 月 31 日 23:59 截止&lt;/h2&gt;&lt;p class=&quot;clock&quot; aria-hidden=&quot;true&quot;&gt;&lt;b data-unit=&quot;day&quot;&gt;--&lt;/b&gt;天 &lt;b data-unit=&quot;hour&quot;&gt;--&lt;/b&gt;時 &lt;b data-unit=&quot;minute&quot;&gt;--&lt;/b&gt;分 &lt;b data-unit=&quot;second&quot;&gt;--&lt;/b&gt;秒&lt;/p&gt;&lt;p class=&quot;ended&quot; hidden&gt;活動已經結束，謝謝大家。下一檔活動會在這裡公布。&lt;/p&gt;&lt;/section&gt;&lt;div class=&quot;try&quot;&gt;&lt;button type=&quot;button&quot; data-t=&quot;&quot;&gt;照活動日期&lt;/button&gt;&lt;button type=&quot;button&quot; data-t=&quot;95000&quot;&gt;剩下 95 秒&lt;/button&gt;&lt;button type=&quot;button&quot; data-t=&quot;5000&quot;&gt;剩下 5 秒&lt;/button&gt;&lt;/div&gt;&lt;script&gt;
+const sale = document.querySelector(&#x27;.sale&#x27;);
+const clock = sale.querySelector(&#x27;.clock&#x27;);
+const ended = sale.querySelector(&#x27;.ended&#x27;);
+let timer;
+
+function tick() {
+  const left = new Date(sale.dataset.end) - Date.now();
+  const over = left &lt;= 0;
+  clock.hidden = over;
+  ended.hidden = !over;
+  if (over) return;
+
+  const total = Math.ceil(left / 1000);
+  const values = {
+    day: Math.floor(total / 86400),
+    hour: Math.floor(total / 3600) % 24,
+    minute: Math.floor(total / 60) % 60,
+    second: total % 60,
+  };
+  for (const box of clock.querySelectorAll(&#x27;[data-unit]&#x27;)) {
+    box.textContent = String(values[box.dataset.unit]).padStart(2, &#x27;0&#x27;);
+  }
+
+  // 等到下一秒剛好換數字的時候再更新
+  timer = setTimeout(tick, left % 1000 || 1000);
+}
+tick();
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});document.querySelector(&#x27;.try&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{const b=e.target.closest(&#x27;button&#x27;);if(!b)return;clearTimeout(timer);sale.dataset.end=b.dataset.t?new Date(Date.now()+Number(b.dataset.t)).toISOString():&#x27;2027-12-31T23:59:59+08:00&#x27;;tick()});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;section class="sale" data-end="2027-12-31T23:59:59+08:00"&gt;
+  &lt;h2&gt;年終優惠，12 月 31 日 23:59 截止&lt;/h2&gt;
+  &lt;p class="clock" aria-hidden="true"&gt;
+    &lt;b data-unit="day"&gt;--&lt;/b&gt;天
+    &lt;b data-unit="hour"&gt;--&lt;/b&gt;時
+    &lt;b data-unit="minute"&gt;--&lt;/b&gt;分
+    &lt;b data-unit="second"&gt;--&lt;/b&gt;秒
+  &lt;/p&gt;
+  &lt;p class="ended" hidden&gt;活動已經結束，謝謝大家。下一檔活動會在這裡公布。&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>.clock b {
+  font-variant-numeric: tabular-nums; /* 每個數字一樣寬，跳動時不會左右抖 */
+  display: inline-block;
+  min-width: 2ch;
+  text-align: right;
+}
+.clock[hidden], .ended[hidden] { display: none; }</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>const sale = document.querySelector('.sale');
+const clock = sale.querySelector('.clock');
+const ended = sale.querySelector('.ended');
+let timer;
+
+function tick() {
+  const left = new Date(sale.dataset.end) - Date.now();
+  const over = left &lt;= 0;
+  clock.hidden = over;
+  ended.hidden = !over;
+  if (over) return;
+
+  const total = Math.ceil(left / 1000);
+  const values = {
+    day: Math.floor(total / 86400),
+    hour: Math.floor(total / 3600) % 24,
+    minute: Math.floor(total / 60) % 60,
+    second: total % 60,
+  };
+  for (const box of clock.querySelectorAll('[data-unit]')) {
+    box.textContent = String(values[box.dataset.unit]).padStart(2, '0');
+  }
+
+  // 等到下一秒剛好換數字的時候再更新
+  timer = setTimeout(tick, left % 1000 || 1000);
+}
+tick();</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>每次都重新算還剩多久</h3><p>不要每秒減 1。瀏覽器會讓背景分頁變慢，回來時就少算了好幾分鐘。拿截止時間減現在，永遠是對的。</p><code>new Date(end) - Date.now()</code></div>
+<div><h3>時間後面加上 +08:00</h3><p>沒寫時區，瀏覽器會當成訪客當地的時間。人在美國的客人會看到活動多了半天以上。</p><code>T23:59:59+08:00</code></div>
+<div><h3>最常卡住的地方</h3><p>時間到了，數字變成負的，或停在 00:00:00。要事先準備結束後的畫面，而且後台也要同時停止優惠。</p><code>if (over) return;</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">使用建議</h2>
+<div class="prose">
+<h3 id="when">什麼時候適合用倒數</h3>
+<div class="tw"><table>
+<thead><tr><th>情況</th><th>建議</th></tr></thead>
+<tbody>
+<tr><td>三天內截止</td><td>適合，看得出時間不多</td></tr>
+<tr><td>還有一兩個月</td><td>寫日期就好，數字太大沒有感覺</td></tr>
+<tr><td>搶票、開賣</td><td>適合，要請工程師確認伺服器撐得住</td></tr>
+<tr><td>沒有真的期限</td><td>不要用</td></tr>
+</tbody>
+</table></div>
+<p>有些網站的倒數，重新整理又從頭開始，或是結束了還買得到。客人發現一次，之後就不會再相信，也可能被認為是不實廣告。期限要是真的。</p>
+<h3 id="date">日期一定要用文字寫出來</h3>
+<p>只有倒數的數字，客人要自己算是哪一天。截圖給朋友看也沒有意義。標題直接寫「12 月 31 日 23:59 截止」最清楚。</p>
+<h3 id="midnight">截止時間寫 23:59</h3>
+<p>「12 月 31 日 24:00」和「12 月 31 日凌晨 0 點」差了一整天，常常有人看錯。寫 23:59 就不會有疑問。</p>
+<h3 id="a11y">不要一直念給人聽</h3>
+<p>如果把倒數設成會自動念出來，螢幕閱讀器每秒都在報數，根本沒辦法讀其他內容。範例讓倒數的數字不被念出來，因為標題已經有截止日期。</p>
+<h3 id="server">後台也要檢查</h3>
+<p>訪客的電腦時間可能不準，也可以自己改。畫面上的倒數只是提醒，優惠有沒有效要由後台決定。</p>
+<h3 id="shake">數字為什麼會抖</h3>
+<p>很多字型的 1 比較窄，數字一變，整排就左右移動。tabular-nums 讓每個數字一樣寬。如果字型沒有這個功能，再加上 min-width 就穩了。</p>
+<h3 id="source">參考資料</h3>
+<ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-variant-numeric" target="_blank" rel="noopener noreferrer nofollow">MDN：font-variant-numeric</a></li></ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>57+</b></li><li>Edge<b>79+</b></li><li>Safari<b>11+</b></li><li>Firefox<b>52+</b></li></ul>
+<p>這裡列的是 padStart 和等寬數字的版本。截止日期寫在標題裡，程式沒執行也看得到。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_zhuyin_ruby.html" style="grid-column:span 3">國字旁邊標注音</a>
+<a class="tile s" href="example_read_more.html" style="grid-column:span 2">超過三行才展開全文</a>
+<a class="tile r" href="example_tax_id_check.html" style="grid-column:span 1">統一編號檢查</a>
+<a class="tile n" href="example_copy_button.html" style="grid-column:2 / span 2">一鍵複製優惠碼和帳號</a>
+<a class="tile gd" href="example_live_search.html" style="grid-column:span 3">中文即時搜尋不亂跳</a>
+<a class="tile r" href="example_mobile_action_bar.html" style="grid-column:span 2">手機底部的聯絡按鈕</a>
+<a class="tile s" href="example_vertical_text.html" style="grid-column:span 2">直排文字，數字也站好</a>
+<a class="tile g full" href="example_reduced_motion.html" style="grid-column:span 2">動畫也能關小聲</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>
