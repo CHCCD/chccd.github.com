@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>減少動態效果範例：prefers-reduced-motion 寫法｜文網</title>
+<meta name="description" content="有些人看到畫面滑動、縮放會頭暈。這個範例依照手機和電腦的「減少動態效果」設定，自動拿掉移動、保留淡入。附完整原始碼、暫停按鈕、哪些動畫該關的對照表與測試方法。">
+<link rel="canonical" href="https://chccd.github.io/example_reduced_motion.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="減少動態效果範例：prefers-reduced-motion 寫法｜文網">
+<meta property="og:description" content="有些人看到畫面滑動、縮放會頭暈。這個範例依照手機和電腦的「減少動態效果」設定，自動拿掉移動、保留淡入。附完整原始碼、暫停按鈕、哪些動畫該關的對照表與測試方法。">
+<meta property="og:url" content="https://chccd.github.io/example_reduced_motion.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=1e3f051f">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "減少動態效果，一個變數就能關", "description": "有些人看到畫面滑動、縮放會頭暈。這個範例依照手機和電腦的「減少動態效果」設定，自動拿掉移動、保留淡入。附完整原始碼、暫停按鈕、哪些動畫該關的對照表與測試方法。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_reduced_motion.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "動畫也能關小聲", "item": "https://chccd.github.io/example_reduced_motion.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 減少動態</nav>
+<h1 class="phrase">減少動態效果，<wbr>一個變數就能關</h1>
+<p>先按「加入清單」看通知滑進來，再切換成「減少動態」按一次，比較有什麼不同。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="動畫也能關小聲示範" class="tall" style="--mh:350px" height="390" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+:root { --move: 1; } /* 1 是正常移動 */
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --move: 0; } /* 0 是完全不移動 */
+}
+
+/* 通知：淡入保留，移動的距離乘上 --move */
+.toast {
+  opacity: 0;
+  translate: calc(140px * var(--move)) 0;
+  transition: opacity 0.25s, translate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.toast.show { opacity: 1; translate: 0 0; }
+
+/* 背景的色塊：會一直動，所以要能暫停 */
+.deco i { animation: float 2.4s ease-in-out infinite alternate; }
+.deco i:nth-child(2) { animation-delay: -0.8s; }
+.deco i:nth-child(3) { animation-delay: -1.6s; }
+@keyframes float { to { translate: 0 calc(-44px * var(--move)); } }
+.paused .deco i { animation-play-state: paused; }
+&lt;/style&gt;&lt;style&gt;body{background:#dfe9e4;overflow-x:hidden}.deco{display:flex;gap:7px;padding-top:50px;margin-bottom:26px}.deco i{width:110px;height:110px;background:#007a4f}.deco i:nth-child(2){background:#b8371a}.deco i:nth-child(3){background:#263832}button{min-height:52px;margin:0 4px 8px 0;padding:0 22px;font:inherit;font-weight:700;color:#101010;background:#fff;border:0;cursor:pointer}button.add{color:#fff;background:#007a4f}button[aria-pressed=true]{color:#fff;background:#101010}.toast{width:fit-content;min-height:58px;margin:14px 0 0;padding:14px 22px;font-weight:700;color:#fff;background:#101010}@media(max-width:560px){body{padding:18px}.deco i{width:84px;height:84px}button{padding:0 16px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;deco&quot; aria-hidden=&quot;true&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+
+&lt;button type=&quot;button&quot; class=&quot;pause&quot; aria-pressed=&quot;false&quot;&gt;暫停背景動畫&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;add&quot;&gt;加入清單&lt;/button&gt;
+
+&lt;p class=&quot;toast&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;script&gt;
+const toast = document.querySelector(&#x27;.toast&#x27;);
+const pause = document.querySelector(&#x27;.pause&#x27;);
+let count = 0;
+let timer;
+
+document.querySelector(&#x27;.add&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+  clearTimeout(timer);
+  toast.classList.remove(&#x27;show&#x27;);
+  toast.getBoundingClientRect(); // 讓瀏覽器先回到起點，連按時才會重播
+  toast.textContent = `已加入，清單裡有 ${++count} 項`;
+  toast.classList.add(&#x27;show&#x27;);
+  timer = setTimeout(() =&gt; toast.classList.remove(&#x27;show&#x27;), 4000);
+});
+
+pause.addEventListener(&#x27;click&#x27;, () =&gt; {
+  const on = document.documentElement.classList.toggle(&#x27;paused&#x27;);
+  pause.setAttribute(&#x27;aria-pressed&#x27;, String(on));
+});
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+<div class="ctls" data-sel="html" data-prop="--move" data-unit="" data-start=""><div class="pick" role="group" aria-label="動態效果"><button type="button" data-v="" aria-pressed="true">跟著系統</button><button type="button" data-v="1" aria-pressed="false">一般動畫</button><button type="button" data-v="0" aria-pressed="false">減少動態</button></div></div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;div class="deco" aria-hidden="true"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+
+&lt;button type="button" class="pause" aria-pressed="false"&gt;暫停背景動畫&lt;/button&gt;
+&lt;button type="button" class="add"&gt;加入清單&lt;/button&gt;
+
+&lt;p class="toast" role="status"&gt;&lt;/p&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>:root { --move: 1; } /* 1 是正常移動 */
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --move: 0; } /* 0 是完全不移動 */
+}
+
+/* 通知：淡入保留，移動的距離乘上 --move */
+.toast {
+  opacity: 0;
+  translate: calc(140px * var(--move)) 0;
+  transition: opacity 0.25s, translate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.toast.show { opacity: 1; translate: 0 0; }
+
+/* 背景的色塊：會一直動，所以要能暫停 */
+.deco i { animation: float 2.4s ease-in-out infinite alternate; }
+.deco i:nth-child(2) { animation-delay: -0.8s; }
+.deco i:nth-child(3) { animation-delay: -1.6s; }
+@keyframes float { to { translate: 0 calc(-44px * var(--move)); } }
+.paused .deco i { animation-play-state: paused; }</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>const toast = document.querySelector('.toast');
+const pause = document.querySelector('.pause');
+let count = 0;
+let timer;
+
+document.querySelector('.add').addEventListener('click', () =&gt; {
+  clearTimeout(timer);
+  toast.classList.remove('show');
+  toast.getBoundingClientRect(); // 讓瀏覽器先回到起點，連按時才會重播
+  toast.textContent = `已加入，清單裡有 ${++count} 項`;
+  toast.classList.add('show');
+  timer = setTimeout(() =&gt; toast.classList.remove('show'), 4000);
+});
+
+pause.addEventListener('click', () =&gt; {
+  const on = document.documentElement.classList.toggle('paused');
+  pause.setAttribute('aria-pressed', String(on));
+});</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。下面三個按鈕是在模擬系統設定，按鈕改的就是 --move。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>用一個數字控制全部的移動</h3><p>移動的距離都乘上 --move。系統設定成減少動態時，它變成 0，整個網站的移動就一起停了，不必每個動畫各寫一次。</p><code>calc(140px * var(--move))</code></div>
+<div><h3>拿掉移動，留下淡入</h3><p>通知還是會慢慢出現，使用者知道剛才的操作成功了。減少動態不是把所有變化都拿掉，是不要滑、不要晃。</p><code>opacity 0.25s</code></div>
+<div><h3>最常卡住的地方</h3><p>直接寫 animation: none，等動畫播完才做下一步的程式就會卡住。這個做法動畫照樣跑完，只是沒有移動。</p><code>animationend</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">哪些該關</h2>
+<div class="prose">
+<h3 id="who">是誰需要這個設定</h3>
+<p>有些人看到大範圍的滑動、縮放或視差捲動，會頭暈、想吐或頭痛，嚴重時要躺下來休息。他們會在手機或電腦上打開「減少動態效果」，網站讀得到這個設定。</p>
+<h3 id="list">哪些要拿掉，哪些可以留</h3>
+<div class="tw"><table>
+<thead><tr><th>動畫</th><th>減少動態時</th></tr></thead>
+<tbody>
+<tr><td>視差捲動、背景跟著滑鼠移動</td><td>拿掉</td></tr>
+<tr><td>捲動時從旁邊滑進來</td><td>拿掉移動，直接顯示或只留淡入</td></tr>
+<tr><td>自動輪播、跑馬燈</td><td>停住，讓使用者自己按下一張</td></tr>
+<tr><td>自動播放的背景影片</td><td>換成一張靜態圖</td></tr>
+<tr><td>按鈕變色、淡入淡出</td><td>可以留</td></tr>
+<tr><td>載入中的進度</td><td>要留，拿掉會以為網頁當掉</td></tr>
+</tbody>
+</table></div>
+<h3 id="pause">一直動的東西，要有暫停按鈕</h3>
+<p>這和上面的設定是兩件事。自動開始、超過 5 秒、旁邊還有其他內容的動畫，W3C 的無障礙標準（2.2.2，A 級）要求提供暫停、停止或隱藏的方法，每個人都用得到。</p>
+<p>這個網站首頁最上方的色塊動畫，就有「暫停背景動畫」的按鈕。</p>
+<h3 id="js">用 JavaScript 做的動畫要另外處理</h3>
+<p>CSS 的設定會自動套用，JavaScript 不會。平滑捲動、Canvas、動畫套件都要自己檢查：</p>
+<pre class="code"><code>const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+function goTop() {
+  scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
+}</code></pre>
+<p>不要在網頁打開時只檢查一次。像範例這樣，每次要動之前再看 calm.matches，使用者中途改設定也會生效。</p>
+<h3 id="old-site">舊網站先這樣補</h3>
+<p>動畫已經寫了很多，沒辦法一個一個改，可以先把時間縮到幾乎沒有：</p>
+<pre class="code"><code>@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}</code></pre>
+<p>這是應急的做法，淡入效果也會一起不見。之後改版時，再換成 --move 的寫法。</p>
+<h3 id="test">怎麼測試</h3>
+<ul>
+<li><strong>iPhone：</strong>設定 → 輔助使用 → 動態效果 → 減少動態效果。</li>
+<li><strong>Windows 11：</strong>設定 → 協助工具 → 視覺效果 → 關閉動畫效果。</li>
+<li><strong>不想改系統設定：</strong>Chrome 開發人員工具的「轉譯」面板可以模擬 prefers-reduced-motion。</li>
+</ul>
+<p>系統版本不同，名稱可能略有差異。</p>
+<h3 id="related">相關範例</h3>
+<ul>
+<li><a href="example_scroll_reveal.html">捲動時淡入</a>：已經加上這個設定。</li>
+<li><a href="example_view_transition.html">換頁轉場</a>：減少動態時會直接換頁。</li>
+</ul>
+<h3 id="source">參考資料</h3>
+<ul>
+<li><a href="https://web.dev/articles/prefers-reduced-motion" target="_blank" rel="noopener noreferrer nofollow">web.dev：prefers-reduced-motion</a></li>
+<li><a href="https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html" target="_blank" rel="noopener noreferrer nofollow">W3C：互動觸發的動畫</a></li>
+<li><a href="https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html" target="_blank" rel="noopener noreferrer nofollow">W3C：暫停、停止、隱藏</a></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>104+</b></li><li>Edge<b>104+</b></li><li>Safari<b>14.1+</b></li><li>Firefox<b>72+</b></li></ul>
+<p>這裡列的是範例用的 translate 屬性的版本。讀取系統設定更早就能用，Chrome 74、Safari 10.1、Firefox 63 以上都支援。舊版瀏覽器只有淡入，沒有移動。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_subgrid_card.html" style="grid-column:span 3">卡片的標題和按鈕對齊</a>
+<a class="tile s" href="example_auto_textarea.html" style="grid-column:span 2">會跟著內容長高的留言框</a>
+<a class="tile r" href="example_scroll_reveal.html" style="grid-column:span 1">捲動時淡入</a>
+<a class="tile n" href="example_mixed_spacing.html" style="grid-column:2 / span 2">中英文混排的間距和標點</a>
+<a class="tile gd" href="example_dark_mode.html" style="grid-column:span 3">深色模式切換不閃白</a>
+<a class="tile r" href="example_popover_tip.html" style="grid-column:span 2">點問號跳出提示泡泡</a>
+<a class="tile s" href="example_fluid_type.html" style="grid-column:span 2">字級縮放計算器</a>
+<a class="tile g full" href="example_view_transition.html" style="grid-column:span 2">換頁時照片滑到定位</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>

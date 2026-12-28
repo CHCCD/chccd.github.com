@@ -225,6 +225,17 @@
   pgB.forEach((b, i) => b.addEventListener('click', () => { pgAt = i; const m = $('img', b); swap(m, pgI, () => { pgI.src = m.src; pgI.alt = b.getAttribute('aria-label').slice(3); pgL.hidden = true; pgD.hidden = false; $('button', pgD).focus({ preventScroll: true }); }); live('ex-page', 'view-transition-name: photo-' + (i + 1) + ';'); }));
   $('button', pgD).addEventListener('click', () => swap(pgI, $('img', pgB[pgAt]), () => { pgD.hidden = true; pgL.hidden = false; pgB[pgAt].focus({ preventScroll: true }); }));
 
+  const vrt = $('#ex-vert .vrt'), [vDir, vNum] = $$('#ex-vert .chk input');
+  const setV = () => { vrt.classList.toggle('flat', !vDir.checked); vrt.classList.toggle('lie', !vNum.checked); live('ex-vert', 'writing-mode: ' + (vDir.checked ? 'vertical-rl' : 'horizontal-tb') + '; text-combine-upright: ' + (vNum.checked ? 'all' : 'none') + ';'); };
+  vDir.addEventListener('change', setV); vNum.addEventListener('change', setV);
+
+  const clm = $('#ex-calm .stage'), clmI = $('#ex-calm .chk input'), clmT = $('#ex-calm .clm-t'); let clmN = 0, clmW;
+  const setClm = () => { clm.style.setProperty('--move', clmI.checked ? 0 : 1); live('ex-calm', '--move: ' + (clmI.checked ? 0 : 1) + ';'); };
+  clmI.checked = mq.matches; setClm();
+  clmI.addEventListener('change', setClm);
+  mq.addEventListener('change', () => { clmI.checked = mq.matches; setClm(); });
+  $('#ex-calm .rvl-b').addEventListener('click', () => { clearTimeout(clmW); clmT.classList.remove('show'); clmT.getBoundingClientRect(); clmT.textContent = '已加入，清單裡有 ' + ++clmN + ' 項'; clmT.classList.add('show'); clmW = setTimeout(() => clmT.classList.remove('show'), 4000); });
+
   /* ---------- 分類 ---------- */
   const cbar = $('.cats'), cbs = $$('button', cbar), exs = $('.exs'), cards = $$('.ex', exs), cs = $('[role=status]', cbar);
   const only = (c, quiet) => {

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>直排文字網頁範例：數字轉正、手機不超出畫面｜文網</title>
+<meta name="description" content="用 CSS writing-mode 做直排中文，由上往下、由右往左讀。數字會自動轉正，手機放不下時從第一行開始左右滑。附 HTML、CSS、JavaScript 原始碼，以及哪些內容適合直排。">
+<link rel="canonical" href="https://chccd.github.io/example_vertical_text.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="直排文字網頁範例：數字轉正、手機不超出畫面｜文網">
+<meta property="og:description" content="用 CSS writing-mode 做直排中文，由上往下、由右往左讀。數字會自動轉正，手機放不下時從第一行開始左右滑。附 HTML、CSS、JavaScript 原始碼，以及哪些內容適合直排。">
+<meta property="og:url" content="https://chccd.github.io/example_vertical_text.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=1e3f051f">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "直排文字網頁，數字也要站好", "description": "用 CSS writing-mode 做直排中文，由上往下、由右往左讀。數字會自動轉正，手機放不下時從第一行開始左右滑。附 HTML、CSS、JavaScript 原始碼，以及哪些內容適合直排。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_vertical_text.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "直排文字，數字也站好", "item": "https://chccd.github.io/example_vertical_text.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 直排文字</nav>
+<h1 class="phrase">直排文字網頁，<wbr>數字也要站好</h1>
+<p>這是一張茶會邀請。切換直排和橫排，看數字、標點和標題旁的線條怎麼跟著變。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="直排文字，數字也站好示範" class="tall" style="--mh:530px" height="480" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+.vertical {
+  writing-mode: vertical-rl; /* 由上往下，再由右往左 */
+  inline-size: min(360px, 80vh); /* 一行的長度，直排時就是高度 */
+  max-width: 100%;
+  overflow-x: auto; /* 要和 writing-mode 寫在同一層 */
+  padding: 28px;
+  line-height: 2;
+}
+.vertical h2 {
+  margin: 0;
+  margin-block-end: 24px; /* 標題和下一行的距離 */
+  padding-block-end: 12px;
+  border-block-end: 4px solid #17c489;
+}
+.upright { text-combine-upright: all; } /* 數字轉正，擠進一格 */
+&lt;/style&gt;&lt;style&gt;body{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-height:100vh;background:#dfe9e4}.vertical[style*=&quot;horizontal&quot;]{inline-size:min(640px,100%)}.vertical{margin:0 auto;background:#fff;font-size:20px}.vertical h2{font-size:36px;font-weight:900;line-height:1.5}.vertical p{margin:0;margin-block-end:14px}@media(max-width:560px){body{padding:14px}.vertical{padding:20px;font-size:18px}.vertical h2{font-size:30px}.vertical p{margin-block-end:8px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;article class=&quot;vertical&quot; lang=&quot;zh-Hant-TW&quot; tabindex=&quot;0&quot; aria-label=&quot;茶會邀請&quot;&gt;
+  &lt;h2&gt;歲末茶會&lt;/h2&gt;
+  &lt;p&gt;天冷的午後，泡一壺熱茶，慢慢聊今年的事。「帶一個杯子就好」，茶葉和點心（三種）都準備好了。&lt;/p&gt;
+  &lt;p&gt;時間：1月16日星期六，下午2點開始。&lt;/p&gt;
+  &lt;p&gt;地點：老街茶館2樓，備有 WiFi。&lt;/p&gt;
+  &lt;p&gt;座位有12個，坐滿為止。&lt;/p&gt;
+&lt;/article&gt;&lt;script&gt;
+// 把一到三位數的數字包起來。網址、電話、時間不會動到
+const article = document.querySelector(&#x27;.vertical&#x27;);
+const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
+const texts = [];
+while (walker.nextNode()) texts.push(walker.currentNode);
+
+for (const text of texts) {
+  const parts = text.data.split(/([A-Za-z0-9]+(?:[.,:\/-]+[A-Za-z0-9]+)*)/);
+  if (!parts.some((part) =&gt; /^\d{1,3}$/.test(part))) continue;
+
+  text.replaceWith(...parts.map((part) =&gt; {
+    if (!/^\d{1,3}$/.test(part)) return part;
+    const span = document.createElement(&#x27;span&#x27;);
+    span.className = &#x27;upright&#x27;;
+    span.textContent = part;
+    return span;
+  }));
+}
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+<div class="ctls" data-sel=".vertical" data-prop="writing-mode" data-unit="" data-start="vertical-rl"><div class="pick" role="group" aria-label="文字方向"><button type="button" data-v="vertical-rl" aria-pressed="true">直排</button><button type="button" data-v="horizontal-tb" aria-pressed="false">橫排</button></div></div>
+<p class="tip">放不下的部分，在白色區塊裡往右滑就看得到。</p>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;article class="vertical" lang="zh-Hant-TW" tabindex="0" aria-label="茶會邀請"&gt;
+  &lt;h2&gt;歲末茶會&lt;/h2&gt;
+  &lt;p&gt;天冷的午後，泡一壺熱茶，慢慢聊今年的事。「帶一個杯子就好」，茶葉和點心（三種）都準備好了。&lt;/p&gt;
+  &lt;p&gt;時間：1月16日星期六，下午2點開始。&lt;/p&gt;
+  &lt;p&gt;地點：老街茶館2樓，備有 WiFi。&lt;/p&gt;
+  &lt;p&gt;座位有12個，坐滿為止。&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>.vertical {
+  writing-mode: vertical-rl; /* 由上往下，再由右往左 */
+  inline-size: min(360px, 80vh); /* 一行的長度，直排時就是高度 */
+  max-width: 100%;
+  overflow-x: auto; /* 要和 writing-mode 寫在同一層 */
+  padding: 28px;
+  line-height: 2;
+}
+.vertical h2 {
+  margin: 0;
+  margin-block-end: 24px; /* 標題和下一行的距離 */
+  padding-block-end: 12px;
+  border-block-end: 4px solid #17c489;
+}
+.upright { text-combine-upright: all; } /* 數字轉正，擠進一格 */</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>// 把一到三位數的數字包起來。網址、電話、時間不會動到
+const article = document.querySelector('.vertical');
+const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
+const texts = [];
+while (walker.nextNode()) texts.push(walker.currentNode);
+
+for (const text of texts) {
+  const parts = text.data.split(/([A-Za-z0-9]+(?:[.,:\/-]+[A-Za-z0-9]+)*)/);
+  if (!parts.some((part) =&gt; /^\d{1,3}$/.test(part))) continue;
+
+  text.replaceWith(...parts.map((part) =&gt; {
+    if (!/^\d{1,3}$/.test(part)) return part;
+    const span = document.createElement('span');
+    span.className = 'upright';
+    span.textContent = part;
+    return span;
+  }));
+}</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>一行就變直排</h3><p>vertical-rl 讓文字由上往下，行由右往左。逗號、引號和括號會自動換成直排的樣子，不用另外處理。</p><code>writing-mode: vertical-rl;</code></div>
+<div><h3>數字要自己轉正</h3><p>直排時，瀏覽器會讓英文和數字躺下來。加上 text-combine-upright，16 就會站好並擠進一格。</p><code>text-combine-upright: all;</code></div>
+<div><h3>最常卡住的地方</h3><p>左右捲動如果設在外面那一層，手機打開會先看到最後一行。和 writing-mode 寫在同一層，才會從第一行開始。</p><code>overflow-x: auto;</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">使用時機</h2>
+<div class="prose">
+<h3 id="when">哪些內容適合直排</h3>
+<div class="tw"><table>
+<thead><tr><th>內容</th><th>建議</th></tr></thead>
+<tbody>
+<tr><td>短詩、書名、標語</td><td>很適合，字少又有氣氛</td></tr>
+<tr><td>邀請函、活動介紹</td><td>適合，重要資訊旁邊再放一份橫排</td></tr>
+<tr><td>餐廳菜單</td><td>菜名可以直排，價格多的時候橫排比較好找</td></tr>
+<tr><td>長篇文章</td><td>不建議，手機要左右滑很久</td></tr>
+<tr><td>操作說明、表格、表單</td><td>不要用</td></tr>
+</tbody>
+</table></div>
+<h3 id="numbers">數字怎麼寫比較好看</h3>
+<ul>
+<li><strong>一到兩位數：</strong>轉正最清楚，日期、樓層、人數都適用。</li>
+<li><strong>三位數：</strong>會被壓窄，字小的時候看不清楚，標題盡量避開。</li>
+<li><strong>四位數以上：</strong>不要硬擠。年份可以寫成「二〇二七年」，價格維持躺著，或改放橫排。</li>
+<li><strong>電話、網址、信箱：</strong>維持躺著，或另外用橫排寫，方便點選和複製。</li>
+</ul>
+<p>text-combine-upright 的規格裡，原本有自動抓幾位數的寫法（digits），但目前沒有瀏覽器支援。所以範例用一小段 JavaScript 把數字包起來。網頁是後台產生的，也可以在後台直接加上 span。</p>
+<h3 id="direction">上下左右改成「行」和「段」</h3>
+<p>寫 margin-bottom，直排時距離還是加在下面，標題和內文之間就黏在一起。改用跟著文字方向走的寫法，切換直排、橫排都不用改：</p>
+<div class="tw"><table>
+<thead><tr><th>原本的寫法</th><th>跟著方向走的寫法</th><th>直排時的位置</th></tr></thead>
+<tbody>
+<tr><td>width</td><td>inline-size</td><td>高度</td></tr>
+<tr><td>margin-bottom</td><td>margin-block-end</td><td>左邊</td></tr>
+<tr><td>padding-top</td><td>padding-block-start</td><td>右邊</td></tr>
+<tr><td>border-bottom</td><td>border-block-end</td><td>左邊</td></tr>
+</tbody>
+</table></div>
+<p>範例標題旁的綠線就是這樣做的。橫排時在下面，直排時自動換到左邊。</p>
+<h3 id="mobile">手機上要注意高度</h3>
+<ul>
+<li>高度不要超過畫面，不然要上下捲才能讀完一行。範例用 min(360px, 80vh)，手機橫放時會自動變矮。</li>
+<li>一行大約 12 到 18 個字，太長會很難找到下一行的開頭。</li>
+<li>左右滑容易和「回上一頁」的手勢搞混，直排內容最好在一到兩個畫面寬以內。</li>
+</ul>
+<p>內容比較長時，手機直接換回橫排最省事：</p>
+<pre class="code"><code>@media (max-width: 600px) {
+  .vertical { writing-mode: horizontal-tb; inline-size: auto; }
+}</code></pre>
+<h3 id="font">字型和標點</h3>
+<p>明體在直排看起來比較像書，適合文學和茶、餐飲類的內容。標點位置不對時，先檢查網頁的 lang 是不是 zh-Hant-TW，可以參考<a href="example_mixed_spacing.html">中英文混排的間距和標點</a>。</p>
+<h3 id="source">參考資料</h3>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-combine-upright" target="_blank" rel="noopener noreferrer nofollow">MDN：text-combine-upright</a></li>
+<li><a href="https://www.w3.org/TR/clreq/" target="_blank" rel="noopener noreferrer nofollow">W3C：中文排版需求</a></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>48+</b></li><li>Edge<b>79+</b></li><li>Safari<b>15.4+</b></li><li>Firefox<b>48+</b></li></ul>
+<p>這裡列的是數字轉正的版本。直排本身更早就能用。更舊的瀏覽器只有數字會躺著，文字照樣是直排。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_auto_textarea.html" style="grid-column:span 3">會跟著內容長高的留言框</a>
+<a class="tile s" href="example_subgrid_card.html" style="grid-column:span 2">卡片的標題和按鈕對齊</a>
+<a class="tile r" href="example_reduced_motion.html" style="grid-column:span 1">動畫也能關小聲</a>
+<a class="tile n" href="example_view_transition.html" style="grid-column:2 / span 2">換頁時照片滑到定位</a>
+<a class="tile gd" href="example_mixed_spacing.html" style="grid-column:span 3">中英文混排的間距和標點</a>
+<a class="tile r" href="example_dark_mode.html" style="grid-column:span 2">深色模式切換不閃白</a>
+<a class="tile s" href="example_popover_tip.html" style="grid-column:span 2">點問號跳出提示泡泡</a>
+<a class="tile g full" href="example_fluid_type.html" style="grid-column:span 2">字級縮放計算器</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>
