@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>統一編號檢查範例：2023 新規則，附 JavaScript｜文網</title>
+<meta name="description" content="輸入統一編號，馬上檢查有沒有打錯。依財政部 2023 年 4 月起的新規則，總和能被 5 整除就正確，並處理第七碼是 7 的情況。附 JavaScript 原始碼、計算過程和表單設計建議。">
+<link rel="canonical" href="https://chccd.github.io/example_tax_id_check.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="統一編號檢查範例：2023 新規則，附 JavaScript｜文網">
+<meta property="og:description" content="輸入統一編號，馬上檢查有沒有打錯。依財政部 2023 年 4 月起的新規則，總和能被 5 整除就正確，並處理第七碼是 7 的情況。附 JavaScript 原始碼、計算過程和表單設計建議。">
+<meta property="og:url" content="https://chccd.github.io/example_tax_id_check.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "統一編號檢查，新規則改除以 5", "description": "輸入統一編號，馬上檢查有沒有打錯。依財政部 2023 年 4 月起的新規則，總和能被 5 整除就正確，並處理第七碼是 7 的情況。附 JavaScript 原始碼、計算過程和表單設計建議。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_tax_id_check.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "統一編號檢查", "item": "https://chccd.github.io/example_tax_id_check.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 表單檢查</nav>
+<h1 class="phrase">統一編號檢查，<wbr>新規則改除以 5</h1>
+<p>打一組統一編號試試看，下面會列出每一碼怎麼算。預設的號碼是財政部公告裡的範例。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="統一編號檢查示範" class="tall" style="--mh:455px" height="460" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+input { font-variant-numeric: tabular-nums; } /* 數字一樣寬，比較好核對 */
+input[aria-invalid=&quot;true&quot;] { border-color: #b8371a; }
+input[aria-invalid=&quot;true&quot;] + p { color: #a02c12; }
+&lt;/style&gt;&lt;style&gt;body{background:#dfe9e4}form,.calc{max-width:640px;margin:0 auto;padding:26px 28px;background:#fff}.calc{padding-top:0}label{display:block;margin-bottom:8px;font-weight:700}input{width:100%;height:62px;padding:0 16px;font:inherit;font-size:28px;font-weight:700;letter-spacing:.12em;color:#101010;background:#fff;border:3px solid #101010;border-radius:0}form p{margin:10px 0 0;min-height:1.7em;font-weight:700;color:#00663f}.cells{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;text-align:center}.cells div{display:grid;gap:2px;padding:8px 0;background:#e9f0ed}.cells b{font-size:22px}.cells span{font-size:14px}.cells i{font-style:normal;font-weight:900;color:#007a4f}.calc p{margin:12px 0 0;min-height:3.4em}@media(max-width:560px){body{padding:12px}form,.calc{padding-left:16px;padding-right:16px}input{font-size:24px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;form&gt;&lt;label for=&quot;tax&quot;&gt;統一編號（選填，需要三聯式發票再填）&lt;/label&gt;&lt;input id=&quot;tax&quot; name=&quot;tax&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; autocomplete=&quot;off&quot; value=&quot;04595257&quot; aria-describedby=&quot;tax-msg&quot;&gt;&lt;p id=&quot;tax-msg&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;div class=&quot;calc&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;script&gt;
+const weights = [1, 2, 1, 2, 1, 2, 4, 1];
+
+function isTaxId(id) {
+  if (!/^\d{8}$/.test(id)) return false;
+
+  // 每一碼乘上權數，再把十位數和個位數相加
+  const sum = [...id].reduce((total, digit, i) =&gt; {
+    const n = digit * weights[i];
+    return total + Math.floor(n / 10) + (n % 10);
+  }, 0);
+
+  // 第七碼是 7 時，那一格可以算 0 或 1，其中一種能整除就對
+  return sum % 5 === 0 || (id[6] === &#x27;7&#x27; &amp;&amp; (sum + 1) % 5 === 0);
+}
+
+const input = document.querySelector(&#x27;#tax&#x27;);
+const message = document.querySelector(&#x27;#tax-msg&#x27;);
+
+function check() {
+  // 全形數字轉半形，再拿掉空白和橫線
+  const id = input.value.normalize(&#x27;NFKC&#x27;).replace(/[\s-]/g, &#x27;&#x27;);
+  let text = &#x27;&#x27;;
+  if (/\D/.test(id)) text = &#x27;統一編號只有數字，請再看一次。&#x27;;
+  else if (id.length &gt; 8) text = `多了 ${id.length - 8} 個數字，統一編號是 8 碼。`;
+  else if (id.length === 8 &amp;&amp; !isTaxId(id)) text = &#x27;這組號碼不對，可能有一個數字打錯了。&#x27;;
+
+  const wrong = text !== &#x27;&#x27;;
+  input.setAttribute(&#x27;aria-invalid&#x27;, String(wrong));
+  if (!wrong &amp;&amp; id.length === 8) text = &#x27;號碼正確。&#x27;;
+  else if (!wrong &amp;&amp; id) text = `還差 ${8 - id.length} 個數字。`;
+  message.textContent = text;
+}
+
+input.addEventListener(&#x27;input&#x27;, check);
+check();
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});(()=&gt;{const o=document.querySelector(&#x27;.calc&#x27;),i=document.querySelector(&#x27;#tax&#x27;);const d=()=&gt;{const v=i.value.normalize(&#x27;NFKC&#x27;).replace(/[\s-]/g,&#x27;&#x27;);if(!/^\d{1,8}$/.test(v)){o.innerHTML=&#x27;&#x27;;return}let s=0;const c=[...v].map((x,k)=&gt;{const n=x*weights[k],r=Math.floor(n/10)+n%10;s+=r;return &#x27;&lt;div&gt;&lt;b&gt;&#x27;+x+&#x27;&lt;/b&gt;&lt;span&gt;×&#x27;+weights[k]+&#x27;&lt;/span&gt;&lt;i&gt;&#x27;+r+&#x27;&lt;/i&gt;&lt;/div&gt;&#x27;}).join(&#x27;&#x27;);const seven=v.length===8&amp;&amp;v[6]===&#x27;7&#x27;;o.innerHTML=&#x27;&lt;div class=&quot;cells&quot;&gt;&#x27;+c+&#x27;&lt;/div&gt;&lt;p&gt;&#x27;+(v.length&lt;8?&#x27;目前加起來是 &#x27;+s:&#x27;全部加起來是 &#x27;+s+&#x27;，除以 5 餘 &#x27;+s%5+(seven?&#x27;。第七碼是 7，再試 &#x27;+(s+1)+&#x27;，餘 &#x27;+(s+1)%5:&#x27;&#x27;))+&#x27;&lt;/p&gt;&#x27;};i.addEventListener(&#x27;input&#x27;,d);d()})();document.querySelector(&#x27;form&#x27;).onsubmit=e=&gt;e.preventDefault();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;form&gt;
+  &lt;label for="tax"&gt;統一編號（選填，需要三聯式發票再填）&lt;/label&gt;
+  &lt;input id="tax" name="tax" type="text" inputmode="numeric" autocomplete="off"
+    value="04595257" aria-describedby="tax-msg"&gt;
+  &lt;p id="tax-msg" role="status"&gt;&lt;/p&gt;
+&lt;/form&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>input { font-variant-numeric: tabular-nums; } /* 數字一樣寬，比較好核對 */
+input[aria-invalid="true"] { border-color: #b8371a; }
+input[aria-invalid="true"] + p { color: #a02c12; }</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>const weights = [1, 2, 1, 2, 1, 2, 4, 1];
+
+function isTaxId(id) {
+  if (!/^\d{8}$/.test(id)) return false;
+
+  // 每一碼乘上權數，再把十位數和個位數相加
+  const sum = [...id].reduce((total, digit, i) =&gt; {
+    const n = digit * weights[i];
+    return total + Math.floor(n / 10) + (n % 10);
+  }, 0);
+
+  // 第七碼是 7 時，那一格可以算 0 或 1，其中一種能整除就對
+  return sum % 5 === 0 || (id[6] === '7' &amp;&amp; (sum + 1) % 5 === 0);
+}
+
+const input = document.querySelector('#tax');
+const message = document.querySelector('#tax-msg');
+
+function check() {
+  // 全形數字轉半形，再拿掉空白和橫線
+  const id = input.value.normalize('NFKC').replace(/[\s-]/g, '');
+  let text = '';
+  if (/\D/.test(id)) text = '統一編號只有數字，請再看一次。';
+  else if (id.length &gt; 8) text = `多了 ${id.length - 8} 個數字，統一編號是 8 碼。`;
+  else if (id.length === 8 &amp;&amp; !isTaxId(id)) text = '這組號碼不對，可能有一個數字打錯了。';
+
+  const wrong = text !== '';
+  input.setAttribute('aria-invalid', String(wrong));
+  if (!wrong &amp;&amp; id.length === 8) text = '號碼正確。';
+  else if (!wrong &amp;&amp; id) text = `還差 ${8 - id.length} 個數字。`;
+  message.textContent = text;
+}
+
+input.addEventListener('input', check);
+check();</code></pre>
+<p class="note">示範另外加了字型、顏色和計算過程的表格，檢查功能只靠這裡的程式碼。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>為什麼要在前台檢查</h3><p>統編抄錯，發票就要作廢重開。填的當下馬上提醒，比事後聯絡客人省事得多。</p><code>isTaxId(id)</code></div>
+<div><h3>新規則也包含舊號碼</h3><p>以前總和要能被 10 整除，現在改成 5。能被 10 整除的一定也能被 5 整除，所以舊的統編照樣會通過。</p><code>sum % 5 === 0</code></div>
+<div><h3>最常卡住的地方</h3><p>欄位寫成 type=&quot;number&quot;，開頭的 0 會不見，04595257 變成七碼。要用文字欄位，再加 inputmode 叫出數字鍵盤。</p><code>inputmode=&quot;numeric&quot;</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">規則和設計</h2>
+<div class="prose">
+<h3 id="rule">檢查規則</h3>
+<ol>
+<li>八個數字依序乘上 1、2、1、2、1、2、4、1。</li>
+<li>乘出來是兩位數，就把十位數和個位數相加。</li>
+<li>全部加總，能被 5 整除就是正確的號碼。</li>
+<li>第七碼是 7 比較特別。7 乘 4 是 28，2 加 8 是 10，1 和 0 都可以拿來算，其中一種能整除就對。</li>
+</ol>
+<p>財政部財政資訊中心在 2021 年底公告修改，因為原本的號碼快用完了。新規則從 2023 年 4 月開始。</p>
+<h3 id="old">舊網站要檢查這裡</h3>
+<p>網站是 2023 年以前做的，很可能還在用「除以 10」。新成立的公司會被擋下來，填了正確的統編也送不出去。可以用下面這幾組測試：</p>
+<div class="tw"><table>
+<thead><tr><th>號碼</th><th>舊規則（10）</th><th>新規則（5）</th></tr></thead>
+<tbody>
+<tr><td>04595257</td><td>通過</td><td>通過</td></tr>
+<tr><td>04595252</td><td>不通過</td><td>通過</td></tr>
+<tr><td>10458575（第七碼是 7）</td><td>通過</td><td>通過</td></tr>
+<tr><td>10458574（第七碼是 7）</td><td>不通過</td><td>通過</td></tr>
+<tr><td>04595253</td><td>不通過</td><td>不通過</td></tr>
+</tbody>
+</table></div>
+<p>第二組和第四組如果顯示錯誤，就是程式還沒更新。前台和後台都要檢查，常常只改了其中一邊。</p>
+<h3 id="limit">檢查碼的限制</h3>
+<ul>
+<li>通過檢查，只代表號碼沒有明顯打錯，不代表真的有這家公司。</li>
+<li>有些錯誤抓不到，例如剛好差 5 的數字。重要的單據還是要查公司名稱。</li>
+<li>前台的檢查可以被略過，送到後台要再檢查一次。</li>
+</ul>
+<h3 id="form">表單怎麼設計</h3>
+<ul>
+<li>大部分的人不需要統編，欄位標示「選填」，或勾選「需要三聯式發票」才出現。</li>
+<li>允許貼上空白、橫線和全形數字，由程式整理，不要叫客人自己刪。</li>
+<li>打到一半不要顯示紅字。還沒打滿八碼時，只提示還差幾個。</li>
+<li>錯誤訊息要說明怎麼改，「格式錯誤」這四個字幫不上忙。</li>
+</ul>
+<h3 id="related">相關範例</h3>
+<ul><li><a href="example_form_validation.html">邊打邊檢查的表單</a>：信箱、電話等一般欄位。</li></ul>
+<h3 id="source">參考資料</h3>
+<ul><li><a href="https://www.fia.gov.tw/singlehtml/3?cntId=c4d9cff38c8642ef8872774ee9987283" target="_blank" rel="noopener noreferrer nofollow">財政部財政資訊中心：營利事業統一編號檢查碼邏輯修正說明</a></li></ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>66+</b></li><li>Edge<b>79+</b></li><li>Safari<b>12.1+</b></li><li>Firefox<b>95+</b></li></ul>
+<p>這裡列的是數字鍵盤（inputmode）的版本。舊版瀏覽器會出現一般鍵盤，檢查功能照常運作。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_live_search.html" style="grid-column:span 3">中文即時搜尋不亂跳</a>
+<a class="tile s" href="example_mobile_action_bar.html" style="grid-column:span 2">手機底部的聯絡按鈕</a>
+<a class="tile r" href="example_reduced_motion.html" style="grid-column:span 1">動畫也能關小聲</a>
+<a class="tile n" href="example_vertical_text.html" style="grid-column:2 / span 2">直排文字，數字也站好</a>
+<a class="tile gd" href="example_subgrid_card.html" style="grid-column:span 3">卡片的標題和按鈕對齊</a>
+<a class="tile r" href="example_auto_textarea.html" style="grid-column:span 2">會跟著內容長高的留言框</a>
+<a class="tile s" href="example_view_transition.html" style="grid-column:span 2">換頁時照片滑到定位</a>
+<a class="tile g full" href="example_mixed_spacing.html" style="grid-column:span 2">中英文混排的間距和標點</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>

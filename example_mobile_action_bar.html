@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手機底部固定按鈕範例：電話、LINE、不擋頁尾｜文網</title>
+<meta name="description" content="手機網站底部固定的電話、LINE、詢問按鈕。捲到最下面不會蓋住頁尾，避開 iPhone 底部的橫條，填表單時自動收起來。附 HTML、CSS、JavaScript 原始碼和按鈕設計建議。">
+<link rel="canonical" href="https://chccd.github.io/example_mobile_action_bar.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="手機底部固定按鈕範例：電話、LINE、不擋頁尾｜文網">
+<meta property="og:description" content="手機網站底部固定的電話、LINE、詢問按鈕。捲到最下面不會蓋住頁尾，避開 iPhone 底部的橫條，填表單時自動收起來。附 HTML、CSS、JavaScript 原始碼和按鈕設計建議。">
+<meta property="og:url" content="https://chccd.github.io/example_mobile_action_bar.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "手機底部聯絡列，不要擋住內容", "description": "手機網站底部固定的電話、LINE、詢問按鈕。捲到最下面不會蓋住頁尾，避開 iPhone 底部的橫條，填表單時自動收起來。附 HTML、CSS、JavaScript 原始碼和按鈕設計建議。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_mobile_action_bar.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "手機底部的聯絡按鈕", "item": "https://chccd.github.io/example_mobile_action_bar.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 手機版</nav>
+<h1 class="phrase">手機底部聯絡列，<wbr>不要擋住內容</h1>
+<p>在下面的手機畫面往下捲。捲到表單時按鈕會收起來，再切換 iPhone 底部橫條看差別。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="手機底部的聯絡按鈕示範" class="tall" style="--mh:620px" height="620" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+.bar {
+  position: sticky; /* 捲到最底時會排在頁尾後面，不會蓋住 */
+  bottom: 0;
+  display: flex;
+  gap: 1px;
+  padding-bottom: env(safe-area-inset-bottom, 0px); /* 避開 iPhone 底部橫條 */
+  background: #0b1512;
+  transition: translate 0.25s;
+}
+.bar a {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+}
+.bar.away { translate: 0 100%; visibility: hidden; }
+
+@media (min-width: 768px) {
+  .bar { display: none; } /* 電腦版不需要 */
+}
+&lt;/style&gt;&lt;style&gt;html{--safe:34px}body{display:grid;place-items:center;padding:20px;background:#dfe9e4}.phone{position:relative;width:min(360px,100%);height:560px;overflow-y:auto;background:#fff;border:10px solid #101010;border-radius:34px;scrollbar-width:none}.phone main{padding:26px 22px 10px}.phone h1{margin:0 0 8px;font-size:30px;font-weight:900}.phone h2{margin:0 0 8px;font-size:22px;font-weight:900}.ph{height:190px;margin:16px 0;background:#007a4f}.ph.b{background:#b8371a}#ask{margin-top:24px;padding:18px;background:#e9f0ed}#ask textarea{display:block;width:100%;margin:6px 0 10px;font:inherit}#ask button{min-height:48px;padding:0 22px;font:inherit;font-weight:700;color:#fff;background:#101010;border:0}footer{padding:22px;color:#fff;background:#263832}.bar{display:flex;z-index:1;padding-bottom:var(--safe)}.bar a{color:#fff;font-weight:700;text-decoration:none;background:#007a4f}.bar a:nth-child(2){background:#005c3b}.bar a:nth-child(3){background:#263832}.home{position:sticky;z-index:2;display:block;bottom:8px;width:120px;height:5px;margin:-5px auto 0;background:#fff;mix-blend-mode:difference;border-radius:9px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;phone&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;手機畫面示範&quot;&gt;&lt;div class=&quot;pg&quot;&gt;&lt;main&gt;&lt;h1&gt;到府修冷氣&lt;/h1&gt;&lt;p&gt;冷氣不冷、漏水、有異音，都可以先拍照給我們看。&lt;/p&gt;&lt;div class=&quot;ph&quot;&gt;&lt;/div&gt;&lt;p&gt;師傅會先說明狀況和費用，你同意之後才開始修。&lt;/p&gt;&lt;div class=&quot;ph b&quot;&gt;&lt;/div&gt;&lt;section id=&quot;ask&quot;&gt;&lt;h2&gt;留下問題&lt;/h2&gt;&lt;label&gt;冷氣的狀況 &lt;textarea rows=&quot;3&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;button type=&quot;button&quot;&gt;送出&lt;/button&gt;&lt;/section&gt;&lt;/main&gt;&lt;footer&gt;服務時間：週一到週六&lt;/footer&gt;&lt;/div&gt;&lt;nav class=&quot;bar&quot; aria-label=&quot;快速聯絡&quot;&gt;&lt;a href=&quot;tel:0212345678&quot;&gt;打電話&lt;/a&gt;&lt;a href=&quot;https://line.me/R/ti/p/@example&quot;&gt;加 LINE&lt;/a&gt;&lt;a href=&quot;#ask&quot;&gt;留言&lt;/a&gt;&lt;/nav&gt;&lt;i class=&quot;home&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;script&gt;
+// 畫面上已經看得到表單，就把按鈕收起來
+const bar = document.querySelector(&#x27;.bar&#x27;);
+const observer = new IntersectionObserver(([entry]) =&gt; {
+  bar.classList.toggle(&#x27;away&#x27;, entry.isIntersecting);
+}, { threshold: 0.4 });
+observer.observe(document.querySelector(&#x27;#ask&#x27;));
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});document.querySelector(&#x27;.bar a:last-child&#x27;).addEventListener(&#x27;click&#x27;,()=&gt;{const p=document.querySelector(&#x27;.phone&#x27;),a=document.querySelector(&#x27;#ask&#x27;);p.scrollTo({top:a.offsetTop-40,behavior:matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches?&#x27;auto&#x27;:&#x27;smooth&#x27;})});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+<div class="ctls" data-sel="html" data-prop="--safe" data-unit="" data-start="34px"><div class="pick" role="group" aria-label="iPhone 底部橫條"><button type="button" data-v="34px" aria-pressed="true">避開底部橫條</button><button type="button" data-v="0px" aria-pressed="false">沒有避開</button></div></div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;main&gt;
+  &lt;h1&gt;到府修冷氣&lt;/h1&gt;
+  &lt;p&gt;冷氣不冷、漏水、有異音，都可以先拍照給我們看。&lt;/p&gt;
+  &lt;p&gt;師傅會先說明狀況和費用，你同意之後才開始修。&lt;/p&gt;
+  &lt;section id="ask"&gt;
+    &lt;h2&gt;留下問題&lt;/h2&gt;
+    &lt;label&gt;冷氣的狀況 &lt;textarea rows="3"&gt;&lt;/textarea&gt;&lt;/label&gt;
+    &lt;button&gt;送出&lt;/button&gt;
+  &lt;/section&gt;
+&lt;/main&gt;
+&lt;footer&gt;服務時間：週一到週六&lt;/footer&gt;
+
+&lt;!-- 放在最後面 --&gt;
+&lt;nav class="bar" aria-label="快速聯絡"&gt;
+  &lt;a href="tel:0212345678"&gt;打電話&lt;/a&gt;
+  &lt;a href="https://line.me/R/ti/p/@example"&gt;加 LINE&lt;/a&gt;
+  &lt;a href="#ask"&gt;留言&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>.bar {
+  position: sticky; /* 捲到最底時會排在頁尾後面，不會蓋住 */
+  bottom: 0;
+  display: flex;
+  gap: 1px;
+  padding-bottom: env(safe-area-inset-bottom, 0px); /* 避開 iPhone 底部橫條 */
+  background: #0b1512;
+  transition: translate 0.25s;
+}
+.bar a {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+}
+.bar.away { translate: 0 100%; visibility: hidden; }
+
+@media (min-width: 768px) {
+  .bar { display: none; } /* 電腦版不需要 */
+}</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>// 畫面上已經看得到表單，就把按鈕收起來
+const bar = document.querySelector('.bar');
+const observer = new IntersectionObserver(([entry]) =&gt; {
+  bar.classList.toggle('away', entry.isIntersecting);
+}, { threshold: 0.4 });
+observer.observe(document.querySelector('#ask'));</code></pre>
+<p class="note">示範畫了一支手機，並用固定的數字模擬 iPhone 底部的高度。實際使用時，env() 會自動取得正確的數值。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>用 sticky，不用 fixed</h3><p>fixed 會一直浮在上面，最後一段內容和頁尾就被蓋住。sticky 放在頁面最後，捲到底時會乖乖排在頁尾下面。</p><code>position: sticky;</code></div>
+<div><h3>避開 iPhone 底部的橫條</h3><p>按鈕貼著螢幕底部，會和回主畫面的手勢打架。env() 會告訴你那一段有多高，沒有橫條的手機就是 0。</p><code>env(safe-area-inset-bottom)</code></div>
+<div><h3>最常卡住的地方</h3><p>env() 一直是 0，通常是漏了 viewport-fit=cover。網頁沒有宣告要使用整個螢幕，瀏覽器就不會給這個數值。</p><code>viewport-fit=cover</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">設計建議</h2>
+<div class="prose">
+<h3 id="viewport">先改這一行</h3>
+<p>在 head 裡的 viewport 加上 viewport-fit=cover：</p>
+<pre class="code"><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"&gt;</code></pre>
+<p>加了之後，手機橫放時內容會延伸到瀏海下面，左右也要記得留 safe-area-inset-left 和 right。</p>
+<h3 id="which">放哪些按鈕</h3>
+<div class="tw"><table>
+<thead><tr><th>行業</th><th>建議放的按鈕</th></tr></thead>
+<tbody>
+<tr><td>到府服務、維修</td><td>打電話、加 LINE</td></tr>
+<tr><td>餐廳</td><td>訂位、看菜單、導航</td></tr>
+<tr><td>診所、美容</td><td>預約、打電話</td></tr>
+<tr><td>B2B、工廠</td><td>索取報價、打電話</td></tr>
+<tr><td>購物網站商品頁</td><td>加入購物車，其他都不要放</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>最多三個。放到五個，每個都太小，也看不出該按哪一個。</li>
+<li>最希望客人做的那一個，顏色最明顯。</li>
+<li>寫字，不要只放圖示。電話圖示大家懂，其他的不一定。</li>
+<li>高度至少 48px，手指才好按。</li>
+</ul>
+<h3 id="hide">什麼時候要收起來</h3>
+<ul>
+<li>畫面上已經有同樣的按鈕或表單，像範例這樣。</li>
+<li>正在打字。鍵盤打開後畫面只剩一半，按鈕列會再吃掉一塊：</li>
+</ul>
+<pre class="code"><code>body:has(input:focus, textarea:focus) .bar { display: none; }</code></pre>
+<h3 id="conflict">和其他浮動的東西打架</h3>
+<p>聊天外掛、回到頂端、Cookie 通知，常常也放在右下角。上線前用真的手機看一次，確認沒有疊在一起。能拿掉的就拿掉，畫面底部只留一排。</p>
+<h3 id="track">看有沒有人按</h3>
+<p>電話和 LINE 連結不會換頁，分析工具預設可能不會記錄。要另外設定點擊事件，才知道這排按鈕有沒有帶來詢問。</p>
+<h3 id="related">相關範例</h3>
+<ul><li><a href="example_sticky_header.html">固定選單不蓋住標題</a>：上方固定選單的做法。</li></ul>
+<h3 id="source">參考資料</h3>
+<ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/env" target="_blank" rel="noopener noreferrer nofollow">MDN：env()</a></li></ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>69+</b></li><li>Edge<b>79+</b></li><li>Safari<b>13+</b></li><li>Firefox<b>65+</b></li></ul>
+<p>更舊的瀏覽器不認得 env()，按鈕會貼著底部，其他功能不受影響。收起來的動畫在舊版會變成直接消失。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_vertical_text.html" style="grid-column:span 3">直排文字，數字也站好</a>
+<a class="tile s" href="example_subgrid_card.html" style="grid-column:span 2">卡片的標題和按鈕對齊</a>
+<a class="tile r" href="example_reduced_motion.html" style="grid-column:span 1">動畫也能關小聲</a>
+<a class="tile n" href="example_auto_textarea.html" style="grid-column:2 / span 2">會跟著內容長高的留言框</a>
+<a class="tile gd" href="example_view_transition.html" style="grid-column:span 3">換頁時照片滑到定位</a>
+<a class="tile r" href="example_mixed_spacing.html" style="grid-column:span 2">中英文混排的間距和標點</a>
+<a class="tile s" href="example_dark_mode.html" style="grid-column:span 2">深色模式切換不閃白</a>
+<a class="tile g full" href="example_popover_tip.html" style="grid-column:span 2">點問號跳出提示泡泡</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>

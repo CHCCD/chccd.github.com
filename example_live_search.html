@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中文即時搜尋範例：注音選字不亂跳，台臺都找得到｜文網</title>
+<meta name="description" content="邊打字邊過濾列表的搜尋框，處理了中文輸入法選字的問題，「台」和「臺」、全形和半形都能找到。附 HTML、CSS、JavaScript 原始碼，以及沒有結果時的處理方式。">
+<link rel="canonical" href="https://chccd.github.io/example_live_search.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="中文即時搜尋範例：注音選字不亂跳，台臺都找得到｜文網">
+<meta property="og:description" content="邊打字邊過濾列表的搜尋框，處理了中文輸入法選字的問題，「台」和「臺」、全形和半形都能找到。附 HTML、CSS、JavaScript 原始碼，以及沒有結果時的處理方式。">
+<meta property="og:url" content="https://chccd.github.io/example_live_search.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "中文即時搜尋，打注音時不亂跳", "description": "邊打字邊過濾列表的搜尋框，處理了中文輸入法選字的問題，「台」和「臺」、全形和半形都能找到。附 HTML、CSS、JavaScript 原始碼，以及沒有結果時的處理方式。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_live_search.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "中文即時搜尋不亂跳", "item": "https://chccd.github.io/example_live_search.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 即時搜尋</nav>
+<h1 class="phrase">中文即時搜尋，<wbr>打注音時不亂跳</h1>
+<p>用注音或拼音打「台中」，選字之前列表不會變。再試試「台 店」，兩個詞都符合的才會留下。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="中文即時搜尋不亂跳示範" class="tall" style="--mh:620px" height="460" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+mark { color: inherit; background: #ffe08a; } /* 標出符合的字 */
+.list li[hidden] { display: none; }
+&lt;/style&gt;&lt;style&gt;body{background:#dfe9e4}search,.list,.empty{display:block;max-width:760px;margin:0 auto}.empty[hidden]{display:none}label{display:block;margin-bottom:8px;font-size:19px;font-weight:900}input{width:100%;height:58px;padding:0 16px;font:inherit;font-size:20px;color:#101010;background:#fff;border:3px solid #101010;border-radius:0}.count{margin:10px 0 14px;font-weight:700}.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px;padding:0;list-style:none}.list li{padding:14px 16px;font-weight:700;background:#fff}.empty{padding:22px 24px;background:#fff}.empty button{padding:0;font:inherit;font-weight:700;color:#007a4f;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}@media(max-width:560px){body{padding:14px}.list{grid-template-columns:1fr 1fr}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;search&gt;
+  &lt;label for=&quot;q&quot;&gt;找分店&lt;/label&gt;
+  &lt;input id=&quot;q&quot; type=&quot;search&quot; autocomplete=&quot;off&quot; placeholder=&quot;例如：台中&quot;&gt;
+  &lt;p class=&quot;count&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;/search&gt;
+&lt;ul class=&quot;list&quot;&gt;
+  &lt;li&gt;台北車站店&lt;/li&gt;
+  &lt;li&gt;臺北信義店&lt;/li&gt;
+  &lt;li&gt;台中勤美店&lt;/li&gt;
+  &lt;li&gt;臺中逢甲店&lt;/li&gt;
+  &lt;li&gt;台南赤崁店&lt;/li&gt;
+  &lt;li&gt;臺南安平店&lt;/li&gt;
+  &lt;li&gt;高雄駁二店&lt;/li&gt;
+  &lt;li&gt;高雄左營店&lt;/li&gt;
+  &lt;li&gt;桃園中壢店&lt;/li&gt;
+  &lt;li&gt;新竹巨城店&lt;/li&gt;
+  &lt;li&gt;花蓮東大門店&lt;/li&gt;
+  &lt;li&gt;台東鐵花村店&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p class=&quot;empty&quot; hidden&gt;找不到符合的分店。試試只打縣市名稱，或&lt;button type=&quot;button&quot;&gt;看全部分店&lt;/button&gt;&lt;/p&gt;&lt;script&gt;
+const input = document.querySelector(&#x27;#q&#x27;);
+const items = [...document.querySelectorAll(&#x27;.list li&#x27;)].map((el) =&gt; ({ el, name: el.textContent }));
+const count = document.querySelector(&#x27;.count&#x27;);
+const empty = document.querySelector(&#x27;.empty&#x27;);
+
+// 全形轉半形、大寫轉小寫，「臺」一律當成「台」
+const plain = (text) =&gt; text.normalize(&#x27;NFKC&#x27;).toLowerCase().replaceAll(&#x27;臺&#x27;, &#x27;台&#x27;);
+
+function mark(name, words) {
+  const text = plain(name);
+  const parts = [];
+  let from = 0;
+  while (from &lt; name.length) {
+    // 找出最前面的符合處
+    const hit = words
+      .map((word) =&gt; ({ at: text.indexOf(word, from), length: word.length }))
+      .filter((h) =&gt; h.at &gt;= 0)
+      .sort((a, b) =&gt; a.at - b.at || b.length - a.length)[0];
+    if (!hit || text.length !== name.length) break;
+    const tag = document.createElement(&#x27;mark&#x27;);
+    tag.textContent = name.slice(hit.at, hit.at + hit.length);
+    parts.push(name.slice(from, hit.at), tag);
+    from = hit.at + hit.length;
+  }
+  return [...parts, name.slice(from)];
+}
+
+function search() {
+  const words = plain(input.value).split(/\s+/).filter(Boolean);
+  let total = 0;
+  for (const { el, name } of items) {
+    const ok = words.every((word) =&gt; plain(name).includes(word));
+    el.hidden = !ok;
+    if (ok) total++;
+    el.replaceChildren(...mark(name, words));
+  }
+  count.textContent = words.length ? `找到 ${total} 間` : `全部 ${total} 間`;
+  empty.hidden = total &gt; 0;
+}
+
+input.addEventListener(&#x27;input&#x27;, (event) =&gt; {
+  if (!event.isComposing) search(); // 還在選字，先不要找
+});
+input.addEventListener(&#x27;compositionend&#x27;, search); // 選好字了
+empty.querySelector(&#x27;button&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+  input.value = &#x27;&#x27;;
+  search();
+  input.focus();
+});
+search();
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;search&gt;
+  &lt;label for="q"&gt;找分店&lt;/label&gt;
+  &lt;input id="q" type="search" autocomplete="off" placeholder="例如：台中"&gt;
+  &lt;p class="count" role="status"&gt;&lt;/p&gt;
+&lt;/search&gt;
+&lt;ul class="list"&gt;
+  &lt;li&gt;台北車站店&lt;/li&gt;
+  &lt;li&gt;臺北信義店&lt;/li&gt;
+  &lt;li&gt;台中勤美店&lt;/li&gt;
+  &lt;li&gt;臺中逢甲店&lt;/li&gt;
+  &lt;li&gt;台南赤崁店&lt;/li&gt;
+  &lt;li&gt;臺南安平店&lt;/li&gt;
+  &lt;li&gt;高雄駁二店&lt;/li&gt;
+  &lt;li&gt;高雄左營店&lt;/li&gt;
+  &lt;li&gt;桃園中壢店&lt;/li&gt;
+  &lt;li&gt;新竹巨城店&lt;/li&gt;
+  &lt;li&gt;花蓮東大門店&lt;/li&gt;
+  &lt;li&gt;台東鐵花村店&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p class="empty" hidden&gt;找不到符合的分店。試試只打縣市名稱，或&lt;button type="button"&gt;看全部分店&lt;/button&gt;&lt;/p&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>mark { color: inherit; background: #ffe08a; } /* 標出符合的字 */
+.list li[hidden] { display: none; }</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>const input = document.querySelector('#q');
+const items = [...document.querySelectorAll('.list li')].map((el) =&gt; ({ el, name: el.textContent }));
+const count = document.querySelector('.count');
+const empty = document.querySelector('.empty');
+
+// 全形轉半形、大寫轉小寫，「臺」一律當成「台」
+const plain = (text) =&gt; text.normalize('NFKC').toLowerCase().replaceAll('臺', '台');
+
+function mark(name, words) {
+  const text = plain(name);
+  const parts = [];
+  let from = 0;
+  while (from &lt; name.length) {
+    // 找出最前面的符合處
+    const hit = words
+      .map((word) =&gt; ({ at: text.indexOf(word, from), length: word.length }))
+      .filter((h) =&gt; h.at &gt;= 0)
+      .sort((a, b) =&gt; a.at - b.at || b.length - a.length)[0];
+    if (!hit || text.length !== name.length) break;
+    const tag = document.createElement('mark');
+    tag.textContent = name.slice(hit.at, hit.at + hit.length);
+    parts.push(name.slice(from, hit.at), tag);
+    from = hit.at + hit.length;
+  }
+  return [...parts, name.slice(from)];
+}
+
+function search() {
+  const words = plain(input.value).split(/\s+/).filter(Boolean);
+  let total = 0;
+  for (const { el, name } of items) {
+    const ok = words.every((word) =&gt; plain(name).includes(word));
+    el.hidden = !ok;
+    if (ok) total++;
+    el.replaceChildren(...mark(name, words));
+  }
+  count.textContent = words.length ? `找到 ${total} 間` : `全部 ${total} 間`;
+  empty.hidden = total &gt; 0;
+}
+
+input.addEventListener('input', (event) =&gt; {
+  if (!event.isComposing) search(); // 還在選字，先不要找
+});
+input.addEventListener('compositionend', search); // 選好字了
+empty.querySelector('button').addEventListener('click', () =&gt; {
+  input.value = '';
+  search();
+  input.focus();
+});
+search();</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>選字的時候先等一下</h3><p>用注音打「台中」，過程中欄位裡會先出現 ㄊㄞ。這時就搜尋，列表會瞬間清空又跳回來。等選好字再找，畫面才穩定。</p><code>event.isComposing</code></div>
+<div><h3>台和臺都要找得到</h3><p>店名寫「臺中」，客人打「台中」，電腦會認為是不同的字。比對之前先統一，全形的數字和英文也一起處理。</p><code>replaceAll(&#x27;臺&#x27;, &#x27;台&#x27;)</code></div>
+<div><h3>最常卡住的地方</h3><p>只看 isComposing 會漏掉最後一次。Chrome 選好字時，欄位的最後一次通知仍然算在選字中，要另外監聽 compositionend。</p><code>&#x27;compositionend&#x27;</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">搜尋設計</h2>
+<div class="prose">
+<h3 id="when">什麼時候適合即時搜尋</h3>
+<div class="tw"><table>
+<thead><tr><th>情況</th><th>建議</th></tr></thead>
+<tbody>
+<tr><td>項目在 10 個以下</td><td>不用搜尋，直接列出來</td></tr>
+<tr><td>十幾到幾百個，已經在頁面上</td><td>適合這個做法</td></tr>
+<tr><td>上千個，或資料在後台</td><td>送到後台查，並且等使用者停下來 0.3 秒再送</td></tr>
+<tr><td>需要用條件挑選，例如地區、價格</td><td>先給分類按鈕，搜尋當輔助</td></tr>
+</tbody>
+</table></div>
+<h3 id="same">還有哪些字要當成一樣</h3>
+<ul>
+<li>台、臺：地名最常遇到。</li>
+<li>全形和半形：Ａ４ 和 A4，normalize('NFKC') 會處理。</li>
+<li>行業用字：例如「咖哩」和「咖喱」、「螢幕」和「屏幕」，可以在每個項目加上別名一起比對。</li>
+</ul>
+<p>別名放在 data-alias 裡，比對時和名稱接在一起就好：</p>
+<pre class="code"><code>&lt;li data-alias="北車 火車站"&gt;台北車站店&lt;/li&gt;</code></pre>
+<h3 id="empty">找不到的時候</h3>
+<p>只顯示空白，客人會以為網站壞了。要說明找不到，並給下一步：換個短一點的詞、看全部，或直接打電話問。</p>
+<h3 id="safe">標示符合的字要小心</h3>
+<p>很多教學用 innerHTML 把文字換成加了標籤的版本。使用者輸入的內容也會被當成 HTML，可能被塞進惡意程式。範例用 createElement 建立標籤，就沒有這個問題。</p>
+<h3 id="a11y">讓螢幕閱讀器知道結果</h3>
+<p>列表變了，看不到畫面的人不會知道。範例在 role="status" 的段落寫「找到 4 間」，螢幕閱讀器會自動念出來。</p>
+<h3 id="enter">按 Enter 的陷阱</h3>
+<p>注音選字時常按 Enter 確認。如果你的搜尋框是按 Enter 才送出，也要先檢查 event.isComposing，不然字還沒選好就送出去了。聊天室和留言框最常發生。</p>
+<h3 id="source">參考資料</h3>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/InputEvent/isComposing" target="_blank" rel="noopener noreferrer nofollow">MDN：InputEvent.isComposing</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/compositionend_event" target="_blank" rel="noopener noreferrer nofollow">MDN：compositionend</a></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>85+</b></li><li>Edge<b>85+</b></li><li>Safari<b>13.1+</b></li><li>Firefox<b>77+</b></li></ul>
+<p>這裡列的是 replaceAll 的版本。search 標籤比較新，舊版瀏覽器會當成一般區塊，不影響使用。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_mobile_action_bar.html" style="grid-column:span 3">手機底部的聯絡按鈕</a>
+<a class="tile s" href="example_vertical_text.html" style="grid-column:span 2">直排文字，數字也站好</a>
+<a class="tile r" href="example_reduced_motion.html" style="grid-column:span 1">動畫也能關小聲</a>
+<a class="tile n" href="example_subgrid_card.html" style="grid-column:2 / span 2">卡片的標題和按鈕對齊</a>
+<a class="tile gd" href="example_auto_textarea.html" style="grid-column:span 3">會跟著內容長高的留言框</a>
+<a class="tile r" href="example_view_transition.html" style="grid-column:span 2">換頁時照片滑到定位</a>
+<a class="tile s" href="example_mixed_spacing.html" style="grid-column:span 2">中英文混排的間距和標點</a>
+<a class="tile g full" href="example_dark_mode.html" style="grid-column:span 2">深色模式切換不閃白</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>
