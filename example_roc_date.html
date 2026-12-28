@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>民國年轉西元年範例：115/12/29 怎麼打都看得懂｜文網</title>
+<meta name="description" content="輸入 115/12/29、民國115年12月29日、1151229 或西元日期，自動判斷並轉換，同時檢查日期存不存在。用瀏覽器內建的功能顯示民國年和星期。附 JavaScript 原始碼。">
+<link rel="canonical" href="https://chccd.github.io/example_roc_date.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="民國年轉西元年範例：115/12/29 怎麼打都看得懂｜文網">
+<meta property="og:description" content="輸入 115/12/29、民國115年12月29日、1151229 或西元日期，自動判斷並轉換，同時檢查日期存不存在。用瀏覽器內建的功能顯示民國年和星期。附 JavaScript 原始碼。">
+<meta property="og:url" content="https://chccd.github.io/example_roc_date.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "民國年日期，怎麼打都看得懂", "description": "輸入 115/12/29、民國115年12月29日、1151229 或西元日期，自動判斷並轉換，同時檢查日期存不存在。用瀏覽器內建的功能顯示民國年和星期。附 JavaScript 原始碼。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_roc_date.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "民國年和西元年互換", "item": "https://chccd.github.io/example_roc_date.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 民國日期</nav>
+<h1 class="phrase">民國年日期，<wbr>怎麼打都看得懂</h1>
+<p>換幾種寫法試試看：115/12/29、1151229、2026-12-29，或打一個不存在的 2 月 30 日。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="民國年和西元年互換示範" class="tall" style="--mh:440px" height="400" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+
+&lt;/style&gt;&lt;style&gt;body{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-height:100vh;background:#dfe9e4}.card{width:min(700px,100%);margin:0 auto;padding:26px 28px;background:#fff}label{display:block;margin-bottom:8px;font-size:19px;font-weight:900}input{width:100%;height:60px;padding:0 16px;font:inherit;font-size:24px;font-weight:700;color:#101010;background:#fff;border:3px solid #101010;border-radius:0}input[aria-invalid=true]{border-color:#b8371a}p{margin:12px 0 14px;min-height:3.2em;font-size:21px;font-weight:900;line-height:1.6;color:#00663f}input[aria-invalid=true]+p{color:#a02c12}.try{display:flex;flex-wrap:wrap;gap:7px}.try button{min-height:46px;padding:0 14px;font:inherit;font-weight:700;color:#101010;background:#e9f0ed;border:0;cursor:pointer}@media(max-width:560px){body{padding:12px}.card{padding:20px 16px}p{font-size:19px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;card&quot;&gt;&lt;label for=&quot;date&quot;&gt;日期（民國、西元都可以）&lt;/label&gt;&lt;input id=&quot;date&quot; type=&quot;text&quot; value=&quot;115/12/29&quot; autocomplete=&quot;off&quot; aria-describedby=&quot;date-msg&quot;&gt;&lt;p id=&quot;date-msg&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;div class=&quot;try&quot;&gt;&lt;button type=&quot;button&quot;&gt;民國95年1月1日&lt;/button&gt;&lt;button type=&quot;button&quot;&gt;1151229&lt;/button&gt;&lt;button type=&quot;button&quot;&gt;2026-12-29&lt;/button&gt;&lt;button type=&quot;button&quot;&gt;115/2/30&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;script&gt;
+function parseDate(text) {
+  const clean = text.normalize(&#x27;NFKC&#x27;).replace(/\s|民國|西元|日/g, &#x27;&#x27;);
+
+  const parts =
+    // 115/12/29、2026-12-29、115年12月29
+    clean.match(/^(\d{1,4})[年/.-](\d{1,2})[月/.-](\d{1,2})$/) ??
+    // 20261229
+    clean.match(/^(\d{4})(\d{2})(\d{2})$/) ??
+    // 1151229、950101
+    clean.match(/^(\d{2,3})(\d{2})(\d{2})$/);
+  if (!parts) return null;
+
+  let [year, month, day] = parts.slice(1).map(Number);
+  if (year &lt; 1000) year += 1911; // 民國年
+
+  // 2 月 30 日會自動變成 3 月 2 日，換回來比對就知道存不存在
+  const date = new Date(Date.UTC(year, month - 1, day));
+  const real = date.getUTCMonth() === month - 1 &amp;&amp; date.getUTCDate() === day;
+  return real ? date : null;
+}
+
+const options = { year: &#x27;numeric&#x27;, month: &#x27;long&#x27;, day: &#x27;numeric&#x27;, timeZone: &#x27;UTC&#x27; };
+const roc = new Intl.DateTimeFormat(&#x27;zh-TW-u-ca-roc&#x27;, options);
+const ad = new Intl.DateTimeFormat(&#x27;zh-TW&#x27;, { ...options, weekday: &#x27;long&#x27; });
+
+const input = document.querySelector(&#x27;#date&#x27;);
+const message = document.querySelector(&#x27;#date-msg&#x27;);
+
+function show() {
+  const date = parseDate(input.value);
+  input.setAttribute(&#x27;aria-invalid&#x27;, String(!date &amp;&amp; input.value !== &#x27;&#x27;));
+  if (date) message.textContent = `${roc.format(date)}，西元 ${ad.format(date)}`;
+  else message.textContent = input.value ? &#x27;看不懂這個日期，或這一天不存在。&#x27; : &#x27;&#x27;;
+}
+
+input.addEventListener(&#x27;input&#x27;, show);
+show();
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});document.querySelector(&#x27;.try&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{const b=e.target.closest(&#x27;button&#x27;);if(b){input.value=b.textContent;show()}});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;label for="date"&gt;日期（民國、西元都可以）&lt;/label&gt;
+&lt;input id="date" type="text" value="115/12/29" autocomplete="off" aria-describedby="date-msg"&gt;
+&lt;p id="date-msg" role="status"&gt;&lt;/p&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code></code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>function parseDate(text) {
+  const clean = text.normalize('NFKC').replace(/\s|民國|西元|日/g, '');
+
+  const parts =
+    // 115/12/29、2026-12-29、115年12月29
+    clean.match(/^(\d{1,4})[年/.-](\d{1,2})[月/.-](\d{1,2})$/) ??
+    // 20261229
+    clean.match(/^(\d{4})(\d{2})(\d{2})$/) ??
+    // 1151229、950101
+    clean.match(/^(\d{2,3})(\d{2})(\d{2})$/);
+  if (!parts) return null;
+
+  let [year, month, day] = parts.slice(1).map(Number);
+  if (year &lt; 1000) year += 1911; // 民國年
+
+  // 2 月 30 日會自動變成 3 月 2 日，換回來比對就知道存不存在
+  const date = new Date(Date.UTC(year, month - 1, day));
+  const real = date.getUTCMonth() === month - 1 &amp;&amp; date.getUTCDate() === day;
+  return real ? date : null;
+}
+
+const options = { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' };
+const roc = new Intl.DateTimeFormat('zh-TW-u-ca-roc', options);
+const ad = new Intl.DateTimeFormat('zh-TW', { ...options, weekday: 'long' });
+
+const input = document.querySelector('#date');
+const message = document.querySelector('#date-msg');
+
+function show() {
+  const date = parseDate(input.value);
+  input.setAttribute('aria-invalid', String(!date &amp;&amp; input.value !== ''));
+  if (date) message.textContent = `${roc.format(date)}，西元 ${ad.format(date)}`;
+  else message.textContent = input.value ? '看不懂這個日期，或這一天不存在。' : '';
+}
+
+input.addEventListener('input', show);
+show();</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>讓人用習慣的方式打</h3><p>長輩習慣寫民國，外商習慣寫西元，會計常打七位數字。由程式判斷，不要規定格式再顯示「格式錯誤」。</p><code>year &lt; 1000</code></div>
+<div><h3>瀏覽器本來就會民國年</h3><p>不用自己減 1911 再組字。Intl 加上 ca-roc 就會輸出「民國115年」，連民國前都算得對。</p><code>&#x27;zh-TW-u-ca-roc&#x27;</code></div>
+<div><h3>最常卡住的地方</h3><p>用 new Date(&quot;2026-12-29&quot;) 再換成當地時間，在美洲會變成前一天。只有日期、沒有時間的資料，全程用 UTC 處理。</p><code>timeZone: &#x27;UTC&#x27;</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">日期欄位設計</h2>
+<div class="prose">
+<h3 id="which">日曆、選單還是打字</h3>
+<div class="tw"><table>
+<thead><tr><th>要填的日期</th><th>建議</th></tr></thead>
+<tbody>
+<tr><td>生日</td><td>打字，或年月日三個欄位。用日曆往回翻四十年很痛苦</td></tr>
+<tr><td>預約、入住日期</td><td>日曆，要看星期幾</td></tr>
+<tr><td>發票、合約日期</td><td>打字，手上就有資料可以照抄</td></tr>
+<tr><td>大概的時間</td><td>選單，例如「這個月」、「三個月內」</td></tr>
+</tbody>
+</table></div>
+<p>瀏覽器內建的 input type="date" 很方便，但顯示的是西元年，沒辦法改成民國。客人以年長者為主時，要另外處理。</p>
+<h3 id="ambiguous">「95/1/1」是哪一年</h3>
+<p>可能是民國 95 年（2006），也可能有人想打 1995。範例一律當成民國年，並把結果用兩種寫法顯示出來，打錯的人一眼就會發現。不要默默轉換，一定要讓人看得到。</p>
+<h3 id="save">後台怎麼存</h3>
+<ul>
+<li>一律存成西元的 2026-12-29，排序和計算才不會錯。</li>
+<li>顯示的時候再換成民國。</li>
+<li>匯出 Excel 時，民國年欄位要當成文字，不然 115/12/29 會被 Excel 自己改掉。</li>
+</ul>
+<h3 id="leap">閏年要注意</h3>
+<p>民國年加 1911 才能判斷閏年。民國 113 年（2024）有 2 月 29 日，民國 114 年沒有。範例用電腦的日期功能檢查，不用自己寫規則。</p>
+<h3 id="other">其他寫法</h3>
+<p>想顯示 115/01/05 這種格式，把月和日改成 2-digit，再拿掉前面的「民國」：</p>
+<pre class="code"><code>new Intl.DateTimeFormat('zh-TW-u-ca-roc', {
+  year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'UTC',
+}).format(date).replace('民國', ''); // 115/01/05</code></pre>
+<h3 id="source">參考資料</h3>
+<ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat" target="_blank" rel="noopener noreferrer nofollow">MDN：Intl.DateTimeFormat</a></li></ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>80+</b></li><li>Edge<b>80+</b></li><li>Safari<b>13.1+</b></li><li>Firefox<b>74+</b></li></ul>
+<p>這裡列的是 ?? 語法的版本。民國年的功能更早就有，把 ?? 改成一般判斷，更舊的瀏覽器也能用。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_star_rating.html" style="grid-column:span 3">可以點的評分星星</a>
+<a class="tile s" href="example_image_upload.html" style="grid-column:span 2">圖片上傳前先縮小</a>
+<a class="tile r" href="example_money_chinese.html" style="grid-column:span 1">金額轉大寫國字</a>
+<a class="tile n" href="example_quantity_stepper.html" style="grid-column:2 / span 2">購物車的數量加減</a>
+<a class="tile gd" href="example_password_toggle.html" style="grid-column:span 3">顯示密碼的按鈕</a>
+<a class="tile r" href="example_youtube_facade.html" style="grid-column:span 2">YouTube 影片點了才載入</a>
+<a class="tile s" href="example_print_styles.html" style="grid-column:span 2">網頁列印得漂亮</a>
+<a class="tile g full" href="example_article_toc.html" style="grid-column:span 2">自動產生的文章目錄</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>

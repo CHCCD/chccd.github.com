@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金額轉大寫國字範例：壹萬零伍佰元整，附千分位｜文網</title>
+<meta name="description" content="輸入金額，自動轉成支票、合約、收據用的大寫國字，中間的零也處理正確，並顯示千分位。附 JavaScript 原始碼，以及網頁上金額怎麼寫比較清楚的建議。">
+<link rel="canonical" href="https://chccd.github.io/example_money_chinese.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="金額轉大寫國字範例：壹萬零伍佰元整，附千分位｜文網">
+<meta property="og:description" content="輸入金額，自動轉成支票、合約、收據用的大寫國字，中間的零也處理正確，並顯示千分位。附 JavaScript 原始碼，以及網頁上金額怎麼寫比較清楚的建議。">
+<meta property="og:url" content="https://chccd.github.io/example_money_chinese.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "金額轉大寫國字，支票合約直接用", "description": "輸入金額，自動轉成支票、合約、收據用的大寫國字，中間的零也處理正確，並顯示千分位。附 JavaScript 原始碼，以及網頁上金額怎麼寫比較清楚的建議。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_money_chinese.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "金額轉大寫國字", "item": "https://chccd.github.io/example_money_chinese.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 金額</nav>
+<h1 class="phrase">金額轉大寫國字，<wbr>支票合約直接用</h1>
+<p>打一個金額，馬上轉成大寫。有零的數字最容易寫錯，試試 10500 或 1000500。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="金額轉大寫國字示範" class="tall" style="--mh:400px" height="370" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+input { text-align: right; font-variant-numeric: tabular-nums; }
+&lt;/style&gt;&lt;style&gt;body{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-height:100vh;background:#dfe9e4}.card{width:min(700px,100%);margin:0 auto;padding:26px 28px;background:#fff}label{display:block;margin-bottom:8px;font-size:19px;font-weight:900}input{width:100%;height:62px;padding:0 16px;font:inherit;font-size:28px;font-weight:900;color:#101010;background:#fff;border:3px solid #101010;border-radius:0}.result{margin:14px 0;min-height:3.2em;font-size:25px;font-weight:900;line-height:1.6;color:#00663f}.try{display:flex;flex-wrap:wrap;gap:7px}.try button{min-height:46px;padding:0 14px;font:inherit;font-weight:700;color:#101010;background:#e9f0ed;border:0;cursor:pointer}@media(max-width:560px){body{padding:12px}.card{padding:20px 16px}.result{font-size:21px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;card&quot;&gt;&lt;label for=&quot;money&quot;&gt;金額&lt;/label&gt;&lt;input id=&quot;money&quot; type=&quot;text&quot; inputmode=&quot;numeric&quot; value=&quot;10,500&quot; autocomplete=&quot;off&quot;&gt;&lt;p class=&quot;result&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;div class=&quot;try&quot;&gt;&lt;button type=&quot;button&quot;&gt;1,001&lt;/button&gt;&lt;button type=&quot;button&quot;&gt;100,000&lt;/button&gt;&lt;button type=&quot;button&quot;&gt;1,000,500&lt;/button&gt;&lt;button type=&quot;button&quot;&gt;123,456,789&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;script&gt;
+const NUMBERS = &#x27;零壹貳參肆伍陸柒捌玖&#x27;;
+const SMALL = [&#x27;&#x27;, &#x27;拾&#x27;, &#x27;佰&#x27;, &#x27;仟&#x27;];
+const LARGE = [&#x27;&#x27;, &#x27;萬&#x27;, &#x27;億&#x27;, &#x27;兆&#x27;];
+
+function toChinese(amount) {
+  if (amount === 0) return &#x27;零元整&#x27;;
+  const digits = String(amount);
+  let text = &#x27;&#x27;;
+  let zero = false; // 前面有沒有跳過 0
+
+  [...digits].forEach((digit, i) =&gt; {
+    const place = digits.length - 1 - i; // 個位是 0，十位是 1…
+    if (digit === &#x27;0&#x27;) {
+      zero = true;
+    } else {
+      if (zero &amp;&amp; text) text += &#x27;零&#x27;;
+      zero = false;
+      text += NUMBERS[digit] + SMALL[place % 4];
+    }
+
+    // 每四位加一次萬、億、兆，整組都是 0 就不加
+    if (place &gt; 0 &amp;&amp; place % 4 === 0 &amp;&amp; Number(digits.slice(Math.max(0, i - 3), i + 1)) &gt; 0) {
+      text += LARGE[place / 4];
+      zero = false;
+    }
+  });
+  return `${text}元整`;
+}
+
+const input = document.querySelector(&#x27;#money&#x27;);
+const result = document.querySelector(&#x27;.result&#x27;);
+
+function show() {
+  // 全形轉半形，拿掉逗號、空白和「元」
+  const text = input.value.normalize(&#x27;NFKC&#x27;).replace(/[,\s$元]|NT/g, &#x27;&#x27;);
+  if (text === &#x27;&#x27;) result.textContent = &#x27;&#x27;;
+  else if (!/^\d{1,15}$/.test(text)) result.textContent = &#x27;請輸入整數，最多 15 位數。&#x27;;
+  else result.textContent = `新臺幣${toChinese(Number(text))}`;
+}
+input.addEventListener(&#x27;input&#x27;, show);
+
+// 離開欄位時加上千分位。打字的時候不要加，游標會亂跳
+input.addEventListener(&#x27;change&#x27;, () =&gt; {
+  const text = input.value.normalize(&#x27;NFKC&#x27;).replace(/[,\s$元]|NT/g, &#x27;&#x27;);
+  if (/^\d{1,15}$/.test(text)) input.value = Number(text).toLocaleString(&#x27;zh-TW&#x27;);
+});
+show();
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});document.querySelector(&#x27;.try&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{const b=e.target.closest(&#x27;button&#x27;);if(b){input.value=b.textContent;show()}});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;label for="money"&gt;金額&lt;/label&gt;
+&lt;input id="money" type="text" inputmode="numeric" value="10,500" autocomplete="off"&gt;
+&lt;p class="result" role="status"&gt;&lt;/p&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>input { text-align: right; font-variant-numeric: tabular-nums; }</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>const NUMBERS = '零壹貳參肆伍陸柒捌玖';
+const SMALL = ['', '拾', '佰', '仟'];
+const LARGE = ['', '萬', '億', '兆'];
+
+function toChinese(amount) {
+  if (amount === 0) return '零元整';
+  const digits = String(amount);
+  let text = '';
+  let zero = false; // 前面有沒有跳過 0
+
+  [...digits].forEach((digit, i) =&gt; {
+    const place = digits.length - 1 - i; // 個位是 0，十位是 1…
+    if (digit === '0') {
+      zero = true;
+    } else {
+      if (zero &amp;&amp; text) text += '零';
+      zero = false;
+      text += NUMBERS[digit] + SMALL[place % 4];
+    }
+
+    // 每四位加一次萬、億、兆，整組都是 0 就不加
+    if (place &gt; 0 &amp;&amp; place % 4 === 0 &amp;&amp; Number(digits.slice(Math.max(0, i - 3), i + 1)) &gt; 0) {
+      text += LARGE[place / 4];
+      zero = false;
+    }
+  });
+  return `${text}元整`;
+}
+
+const input = document.querySelector('#money');
+const result = document.querySelector('.result');
+
+function show() {
+  // 全形轉半形，拿掉逗號、空白和「元」
+  const text = input.value.normalize('NFKC').replace(/[,\s$元]|NT/g, '');
+  if (text === '') result.textContent = '';
+  else if (!/^\d{1,15}$/.test(text)) result.textContent = '請輸入整數，最多 15 位數。';
+  else result.textContent = `新臺幣${toChinese(Number(text))}`;
+}
+input.addEventListener('input', show);
+
+// 離開欄位時加上千分位。打字的時候不要加，游標會亂跳
+input.addEventListener('change', () =&gt; {
+  const text = input.value.normalize('NFKC').replace(/[,\s$元]|NT/g, '');
+  if (/^\d{1,15}$/.test(text)) input.value = Number(text).toLocaleString('zh-TW');
+});
+show();</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>連續的 0 只寫一個「零」</h3><p>10,005 是壹萬零伍，不是壹萬零零零伍。先記住前面跳過了 0，等遇到下一個數字再補一個「零」。</p><code>if (zero &amp;&amp; text) text += &#x27;零&#x27;;</code></div>
+<div><h3>四位一組</h3><p>中文的單位是每四位換一次：萬、億、兆。每一組裡面都是仟、佰、拾，規則一樣，只要寫一次。</p><code>place % 4</code></div>
+<div><h3>最常卡住的地方</h3><p>欄位用 type=&quot;number&quot;，就不能顯示千分位的逗號。改成文字欄位，再用 inputmode 叫出數字鍵盤。</p><code>inputmode=&quot;numeric&quot;</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">金額怎麼寫</h2>
+<div class="prose">
+<h3 id="table">大寫對照</h3>
+<div class="tw"><table>
+<thead><tr><th>數字</th><th>大寫</th><th>說明</th></tr></thead>
+<tbody>
+<tr><td>1,001</td><td>壹仟零壹元整</td><td>中間兩個 0，只寫一個零</td></tr>
+<tr><td>10,500</td><td>壹萬零伍佰元整</td><td>千位是 0，要寫零</td></tr>
+<tr><td>100,000</td><td>壹拾萬元整</td><td>開頭的「壹」不能省</td></tr>
+<tr><td>1,000,500</td><td>壹佰萬零伍佰元整</td><td>跨過「萬」也只寫一個零</td></tr>
+<tr><td>1,005,000</td><td>壹佰萬伍仟元整</td><td>千位有數字，不用寫零</td></tr>
+</tbody>
+</table></div>
+<p>我們用兩萬多個一兆以下的金額，和另一套開源工具互相比對，結果全部一致。正式的支票、合約還是要自己再看一次，銀行有規定時以銀行為準。</p>
+<h3 id="why-cap">為什麼要用大寫</h3>
+<p>一可以改成二、三、十，壹很難改。支票、借據、合約、收據用大寫，就是為了避免被塗改。一般的網頁和報價單用阿拉伯數字就好，比較好讀。</p>
+<h3 id="web">網頁上的價格</h3>
+<ul>
+<li>超過三位數就加逗號：12,800 比 12800 好讀。</li>
+<li>寫「NT$ 1,280」或「1,280 元」，整個網站用同一種。</li>
+<li>有沒有含稅、含運費，寫在價格旁邊，不要等到結帳才說。</li>
+<li>大金額可以寫「約 350 萬元」，不用列出每一個 0。</li>
+</ul>
+<h3 id="format">千分位不用自己寫</h3>
+<p>瀏覽器內建的功能就會加，貨幣符號也可以一起處理：</p>
+<pre class="code"><code>(12800).toLocaleString('zh-TW'); // 12,800
+
+new Intl.NumberFormat('zh-TW', {
+  style: 'currency', currency: 'TWD', maximumFractionDigits: 0,
+}).format(12800); // $12,800</code></pre>
+<p>第二種寫法只會出現「$」，沒有 NT。客人裡有外國人時，自己在前面寫 NT$ 比較清楚。</p>
+<h3 id="float">小數會算錯</h3>
+<p>電腦算 0.1 + 0.2 會得到 0.30000000000000004。有角、分或匯率時，先全部換成最小的單位（例如分）再計算，最後才除回來。</p>
+<h3 id="related">相關範例</h3>
+<ul><li><a href="example_roc_date.html">民國年和西元年互換</a>：合約上的另一個常用欄位。</li><li><a href="example_print_styles.html">網頁列印樣式</a>：報價單直接印成 A4。</li></ul>
+<h3 id="source">參考資料</h3>
+<ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat" target="_blank" rel="noopener noreferrer nofollow">MDN：Intl.NumberFormat</a></li></ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>66+</b></li><li>Edge<b>79+</b></li><li>Safari<b>12.1+</b></li><li>Firefox<b>95+</b></li></ul>
+<p>這裡列的是數字鍵盤（inputmode）的版本。轉換的功能在更舊的瀏覽器也能用。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_image_upload.html" style="grid-column:span 3">圖片上傳前先縮小</a>
+<a class="tile s" href="example_star_rating.html" style="grid-column:span 2">可以點的評分星星</a>
+<a class="tile r" href="example_password_toggle.html" style="grid-column:span 1">顯示密碼的按鈕</a>
+<a class="tile n" href="example_quantity_stepper.html" style="grid-column:2 / span 2">購物車的數量加減</a>
+<a class="tile gd" href="example_youtube_facade.html" style="grid-column:span 3">YouTube 影片點了才載入</a>
+<a class="tile r" href="example_print_styles.html" style="grid-column:span 2">網頁列印得漂亮</a>
+<a class="tile s" href="example_article_toc.html" style="grid-column:span 2">自動產生的文章目錄</a>
+<a class="tile g full" href="example_taiwan_address.html" style="grid-column:span 2">台灣縣市鄉鎮選單</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>

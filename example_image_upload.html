@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圖片上傳預覽範例：可拖放，送出前自動縮小｜文網</title>
+<meta name="description" content="選照片或拖進來就能預覽、移除，並在瀏覽器裡先縮小再上傳，手機照片不再傳很久。縮小後也不含拍照地點。附 HTML、CSS、JavaScript 原始碼和上傳設計建議。">
+<link rel="canonical" href="https://chccd.github.io/example_image_upload.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="圖片上傳預覽範例：可拖放，送出前自動縮小｜文網">
+<meta property="og:description" content="選照片或拖進來就能預覽、移除，並在瀏覽器裡先縮小再上傳，手機照片不再傳很久。縮小後也不含拍照地點。附 HTML、CSS、JavaScript 原始碼和上傳設計建議。">
+<meta property="og:url" content="https://chccd.github.io/example_image_upload.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "圖片上傳預覽，送出前自動縮小", "description": "選照片或拖進來就能預覽、移除，並在瀏覽器裡先縮小再上傳，手機照片不再傳很久。縮小後也不含拍照地點。附 HTML、CSS、JavaScript 原始碼和上傳設計建議。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_image_upload.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "圖片上傳前先縮小", "item": "https://chccd.github.io/example_image_upload.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 圖片上傳</nav>
+<h1 class="phrase">圖片上傳預覽，<wbr>送出前自動縮小</h1>
+<p>先放了兩張示範照片。選一張手機拍的照片，看看縮小了多少。照片只在你的瀏覽器裡處理，不會上傳。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="圖片上傳前先縮小示範" class="tall" style="--mh:820px" height="540" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+.drop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 130px;
+  border: 3px dashed #101010;
+}
+.drop input { /* 蓋滿整塊，點哪裡都可以，也能直接拖放 */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.drop:has(:focus-visible) { outline: 3px solid #17c489; outline-offset: 3px; }
+.previews img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+&lt;/style&gt;&lt;style&gt;body{background:#dfe9e4}form{max-width:760px;margin:0 auto;padding:24px 26px;background:#fff}.drop{align-content:center;gap:4px;padding:16px;text-align:center;background:#e9f0ed}.drop strong{font-size:21px;font-weight:900}.drop:hover{background:#d5e0db}.msg{margin:12px 0;min-height:1.7em;font-weight:700}.previews{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}.previews img{display:block;background:#dfe9e4}.previews p{margin:6px 0;font-size:15px;font-weight:700;line-height:1.5}.previews button{width:100%;min-height:42px;font:inherit;font-size:16px;font-weight:700;color:#fff;background:#101010;border:0;cursor:pointer}@media(max-width:560px){body{padding:12px}form{padding:16px}.previews{grid-template-columns:1fr 1fr}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;form&gt;
+  &lt;label class=&quot;drop&quot;&gt;
+    &lt;input type=&quot;file&quot; name=&quot;photos&quot; accept=&quot;image/jpeg,image/png,image/webp&quot; multiple&gt;
+    &lt;strong&gt;選照片，或把照片拖到這裡&lt;/strong&gt;
+    &lt;span&gt;JPG、PNG、WebP，最多 4 張&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;p class=&quot;msg&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+  &lt;ul class=&quot;previews&quot;&gt;&lt;/ul&gt;
+&lt;/form&gt;&lt;script&gt;
+const MAX_COUNT = 4;
+const MAX_SIDE = 1600; // 長邊最多 1600px
+const input = document.querySelector(&#x27;.drop input&#x27;);
+const list = document.querySelector(&#x27;.previews&#x27;);
+const message = document.querySelector(&#x27;.msg&#x27;);
+const photos = []; // 準備要上傳的檔案
+
+async function shrink(file) {
+  const image = await createImageBitmap(file);
+  const scale = Math.min(1, MAX_SIDE / Math.max(image.width, image.height));
+  const canvas = document.createElement(&#x27;canvas&#x27;);
+  canvas.width = Math.round(image.width * scale);
+  canvas.height = Math.round(image.height * scale);
+
+  const context = canvas.getContext(&#x27;2d&#x27;);
+  context.fillStyle = &#x27;#fff&#x27;; // 透明的 PNG 轉成 JPG，底色會變黑，先鋪白色
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+  const blob = await new Promise((done) =&gt; canvas.toBlob(done, &#x27;image/jpeg&#x27;, 0.82));
+  return new File([blob], file.name.replace(/\.\w+$/, &#x27;.jpg&#x27;), { type: &#x27;image/jpeg&#x27; });
+}
+
+const size = (bytes) =&gt; bytes &gt; 1e6 ? `${(bytes / 1e6).toFixed(1)} MB` : `${Math.round(bytes / 1000)} KB`;
+
+input.addEventListener(&#x27;change&#x27;, async () =&gt; {
+  const files = [...input.files];
+  input.value = &#x27;&#x27;; // 清掉，同一張才能再選一次
+  const problems = [];
+
+  for (const file of files) {
+    if (photos.length &gt;= MAX_COUNT) {
+      problems.push(`最多 ${MAX_COUNT} 張，多的沒有加進來。`);
+      break;
+    }
+    try {
+      add(await shrink(file), file.size);
+    } catch {
+      problems.push(`打不開「${file.name}」，請換成 JPG 或 PNG。`);
+    }
+  }
+  message.textContent = problems.join(&#x27; &#x27;) || `準備好 ${photos.length} 張。`;
+});
+
+function add(photo, before) {
+  photos.push(photo);
+  const item = document.createElement(&#x27;li&#x27;);
+  const image = new Image();
+  image.src = URL.createObjectURL(photo);
+  image.alt = photo.name;
+
+  const text = document.createElement(&#x27;p&#x27;);
+  text.textContent = `${size(before)} → ${size(photo.size)}`;
+
+  const remove = document.createElement(&#x27;button&#x27;);
+  remove.type = &#x27;button&#x27;;
+  remove.textContent = &#x27;移除&#x27;;
+  remove.setAttribute(&#x27;aria-label&#x27;, `移除 ${photo.name}`);
+  remove.addEventListener(&#x27;click&#x27;, () =&gt; {
+    photos.splice(photos.indexOf(photo), 1);
+    URL.revokeObjectURL(image.src); // 用完要釋放記憶體
+    item.remove();
+    message.textContent = `準備好 ${photos.length} 張。`;
+    input.focus();
+  });
+
+  item.append(image, text, remove);
+  list.append(item);
+}
+
+// 送出時，把縮小後的照片放進表單資料
+document.querySelector(&#x27;form&#x27;).addEventListener(&#x27;submit&#x27;, (event) =&gt; {
+  event.preventDefault();
+  const data = new FormData(event.target);
+  data.delete(&#x27;photos&#x27;);
+  for (const photo of photos) data.append(&#x27;photos&#x27;, photo);
+  // fetch(&#x27;/upload&#x27;, { method: &#x27;POST&#x27;, body: data });
+});
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});(async()=&gt;{const d=new DataTransfer();for(const n of[&#x27;n01&#x27;,&#x27;n06&#x27;]){const b=await fetch(&#x27;images/&#x27;+n+&#x27;.jpg&#x27;).then(r=&gt;r.blob());d.items.add(new File([b],&#x27;示範照片 &#x27;+n+&#x27;.jpg&#x27;,{type:&#x27;image/jpeg&#x27;}))}input.files=d.files;input.dispatchEvent(new Event(&#x27;change&#x27;))})();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;form&gt;
+  &lt;label class="drop"&gt;
+    &lt;input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple&gt;
+    &lt;strong&gt;選照片，或把照片拖到這裡&lt;/strong&gt;
+    &lt;span&gt;JPG、PNG、WebP，最多 4 張&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;p class="msg" role="status"&gt;&lt;/p&gt;
+  &lt;ul class="previews"&gt;&lt;/ul&gt;
+&lt;/form&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>.drop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 130px;
+  border: 3px dashed #101010;
+}
+.drop input { /* 蓋滿整塊，點哪裡都可以，也能直接拖放 */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.drop:has(:focus-visible) { outline: 3px solid #17c489; outline-offset: 3px; }
+.previews img { width: 100%; aspect-ratio: 1; object-fit: cover; }</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>const MAX_COUNT = 4;
+const MAX_SIDE = 1600; // 長邊最多 1600px
+const input = document.querySelector('.drop input');
+const list = document.querySelector('.previews');
+const message = document.querySelector('.msg');
+const photos = []; // 準備要上傳的檔案
+
+async function shrink(file) {
+  const image = await createImageBitmap(file);
+  const scale = Math.min(1, MAX_SIDE / Math.max(image.width, image.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(image.width * scale);
+  canvas.height = Math.round(image.height * scale);
+
+  const context = canvas.getContext('2d');
+  context.fillStyle = '#fff'; // 透明的 PNG 轉成 JPG，底色會變黑，先鋪白色
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+  const blob = await new Promise((done) =&gt; canvas.toBlob(done, 'image/jpeg', 0.82));
+  return new File([blob], file.name.replace(/\.\w+$/, '.jpg'), { type: 'image/jpeg' });
+}
+
+const size = (bytes) =&gt; bytes &gt; 1e6 ? `${(bytes / 1e6).toFixed(1)} MB` : `${Math.round(bytes / 1000)} KB`;
+
+input.addEventListener('change', async () =&gt; {
+  const files = [...input.files];
+  input.value = ''; // 清掉，同一張才能再選一次
+  const problems = [];
+
+  for (const file of files) {
+    if (photos.length &gt;= MAX_COUNT) {
+      problems.push(`最多 ${MAX_COUNT} 張，多的沒有加進來。`);
+      break;
+    }
+    try {
+      add(await shrink(file), file.size);
+    } catch {
+      problems.push(`打不開「${file.name}」，請換成 JPG 或 PNG。`);
+    }
+  }
+  message.textContent = problems.join(' ') || `準備好 ${photos.length} 張。`;
+});
+
+function add(photo, before) {
+  photos.push(photo);
+  const item = document.createElement('li');
+  const image = new Image();
+  image.src = URL.createObjectURL(photo);
+  image.alt = photo.name;
+
+  const text = document.createElement('p');
+  text.textContent = `${size(before)} → ${size(photo.size)}`;
+
+  const remove = document.createElement('button');
+  remove.type = 'button';
+  remove.textContent = '移除';
+  remove.setAttribute('aria-label', `移除 ${photo.name}`);
+  remove.addEventListener('click', () =&gt; {
+    photos.splice(photos.indexOf(photo), 1);
+    URL.revokeObjectURL(image.src); // 用完要釋放記憶體
+    item.remove();
+    message.textContent = `準備好 ${photos.length} 張。`;
+    input.focus();
+  });
+
+  item.append(image, text, remove);
+  list.append(item);
+}
+
+// 送出時，把縮小後的照片放進表單資料
+document.querySelector('form').addEventListener('submit', (event) =&gt; {
+  event.preventDefault();
+  const data = new FormData(event.target);
+  data.delete('photos');
+  for (const photo of photos) data.append('photos', photo);
+  // fetch('/upload', { method: 'POST', body: data });
+});</code></pre>
+<p class="note">示範沒有上傳的伺服器，fetch 那一行是註解。照片不會離開你的電腦或手機。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>先縮小再上傳</h3><p>手機照片一張 3 到 8 MB，網頁上根本用不到那麼大。在瀏覽器先縮到 1600px，傳得快，主機空間也省很多。</p><code>MAX_SIDE = 1600</code></div>
+<div><h3>整塊都能點、能拖</h3><p>把檔案欄位放大蓋住整個區塊，再設成透明。點擊、拖放、鍵盤操作都是瀏覽器原本的功能，不用另外寫。</p><code>opacity: 0; inset: 0;</code></div>
+<div><h3>最常卡住的地方</h3><p>移除之後再選同一張，沒有反應。因為欄位記得上次選的檔案，覺得沒有改變。每次處理完把值清掉就好。</p><code>input.value = &#x27;&#x27;;</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">上傳設計</h2>
+<div class="prose">
+<h3 id="size">縮到多大才夠</h3>
+<div class="tw"><table>
+<thead><tr><th>用途</th><th>長邊</th></tr></thead>
+<tbody>
+<tr><td>大頭照</td><td>400px</td></tr>
+<tr><td>評價、報修、詢價的照片</td><td>1600px</td></tr>
+<tr><td>商品照，要能放大看</td><td>2000px</td></tr>
+<tr><td>要拿去印刷</td><td>不要縮，直接傳原檔</td></tr>
+<tr><td>證件、合約</td><td>2000px 以上，並確認字看得清楚</td></tr>
+</tbody>
+</table></div>
+<h3 id="privacy">順便拿掉拍照地點</h3>
+<p>手機照片裡可能藏著拍攝的地點和時間。重新畫過一次之後，這些資料就不見了。客人上傳家裡的照片，公開顯示時比較安全。反過來說，如果你需要拍攝時間當證明，就不能這樣縮。</p>
+<h3 id="heic">iPhone 的 HEIC</h3>
+<p>iPhone 預設用 HEIC 格式拍照，很多瀏覽器打不開。accept 只列出 JPG、PNG、WebP 時，從 iPhone 的相簿選照片，通常會自動轉成 JPG。如果是從電腦上傳 HEIC 檔，就要提醒對方先轉檔。</p>
+<h3 id="server">後台一定要再檢查</h3>
+<ul>
+<li>前台的限制可以被略過，後台要重新檢查格式和大小。</li>
+<li>不要用原本的檔名存檔，自己產生一個新的，避免蓋掉別人的檔案，或被塞進奇怪的路徑。</li>
+<li>上傳的資料夾不能執行程式。</li>
+</ul>
+<h3 id="ux">讓人安心的小細節</h3>
+<ul>
+<li>先寫清楚可以傳什麼、最多幾張，不要傳完才說不行。</li>
+<li>上傳中要顯示進度，並且先擋住送出按鈕。</li>
+<li>一張失敗，不要讓其他張一起重來。</li>
+<li>照片是選填就寫「選填」，很多人因為手邊沒有照片就放棄整張表單。</li>
+</ul>
+<h3 id="related">相關範例</h3>
+<ul><li><a href="example_auto_textarea.html">會跟著內容長高的留言框</a>：詢問表單的另一個欄位。</li></ul>
+<h3 id="source">參考資料</h3>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap" target="_blank" rel="noopener noreferrer nofollow">MDN：createImageBitmap()</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob" target="_blank" rel="noopener noreferrer nofollow">MDN：canvas.toBlob()</a></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>50+</b></li><li>Edge<b>79+</b></li><li>Safari<b>15+</b></li><li>Firefox<b>42+</b></li></ul>
+<p>這裡列的是 createImageBitmap 的版本。更舊的瀏覽器可以改成直接上傳原檔。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_star_rating.html" style="grid-column:span 3">可以點的評分星星</a>
+<a class="tile s" href="example_quantity_stepper.html" style="grid-column:span 2">購物車的數量加減</a>
+<a class="tile r" href="example_password_toggle.html" style="grid-column:span 1">顯示密碼的按鈕</a>
+<a class="tile n" href="example_youtube_facade.html" style="grid-column:2 / span 2">YouTube 影片點了才載入</a>
+<a class="tile gd" href="example_print_styles.html" style="grid-column:span 3">網頁列印得漂亮</a>
+<a class="tile r" href="example_article_toc.html" style="grid-column:span 2">自動產生的文章目錄</a>
+<a class="tile s" href="example_taiwan_address.html" style="grid-column:span 2">台灣縣市鄉鎮選單</a>
+<a class="tile g full" href="example_open_now.html" style="grid-column:span 2">現在有沒有營業</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>
