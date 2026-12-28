@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文章目錄範例：自動產生，捲動時標示目前段落｜文網</title>
+<meta name="description" content="從文章的小標題自動產生目錄，捲動時標示目前讀到哪一段，點了就跳過去，不會被固定選單擋住。手機版收成可以展開的清單。附 HTML、CSS、JavaScript 原始碼。">
+<link rel="canonical" href="https://chccd.github.io/example_article_toc.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="文章目錄範例：自動產生，捲動時標示目前段落｜文網">
+<meta property="og:description" content="從文章的小標題自動產生目錄，捲動時標示目前讀到哪一段，點了就跳過去，不會被固定選單擋住。手機版收成可以展開的清單。附 HTML、CSS、JavaScript 原始碼。">
+<meta property="og:url" content="https://chccd.github.io/example_article_toc.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "文章目錄，捲到哪裡就亮哪裡", "description": "從文章的小標題自動產生目錄，捲動時標示目前讀到哪一段，點了就跳過去，不會被固定選單擋住。手機版收成可以展開的清單。附 HTML、CSS、JavaScript 原始碼。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_article_toc.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "自動產生的文章目錄", "item": "https://chccd.github.io/example_article_toc.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 文章目錄</nav>
+<h1 class="phrase">文章目錄，<wbr>捲到哪裡就亮哪裡</h1>
+<p>在框裡往下捲，左邊的目錄會跟著變。點目錄可以直接跳過去。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="自動產生的文章目錄示範" class="tall" style="--mh:520px" height="480" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+.layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 40px;
+}
+.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start; /* 少了這行，sticky 不會動 */
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+}
+.toc a[aria-current] { color: #fff; background: #007a4f; }
+article h2 { scroll-margin-top: 24px; } /* 跳過去時，標題上面留一點空間 */
+
+@media (max-width: 700px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .toc { position: static; }
+}
+&lt;/style&gt;&lt;style&gt;body{background:#dfe9e4}.layout{max-width:980px;margin:0 auto}.toc{padding:16px;background:#fff}.toc summary{margin-bottom:8px;font-weight:900;cursor:pointer}.toc:not([open]) summary{margin:0}.toc a{display:block;padding:9px 12px;color:#101010;font-weight:700;text-decoration:none}.toc a:not([aria-current]):hover{background:#e9f0ed}article{padding:26px 30px;background:#fff}article h1{margin:0 0 10px;font-size:32px;font-weight:900;line-height:1.4}article h2{margin:26px 0 6px;font-size:24px;font-weight:900}article p{margin:0 0 12px}.ph{height:170px;background:#007a4f}.ph:nth-of-type(2n){background:#263832}.ph:last-child{height:60px}@media(max-width:700px){body{padding:12px}article{padding:20px 18px}article h1{font-size:26px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;layout&quot;&gt;&lt;details class=&quot;toc&quot; open&gt;&lt;summary&gt;這篇文章的內容&lt;/summary&gt;&lt;nav aria-label=&quot;文章目錄&quot;&gt;&lt;/nav&gt;&lt;/details&gt;&lt;article&gt;&lt;h1&gt;自己做一張木頭小凳子&lt;/h1&gt;&lt;h2&gt;準備材料&lt;/h2&gt;&lt;p&gt;先把要用的東西放在桌上，做到一半才不會到處找。&lt;/p&gt;&lt;div class=&quot;ph&quot;&gt;&lt;/div&gt;&lt;h2&gt;量尺寸&lt;/h2&gt;&lt;p&gt;每個地方量兩次。寫下來的數字，單位要一起寫。&lt;/p&gt;&lt;div class=&quot;ph&quot;&gt;&lt;/div&gt;&lt;h2&gt;切割&lt;/h2&gt;&lt;p&gt;切之前先畫線，沿著線的外側切，太長還可以修，太短就沒辦法了。&lt;/p&gt;&lt;div class=&quot;ph&quot;&gt;&lt;/div&gt;&lt;h2&gt;組裝&lt;/h2&gt;&lt;p&gt;先不要鎖緊，全部對齊之後再一起鎖。&lt;/p&gt;&lt;div class=&quot;ph&quot;&gt;&lt;/div&gt;&lt;h2&gt;上油保養&lt;/h2&gt;&lt;p&gt;薄薄擦一層，放一個晚上，隔天再擦第二層。&lt;/p&gt;&lt;div class=&quot;ph&quot;&gt;&lt;/div&gt;&lt;/article&gt;&lt;/div&gt;&lt;script&gt;
+const headings = [...document.querySelectorAll(&#x27;article h2&#x27;)];
+const nav = document.querySelector(&#x27;.toc nav&#x27;);
+
+// 每個標題給一個 id，再做出對應的連結
+const links = headings.map((heading, i) =&gt; {
+  heading.id ||= `part-${i + 1}`;
+  const link = document.createElement(&#x27;a&#x27;);
+  link.href = `#${heading.id}`;
+  link.textContent = heading.textContent;
+  nav.append(link);
+  return link;
+});
+
+function update() {
+  // 已經捲過畫面上方三分之一的最後一個標題，就是目前這一段
+  const line = innerHeight / 3;
+  let now = headings.findLastIndex((h) =&gt; h.getBoundingClientRect().top &lt;= line);
+
+  // 捲到底了，最後一段太短也要算到它
+  const root = document.documentElement;
+  if (scrollY + innerHeight &gt;= root.scrollHeight - 2) now = headings.length - 1;
+
+  links.forEach((link, i) =&gt; {
+    if (i === now) link.setAttribute(&#x27;aria-current&#x27;, &#x27;true&#x27;);
+    else link.removeAttribute(&#x27;aria-current&#x27;);
+  });
+}
+
+addEventListener(&#x27;scroll&#x27;, update, { passive: true });
+addEventListener(&#x27;resize&#x27;, update);
+update();
+
+// 手機一開始先收起來
+if (matchMedia(&#x27;(max-width: 700px)&#x27;).matches) document.querySelector(&#x27;.toc&#x27;).open = false;
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});document.querySelector(&#x27;.toc nav&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest(&#x27;a&#x27;);if(!a)return;const h=document.getElementById(a.hash.slice(1));scrollTo({top:h.getBoundingClientRect().top+scrollY-24,behavior:matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches?&#x27;auto&#x27;:&#x27;smooth&#x27;})});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;div class="layout"&gt;
+  &lt;details class="toc" open&gt;
+    &lt;summary&gt;這篇文章的內容&lt;/summary&gt;
+    &lt;nav aria-label="文章目錄"&gt;&lt;/nav&gt;
+  &lt;/details&gt;
+  &lt;article&gt;
+    &lt;h1&gt;自己做一張木頭小凳子&lt;/h1&gt;
+    &lt;h2&gt;準備材料&lt;/h2&gt;
+    &lt;p&gt;先把要用的東西放在桌上，做到一半才不會到處找。&lt;/p&gt;
+    &lt;h2&gt;量尺寸&lt;/h2&gt;
+    &lt;p&gt;每個地方量兩次。寫下來的數字，單位要一起寫。&lt;/p&gt;
+    &lt;h2&gt;切割&lt;/h2&gt;
+    &lt;p&gt;切之前先畫線，沿著線的外側切，太長還可以修，太短就沒辦法了。&lt;/p&gt;
+    &lt;h2&gt;組裝&lt;/h2&gt;
+    &lt;p&gt;先不要鎖緊，全部對齊之後再一起鎖。&lt;/p&gt;
+    &lt;h2&gt;上油保養&lt;/h2&gt;
+    &lt;p&gt;薄薄擦一層，放一個晚上，隔天再擦第二層。&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>.layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 40px;
+}
+.toc {
+  position: sticky;
+  top: 24px;
+  align-self: start; /* 少了這行，sticky 不會動 */
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+}
+.toc a[aria-current] { color: #fff; background: #007a4f; }
+article h2 { scroll-margin-top: 24px; } /* 跳過去時，標題上面留一點空間 */
+
+@media (max-width: 700px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .toc { position: static; }
+}</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>const headings = [...document.querySelectorAll('article h2')];
+const nav = document.querySelector('.toc nav');
+
+// 每個標題給一個 id，再做出對應的連結
+const links = headings.map((heading, i) =&gt; {
+  heading.id ||= `part-${i + 1}`;
+  const link = document.createElement('a');
+  link.href = `#${heading.id}`;
+  link.textContent = heading.textContent;
+  nav.append(link);
+  return link;
+});
+
+function update() {
+  // 已經捲過畫面上方三分之一的最後一個標題，就是目前這一段
+  const line = innerHeight / 3;
+  let now = headings.findLastIndex((h) =&gt; h.getBoundingClientRect().top &lt;= line);
+
+  // 捲到底了，最後一段太短也要算到它
+  const root = document.documentElement;
+  if (scrollY + innerHeight &gt;= root.scrollHeight - 2) now = headings.length - 1;
+
+  links.forEach((link, i) =&gt; {
+    if (i === now) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+addEventListener('scroll', update, { passive: true });
+addEventListener('resize', update);
+update();
+
+// 手機一開始先收起來
+if (matchMedia('(max-width: 700px)').matches) document.querySelector('.toc').open = false;</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>目錄不要自己打</h3><p>從標題自動產生，之後改標題、加一段，目錄都會跟著變，不會出現連到不存在的段落。</p><code>querySelectorAll(&#x27;article h2&#x27;)</code></div>
+<div><h3>捲到底要特別處理</h3><p>最後一段如果很短，標題永遠到不了畫面上方，目錄就停在倒數第二項。捲到底時直接選最後一個。</p><code>scrollHeight - 2</code></div>
+<div><h3>最常卡住的地方</h3><p>寫了 sticky 卻沒有固定住。格線裡的欄位預設會拉到一樣高，目錄已經和文章一樣長，就沒有空間可以動。</p><code>align-self: start;</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">使用建議</h2>
+<div class="prose">
+<h3 id="when">多長的文章需要目錄</h3>
+<div class="tw"><table>
+<thead><tr><th>文章</th><th>建議</th></tr></thead>
+<tbody>
+<tr><td>三段以內</td><td>不用</td></tr>
+<tr><td>四到十段，讀者會想跳著看</td><td>放一份目錄</td></tr>
+<tr><td>超過十段</td><td>考慮拆成兩篇，或目錄只列大標題</td></tr>
+<tr><td>故事、心得，要從頭讀到尾</td><td>不用，改放<a href="example_reading_progress.html">閱讀進度條</a></td></tr>
+</tbody>
+</table></div>
+<h3 id="name">小標題要看得懂</h3>
+<p>目錄把小標題單獨列出來，「結論」、「其他」、「注意事項」看不出內容。寫成「哪些情況不能退費」，讀者從目錄就能決定要不要點。</p>
+<h3 id="id">網址裡的編號</h3>
+<p>範例自動給 part-1、part-2 這樣的編號。如果中間插入一段，後面的編號全部改變，別人分享的連結就會跳到錯的地方。常被分享的文章，建議在 HTML 裡自己取固定的 id，例如 id="refund"。</p>
+<h3 id="mobile">手機版</h3>
+<p>手機沒有空間放在旁邊，放在文章開頭、預設收起來就好。不要做成一直浮在畫面上的按鈕，會擋到文字。</p>
+<h3 id="header">上方有固定選單時</h3>
+<p>把 scroll-margin-top 改成選單的高度再多一點，標題才不會被蓋住。細節可以看<a href="example_sticky_header.html">固定選單不蓋住標題</a>。</p>
+<h3 id="css-only">以後可能不用寫程式</h3>
+<p>新的 CSS 選擇器 :target-current 可以自動標示目前的段落，但只有 Chrome 和 Edge 135 以上支援，Safari 和 Firefox 還沒有。現在要讓每個人都看得到，還是用 JavaScript。</p>
+<h3 id="source">參考資料</h3>
+<ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:target-current" target="_blank" rel="noopener noreferrer nofollow">MDN：:target-current</a></li></ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>97+</b></li><li>Edge<b>97+</b></li><li>Safari<b>15.4+</b></li><li>Firefox<b>104+</b></li></ul>
+<p>這裡列的是 findLastIndex 的版本。更舊的瀏覽器不會產生目錄，文章內容不受影響。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_taiwan_address.html" style="grid-column:span 3">台灣縣市鄉鎮選單</a>
+<a class="tile s" href="example_open_now.html" style="grid-column:span 2">現在有沒有營業</a>
+<a class="tile r" href="example_countdown.html" style="grid-column:span 1">活動倒數計時</a>
+<a class="tile n" href="example_zhuyin_ruby.html" style="grid-column:2 / span 2">國字旁邊標注音</a>
+<a class="tile gd" href="example_read_more.html" style="grid-column:span 3">超過三行才展開全文</a>
+<a class="tile r" href="example_copy_button.html" style="grid-column:span 2">一鍵複製優惠碼和帳號</a>
+<a class="tile s" href="example_tax_id_check.html" style="grid-column:span 2">統一編號檢查</a>
+<a class="tile g full" href="example_live_search.html" style="grid-column:span 2">中文即時搜尋不亂跳</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>

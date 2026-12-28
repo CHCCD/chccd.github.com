@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube 嵌入不拖慢網頁：點封面才載入播放器｜文網</title>
+<meta name="description" content="網頁先顯示影片封面，訪客按下去才載入 YouTube 播放器，開啟速度快很多。沒有 JavaScript 時也能連到 YouTube 觀看。附原始碼、錯誤 153 的解決方法和封面圖建議。">
+<link rel="canonical" href="https://chccd.github.io/example_youtube_facade.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="YouTube 嵌入不拖慢網頁：點封面才載入播放器｜文網">
+<meta property="og:description" content="網頁先顯示影片封面，訪客按下去才載入 YouTube 播放器，開啟速度快很多。沒有 JavaScript 時也能連到 YouTube 觀看。附原始碼、錯誤 153 的解決方法和封面圖建議。">
+<meta property="og:url" content="https://chccd.github.io/example_youtube_facade.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "嵌入 YouTube，點了再載入", "description": "網頁先顯示影片封面，訪客按下去才載入 YouTube 播放器，開啟速度快很多。沒有 JavaScript 時也能連到 YouTube 觀看。附原始碼、錯誤 153 的解決方法和封面圖建議。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_youtube_facade.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "YouTube 影片點了才載入", "item": "https://chccd.github.io/example_youtube_facade.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 影片載入</nav>
+<h1 class="phrase">嵌入 YouTube，<wbr>點了再載入</h1>
+<p>按下封面才會連到 YouTube。沒有按的人，完全不會下載播放器。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="YouTube 影片點了才載入示範" class="tall" style="--mh:290px" height="540" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+.video {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 9; /* 先把位置留好，載入時畫面不會跳 */
+  overflow: hidden;
+  background: #101010;
+}
+.video img, .video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+.video span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 16px 20px;
+  color: #fff;
+  background: #0b1512;
+}
+&lt;/style&gt;&lt;style&gt;body{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;background:#dfe9e4}.video{width:min(760px,100%);color:#fff;text-decoration:none}.video span{font-size:20px;font-weight:900}.video span::before{content:&quot;&quot;;display:inline-block;width:0;height:0;margin-right:12px;border:.5em solid transparent;border-left:.8em solid #17c489;border-right:0;vertical-align:-.08em}.video:hover span{background:#007a4f}.video:hover span::before{border-left-color:#fff}.st{width:min(760px,100%);margin:12px 0 0;font-weight:700}@media(max-width:560px){body{padding:12px}.video span{padding:12px 14px;font-size:16px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;a class=&quot;video&quot; href=&quot;https://www.youtube.com/watch?v=aqz-KE-bpKQ&quot; data-id=&quot;aqz-KE-bpKQ&quot;&gt;&lt;img src=&quot;images/n07.jpg&quot; width=&quot;800&quot; height=&quot;500&quot; alt=&quot;&quot; loading=&quot;lazy&quot;&gt;&lt;span&gt;播放影片：Big Buck Bunny（10 分鐘）&lt;/span&gt;&lt;/a&gt;&lt;p class=&quot;st&quot; role=&quot;status&quot;&gt;目前還沒有連到 YouTube。&lt;/p&gt;&lt;script&gt;
+document.addEventListener(&#x27;click&#x27;, (event) =&gt; {
+  const link = event.target.closest(&#x27;a.video&#x27;);
+  // 按住 Ctrl 或 Shift，是想開新分頁，就讓連結正常運作
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+
+  const box = document.createElement(&#x27;div&#x27;);
+  box.className = &#x27;video&#x27;;
+
+  const player = document.createElement(&#x27;iframe&#x27;);
+  player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.id}?autoplay=1`;
+  player.title = link.textContent.trim();
+  player.allow = &#x27;autoplay; encrypted-media; picture-in-picture; fullscreen&#x27;;
+  player.referrerPolicy = &#x27;strict-origin-when-cross-origin&#x27;; // 少了這行會出現錯誤 153
+
+  box.append(player);
+  link.replaceWith(box);
+  player.focus();
+});
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});document.addEventListener(&#x27;click&#x27;,()=&gt;setTimeout(()=&gt;{if(document.querySelector(&#x27;.video iframe&#x27;))document.querySelector(&#x27;.st&#x27;).textContent=&#x27;播放器已經載入。重新整理頁面，就會回到封面。&#x27;}));&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;a class="video" href="https://www.youtube.com/watch?v=aqz-KE-bpKQ" data-id="aqz-KE-bpKQ"&gt;
+  &lt;img src="cover.jpg" width="800" height="500" alt="" loading="lazy"&gt;
+  &lt;span&gt;播放影片：Big Buck Bunny（10 分鐘）&lt;/span&gt;
+&lt;/a&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>.video {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 9; /* 先把位置留好，載入時畫面不會跳 */
+  overflow: hidden;
+  background: #101010;
+}
+.video img, .video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+.video span {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 16px 20px;
+  color: #fff;
+  background: #0b1512;
+}</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>document.addEventListener('click', (event) =&gt; {
+  const link = event.target.closest('a.video');
+  // 按住 Ctrl 或 Shift，是想開新分頁，就讓連結正常運作
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+
+  const box = document.createElement('div');
+  box.className = 'video';
+
+  const player = document.createElement('iframe');
+  player.src = `https://www.youtube-nocookie.com/embed/${link.dataset.id}?autoplay=1`;
+  player.title = link.textContent.trim();
+  player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  player.referrerPolicy = 'strict-origin-when-cross-origin'; // 少了這行會出現錯誤 153
+
+  box.append(player);
+  link.replaceWith(box);
+  player.focus();
+});</code></pre>
+<p class="note">示範用的影片是 Blender 基金會公開的動畫短片，封面換成這個網站的圖片。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>大部分的人不會按播放</h3><p>直接貼上嵌入碼，每個訪客都要下載播放器。Google 的文件舉例，播放器大約 540 KB，封面只要 3 KB。</p><code>540 KB → 3 KB</code></div>
+<div><h3>用連結，不用按鈕</h3><p>封面本身是一個連到 YouTube 的連結。JavaScript 沒載入、或是想在新分頁看，照樣看得到影片。</p><code>&lt;a href=&quot;…youtube.com…&quot;&gt;</code></div>
+<div><h3>最常卡住的地方</h3><p>播放器出現「錯誤 153」，是因為 YouTube 不知道影片放在哪個網站。允許傳送網域名稱就會恢復。</p><code>strict-origin-when-cross-origin</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">使用建議</h2>
+<div class="prose">
+<h3 id="153">錯誤 153 怎麼處理</h3>
+<p>2025 年下半年開始，很多網站的影片突然不能播，畫面寫「錯誤 153」。YouTube 現在要求嵌入的網頁要告訴它來源網域。檢查這三個地方：</p>
+<ol>
+<li>iframe 有沒有寫 referrerpolicy="strict-origin-when-cross-origin"。</li>
+<li>網頁的 head 有沒有 &lt;meta name="referrer" content="no-referrer"&gt;，有的話要改掉。</li>
+<li>主機有沒有送出 Referrer-Policy: no-referrer 或 same-origin。有些安全性外掛會自動加上。</li>
+</ol>
+<h3 id="cover">封面怎麼選</h3>
+<ul>
+<li>自己準備一張圖最清楚，檔案控制在 100 KB 以內，長寬比例 16 比 9。</li>
+<li>也可以用 YouTube 的縮圖，網址是 https://i.ytimg.com/vi/影片編號/hqdefault.jpg。這樣還是會連到 YouTube，而且尺寸是 480×360，上下會有黑邊。</li>
+<li>寫上影片名稱和長度，大家比較願意按。</li>
+</ul>
+<h3 id="first">首頁最上面的影片</h3>
+<p>影片放在一打開就看得到的地方，封面不要用 loading="lazy"，否則封面會比較晚出現。其他位置的影片再用。</p>
+<h3 id="lazy">只加 loading="lazy" 夠不夠</h3>
+<div class="tw"><table>
+<thead><tr><th>做法</th><th>什麼時候下載播放器</th><th>適合</th></tr></thead>
+<tbody>
+<tr><td>直接貼嵌入碼</td><td>一打開網頁</td><td>不建議</td></tr>
+<tr><td>iframe 加 loading="lazy"</td><td>快捲到影片時</td><td>影片在頁面很下面，改一個字就好</td></tr>
+<tr><td>先放封面</td><td>按下播放才下載</td><td>一頁有好幾支影片，或影片在上半部</td></tr>
+</tbody>
+</table></div>
+<h3 id="iphone">iPhone 可能要按兩次</h3>
+<p>手機瀏覽器會限制有聲音的影片自動播放。按了封面，播放器出現之後，有時候還要再按一次。這是手機的規定，網站改不了。</p>
+<h3 id="privacy">隱私</h3>
+<p>網址用 youtube-nocookie.com，是 YouTube 提供的加強隱私模式。先放封面還有一個好處：沒按播放的人，資料不會傳到 YouTube。</p>
+<h3 id="map">Google 地圖也能這樣做</h3>
+<p>嵌入的地圖同樣很重。先放一張地圖截圖，寫上「打開地圖」，連到 Google 地圖就好。多數人本來就會用自己手機的地圖導航。</p>
+<h3 id="related">相關範例</h3>
+<ul><li><a href="example_lazy_image.html">圖片延遲載入</a>：哪些圖片要加，哪些不要加。</li></ul>
+<h3 id="source">參考資料</h3>
+<ul>
+<li><a href="https://web.dev/articles/embed-best-practices" target="_blank" rel="noopener noreferrer nofollow">web.dev：嵌入第三方內容的建議</a></li>
+<li><a href="https://developers.google.com/youtube/terms/required-minimum-functionality" target="_blank" rel="noopener noreferrer nofollow">YouTube：嵌入播放器的基本要求</a></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>88+</b></li><li>Edge<b>88+</b></li><li>Safari<b>15+</b></li><li>Firefox<b>89+</b></li></ul>
+<p>這裡列的是 aspect-ratio 的版本。更舊的瀏覽器要改用 padding-top: 56.25% 留位置。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_print_styles.html" style="grid-column:span 3">網頁列印得漂亮</a>
+<a class="tile s" href="example_article_toc.html" style="grid-column:span 2">自動產生的文章目錄</a>
+<a class="tile r" href="example_countdown.html" style="grid-column:span 1">活動倒數計時</a>
+<a class="tile n" href="example_open_now.html" style="grid-column:2 / span 2">現在有沒有營業</a>
+<a class="tile gd" href="example_taiwan_address.html" style="grid-column:span 3">台灣縣市鄉鎮選單</a>
+<a class="tile r" href="example_zhuyin_ruby.html" style="grid-column:span 2">國字旁邊標注音</a>
+<a class="tile s" href="example_read_more.html" style="grid-column:span 2">超過三行才展開全文</a>
+<a class="tile g full" href="example_copy_button.html" style="grid-column:span 2">一鍵複製優惠碼和帳號</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>
