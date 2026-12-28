@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS 容器查詢範例：同一張卡片依位置自動換版面｜文網</title>
+<meta name="description" content="可直接操作的 CSS 容器查詢範例。卡片依自己所在的欄位寬度切換直式、橫式版面，不看螢幕大小，附 @container、cqi 單位原始碼、常見錯誤與舊瀏覽器做法。">
+<link rel="canonical" href="https://chccd.github.io/example_container_card.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="CSS 容器查詢範例：同一張卡片依位置自動換版面｜文網">
+<meta property="og:description" content="可直接操作的 CSS 容器查詢範例。卡片依自己所在的欄位寬度切換直式、橫式版面，不看螢幕大小，附 @container、cqi 單位原始碼、常見錯誤與舊瀏覽器做法。">
+<meta property="og:url" content="https://chccd.github.io/example_container_card.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "放哪裡都好看的自適應卡片", "description": "可直接操作的 CSS 容器查詢範例。卡片依自己所在的欄位寬度切換直式、橫式版面，不看螢幕大小，附 @container、cqi 單位原始碼、常見錯誤與舊瀏覽器做法。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_container_card.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "放哪裡都好看的卡片", "item": "https://chccd.github.io/example_container_card.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 容器查詢</nav>
+<h1 class="phrase">放哪裡都好看的<wbr>自適應卡片</h1>
+<p>同一張卡片放進側欄、列表和主欄，版面自己會換。拉動寬度看它怎麼變。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="放哪裡都好看的卡片示範" height="520" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+/* 卡片外面的位置，負責被測量 */
+.slot { container: card / inline-size; }
+
+/* 預設直式，給最窄的欄位用 */
+.card { display: grid; gap: 20px; }
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+/* 標題跟著欄位寬度縮放，但不小於 22px、不大於 44px */
+.card h3 { font-size: clamp(22px, 6cqi, 44px); }
+
+/* 欄位有 420px，改成左圖右文 */
+@container card (min-width: 420px) {
+  .card {
+    grid-template-columns: 2fr 3fr;
+    align-items: center;
+  }
+  .card img { aspect-ratio: 1; }
+}
+
+/* 欄位有 700px，圖文各半 */
+@container card (min-width: 700px) {
+  .card { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .card img { aspect-ratio: 4 / 3; }
+}
+&lt;/style&gt;&lt;style&gt;body{background:#dfe9e4}.slot{max-width:100%;background:#fff;padding:18px}.card img{display:block;object-position:50% 66%}.card h3{margin:0;font-weight:900;line-height:1.35}.card p{margin:8px 0 14px}.card a{color:#007a4f;font-weight:700}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;slot&quot;&gt;
+  &lt;article class=&quot;card&quot;&gt;
+    &lt;img src=&quot;images/intro.jpg&quot; alt=&quot;木地板上的紅色單椅&quot;&gt;
+    &lt;div&gt;
+      &lt;h3&gt;紅色單椅&lt;/h3&gt;
+      &lt;p&gt;椅背微微往後傾，適合放在窗邊看書。&lt;/p&gt;
+      &lt;a href=&quot;#&quot;&gt;看尺寸和材質&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+&lt;/div&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+<div class="ctls" data-sel=".slot" data-prop="width" data-unit="px" data-start="480"><div class="pick" role="group" aria-label="欄位寬度"><button type="button" data-v="270" aria-pressed="false">側欄</button><button type="button" data-v="480" aria-pressed="true">列表</button><button type="button" data-v="860" aria-pressed="false">主欄</button></div><input type="range" min="240" max="1000" step="1" value="480" aria-label="欄位寬度"><output>480 px</output></div>
+<p class="tip">手機螢幕寬度不夠，用電腦打開才看得到橫式版面。</p>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;div class="slot"&gt;
+  &lt;article class="card"&gt;
+    &lt;img src="images/intro.jpg" alt="木地板上的紅色單椅"&gt;
+    &lt;div&gt;
+      &lt;h3&gt;紅色單椅&lt;/h3&gt;
+      &lt;p&gt;椅背微微往後傾，適合放在窗邊看書。&lt;/p&gt;
+      &lt;a href="#"&gt;看尺寸和材質&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+&lt;/div&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>/* 卡片外面的位置，負責被測量 */
+.slot { container: card / inline-size; }
+
+/* 預設直式，給最窄的欄位用 */
+.card { display: grid; gap: 20px; }
+.card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+/* 標題跟著欄位寬度縮放，但不小於 22px、不大於 44px */
+.card h3 { font-size: clamp(22px, 6cqi, 44px); }
+
+/* 欄位有 420px，改成左圖右文 */
+@container card (min-width: 420px) {
+  .card {
+    grid-template-columns: 2fr 3fr;
+    align-items: center;
+  }
+  .card img { aspect-ratio: 1; }
+}
+
+/* 欄位有 700px，圖文各半 */
+@container card (min-width: 700px) {
+  .card { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .card img { aspect-ratio: 4 / 3; }
+}</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。這個範例不需要 JavaScript。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>看欄位，不看螢幕</h3><p>電腦螢幕很寬，但側欄可能只有 270px。用 media query，側欄裡的卡片會以為空間很大，硬擠成左圖右文。容器查詢問的是「我所在的欄位多寬」，放哪裡都不會判斷錯。</p><code>@container card (min-width: 420px)</code></div>
+<div><h3>cqi 讓文字跟著欄位縮放</h3><p>1cqi 是容器寬度的 1%。標題寫 6cqi，欄位越寬字就越大。外面包一層 clamp() 限制最小和最大值，才不會小到看不清楚。</p><code>font-size: clamp(22px, 6cqi, 44px);</code></div>
+<div><h3>最常卡住的地方</h3><p>@container 只能改容器裡面的元素，改不到容器自己。所以卡片外面一定要多包一層 .slot：外層負責被測量，裡面的 .card 負責換版面。</p><code>.slot { container: card / inline-size; }</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">使用時機</h2>
+<div class="prose">
+<h3 id="compare">容器查詢和 media query 怎麼分工</h3>
+<div class="tw"><table>
+<thead><tr><th></th><th>media query</th><th>容器查詢</th></tr></thead>
+<tbody>
+<tr><td>判斷依據</td><td>整個視窗的寬度</td><td>元素所在欄位的寬度</td></tr>
+<tr><td>適合處理</td><td>整頁版面，例如側欄要不要移到下面</td><td>元件，例如卡片、報名框、作者介紹</td></tr>
+<tr><td>同一個元件放到別處</td><td>要另外寫樣式</td><td>不用改</td></tr>
+</tbody>
+</table></div>
+<p>兩個可以一起用：先用 media query 決定整頁分幾欄，再讓每一欄裡的卡片自己決定版面。</p>
+<h3 id="mistakes">三個常見錯誤</h3>
+<h4>容器縮成 0，內容整個不見</h4>
+<p>設了 <code>container-type: inline-size</code> 之後，瀏覽器計算容器寬度時不會參考裡面的內容。如果容器放在 flex 裡又沒有指定寬度，寬度就會變成 0。替它加上 <code>flex: 1</code> 或 <code>width: 100%</code> 就好。</p>
+<h4>條件寫了，卻完全沒反應</h4>
+<p>先檢查外層有沒有設 <code>container-type</code>，再檢查名稱有沒有打錯。找不到符合的容器時，<code>@container</code> 不會生效，也不會出現錯誤訊息。</p>
+<h4>字突然變得很大或很小</h4>
+<p>外面沒有容器時，<code>cqi</code> 會改用視窗寬度計算，大螢幕上字就會變得很大。用 <code>clamp()</code> 設好上下限，可以避免這種情況。</p>
+<h3 id="plan">從哪裡開始改</h3>
+<ol>
+<li>找一個同時出現在首頁、列表頁和側欄的元件，通常是文章卡片或商品卡片。</li>
+<li>先把最窄的直式版面寫好，當成預設樣式。</li>
+<li>替外層加上 <code>container</code>，再慢慢拉寬，看到太空的地方就加一個條件。</li>
+<li>刪掉原本為了側欄另外寫的樣式。</li>
+</ol>
+<p>卡片要排成好幾欄的話，可以搭配<a href="example_auto_grid.html">不寫斷點的格線版面</a>：格線決定一排放幾張，容器查詢決定每張長什麼樣子。同樣的做法也能用在選單，請看<a href="example_rwd_menu.html">會自己收合的 RWD 選單</a>。</p>
+<h3 id="source">參考資料</h3>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries" target="_blank" rel="noopener noreferrer nofollow">MDN：CSS container queries</a></li>
+<li><a href="https://web.dev/blog/new-in-the-web-io2024" target="_blank" rel="noopener noreferrer nofollow">web.dev：What’s new in the web</a></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>105+</b></li><li>Edge<b>105+</b></li><li>Safari<b>16+</b></li><li>Firefox<b>110+</b></li></ul>
+<p>更舊的瀏覽器會忽略 @container，一直顯示直式卡片，內容和連結都正常。這就是把直式當成預設樣式的好處。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_heading_break.html" style="grid-column:span 3">中文標題斷行不拆字</a>
+<a class="tile s" href="example_faq_accordion.html" style="grid-column:span 2">不用 JavaScript 的 FAQ</a>
+<a class="tile r" href="example_reading_progress.html" style="grid-column:span 1">閱讀進度條</a>
+<a class="tile n" href="example_form_validation.html" style="grid-column:2 / span 2">邊打邊檢查的表單</a>
+<a class="tile gd" href="example_css_easing.html" style="grid-column:span 3">一條曲線決定動畫手感</a>
+<a class="tile r" href="example_auto_grid.html" style="grid-column:span 2">不寫斷點的格線版面</a>
+<a class="tile s" href="example_image_compare.html" style="grid-column:span 2">圖片前後對照</a>
+<a class="tile g full" href="example_rwd_menu.html" style="grid-column:span 2">會自己收合的 RWD 選單</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js"></script>
+<script src="js/example.js"></script>
+</body>
+</html>

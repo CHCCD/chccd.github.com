@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中文標題斷行不拆字：keep-all、wbr 與 text-wrap 範例｜文網</title>
+<meta name="description" content="中文標題在手機上常把一個詞拆成兩行。這個可操作的範例用 word-break: keep-all 搭配 wbr，讓標題只在詞與詞之間換行，附原始碼與後台標題自動斷詞做法。">
+<link rel="canonical" href="https://chccd.github.io/example_heading_break.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="中文標題斷行不拆字：keep-all、wbr 與 text-wrap 範例｜文網">
+<meta property="og:description" content="中文標題在手機上常把一個詞拆成兩行。這個可操作的範例用 word-break: keep-all 搭配 wbr，讓標題只在詞與詞之間換行，附原始碼與後台標題自動斷詞做法。">
+<meta property="og:url" content="https://chccd.github.io/example_heading_break.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "中文標題斷行，不再把詞拆成兩半", "description": "中文標題在手機上常把一個詞拆成兩行。這個可操作的範例用 word-break: keep-all 搭配 wbr，讓標題只在詞與詞之間換行，附原始碼與後台標題自動斷詞做法。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_heading_break.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "中文標題斷行不拆字", "item": "https://chccd.github.io/example_heading_break.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 中文排版</nav>
+<h1 class="phrase">中文標題斷行，<wbr>不再把詞拆成兩半</h1>
+<p>同一個標題、四種寫法。把寬度拉窄，看看哪一種會把「產業」和「架設」拆開。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="中文標題斷行不拆字示範" height="830" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+/* 每行長度盡量平均，但還是會拆開詞 */
+.balance { text-wrap: balance; }
+
+/* 只在標點、空格和 &lt;wbr&gt; 的位置換行 */
+.phrase {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+&lt;/style&gt;&lt;style&gt;.titles{max-width:100%;padding:0 18px 18px;border-right:4px solid #b8371a;background:#eef3f0}.titles p{margin:0;padding-top:18px;font-size:16px;font-weight:700;color:#007a4f}.titles h2{margin:0;font-size:34px;font-weight:900;line-height:1.35}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;titles&quot;&gt;
+  &lt;p&gt;1. 什麼都不加&lt;/p&gt;
+  &lt;h2&gt;台灣傳統產業網站架設案例分享&lt;/h2&gt;
+
+  &lt;p&gt;2. 只加 balance&lt;/p&gt;
+  &lt;h2 class=&quot;balance&quot;&gt;台灣傳統產業網站架設案例分享&lt;/h2&gt;
+
+  &lt;p&gt;3. 手動標出可以換行的地方&lt;/p&gt;
+  &lt;h2 class=&quot;phrase&quot;&gt;台灣傳統產業&lt;wbr&gt;網站架設&lt;wbr&gt;案例分享&lt;/h2&gt;
+
+  &lt;p&gt;4. 讓瀏覽器自動斷詞&lt;/p&gt;
+  &lt;h2 class=&quot;phrase&quot; data-auto&gt;台灣傳統產業網站架設案例分享&lt;/h2&gt;
+&lt;/div&gt;&lt;script&gt;
+// 只有第 4 種需要。標題由後台輸入、沒辦法手動加 &lt;wbr&gt; 時使用
+if (window.Intl &amp;&amp; Intl.Segmenter) {
+  const words = new Intl.Segmenter(&#x27;zh-Hant&#x27;, { granularity: &#x27;word&#x27; });
+
+  document.querySelectorAll(&#x27;[data-auto]&#x27;).forEach((title) =&gt; {
+    const nodes = [];
+    let before = &#x27;&#x27;;
+    for (const { segment, isWordLike } of words.segment(title.textContent)) {
+      // 上引號、上括號後面不能換行
+      if (before &amp;&amp; isWordLike &amp;&amp; !/[「『（《〈【]$/.test(before)) {
+        nodes.push(document.createElement(&#x27;wbr&#x27;));
+      }
+      nodes.push(segment);
+      before = segment;
+    }
+    title.replaceChildren(...nodes);
+  });
+}
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+<div class="ctls" data-sel=".titles" data-prop="width" data-unit="px" data-start="300"><div class="pick" role="group" aria-label="標題寬度"><button type="button" data-v="250" aria-pressed="false">窄</button><button type="button" data-v="300" aria-pressed="true">手機</button><button type="button" data-v="1100" aria-pressed="false">整頁</button></div><input type="range" min="220" max="1100" step="1" value="300" aria-label="標題寬度"><output>300 px</output></div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;div class="titles"&gt;
+  &lt;p&gt;1. 什麼都不加&lt;/p&gt;
+  &lt;h2&gt;台灣傳統產業網站架設案例分享&lt;/h2&gt;
+
+  &lt;p&gt;2. 只加 balance&lt;/p&gt;
+  &lt;h2 class="balance"&gt;台灣傳統產業網站架設案例分享&lt;/h2&gt;
+
+  &lt;p&gt;3. 手動標出可以換行的地方&lt;/p&gt;
+  &lt;h2 class="phrase"&gt;台灣傳統產業&lt;wbr&gt;網站架設&lt;wbr&gt;案例分享&lt;/h2&gt;
+
+  &lt;p&gt;4. 讓瀏覽器自動斷詞&lt;/p&gt;
+  &lt;h2 class="phrase" data-auto&gt;台灣傳統產業網站架設案例分享&lt;/h2&gt;
+&lt;/div&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>/* 每行長度盡量平均，但還是會拆開詞 */
+.balance { text-wrap: balance; }
+
+/* 只在標點、空格和 &lt;wbr&gt; 的位置換行 */
+.phrase {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>// 只有第 4 種需要。標題由後台輸入、沒辦法手動加 &lt;wbr&gt; 時使用
+if (window.Intl &amp;&amp; Intl.Segmenter) {
+  const words = new Intl.Segmenter('zh-Hant', { granularity: 'word' });
+
+  document.querySelectorAll('[data-auto]').forEach((title) =&gt; {
+    const nodes = [];
+    let before = '';
+    for (const { segment, isWordLike } of words.segment(title.textContent)) {
+      // 上引號、上括號後面不能換行
+      if (before &amp;&amp; isWordLike &amp;&amp; !/[「『（《〈【]$/.test(before)) {
+        nodes.push(document.createElement('wbr'));
+      }
+      nodes.push(segment);
+      before = segment;
+    }
+    title.replaceChildren(...nodes);
+  });
+}</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>keep-all 先把中文黏在一起</h3><p>瀏覽器預設可以在任何兩個中文字之間換行，它不知道「產業」是一個詞。word-break: keep-all 會關掉這個規則，中文只在標點和空格的地方換行。</p><code>word-break: keep-all;</code></div>
+<div><h3>wbr 告訴瀏覽器哪裡可以斷</h3><p>&lt;wbr&gt; 平常看不見，也不佔空間，只有一行放不下時才會從那裡換行。寬螢幕上標題還是完整的一行，不像 &lt;br&gt; 會強制換行。</p><code>台灣傳統產業&lt;wbr&gt;網站架設&lt;wbr&gt;案例分享</code></div>
+<div><h3>最常卡住的地方</h3><p>只寫 keep-all、忘了放 &lt;wbr&gt;，長標題會變成一整塊，直接超出手機畫面。overflow-wrap: anywhere 是保險：真的放不下時，瀏覽器才會拆開字，至少不會出現左右捲動。</p><code>overflow-wrap: anywhere;</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">實際用在網站上</h2>
+<div class="prose">
+<h3 id="case">本站標題的修正過程</h3>
+<p>本站介紹 MDN 的文章，標題是「MDN Web Docs 介紹：網頁技術字典」。在窄螢幕上原本會斷成這樣：</p>
+<blockquote><p>MDN Web Docs 介<br>紹：網頁技術字典</p></blockquote>
+<p>當時已經加了 <code>text-wrap: balance</code>，兩行長度也很平均，但「介紹」還是被拆開。加上 <code>keep-all</code> 之後，瀏覽器改從英文後面的空格換行，「介紹」就完整留在第二行。標題裡沒有空格或標點可以用時，再自己補 <code>&lt;wbr&gt;</code>。</p>
+<h3 id="choose">該選哪一種做法</h3>
+<div class="tw"><table>
+<thead><tr><th>情況</th><th>建議做法</th></tr></thead>
+<tbody>
+<tr><td>首頁主標題、活動頁標題</td><td>手動加 <code>&lt;wbr&gt;</code>，位置最準</td></tr>
+<tr><td>後台輸入的文章標題</td><td>用第 4 種，讓瀏覽器自動斷詞</td></tr>
+<tr><td>標題本來就有標點或空格</td><td>只加 <code>keep-all</code> 和 <code>anywhere</code> 就夠用</td></tr>
+<tr><td>內文段落</td><td>不要用，維持預設就好</td></tr>
+</tbody>
+</table></div>
+<p>內文每行字數多，詞被拆開並不影響閱讀。套用 <code>keep-all</code> 反而會讓每行右邊參差不齊，手機上特別明顯。</p>
+<h3 id="limits">自動斷詞的限制</h3>
+<p>瀏覽器內建的斷詞功能靠詞庫判斷，常見詞彙大多正確，但公司名、人名和專有名詞可能切錯。重要的標題還是建議手動標。</p>
+<p>範例程式會用純文字重建標題，所以標題裡如果有連結或粗體，這些標籤會消失。這種標題請改用手動的做法。</p>
+<h3 id="others">其他常見寫法的問題</h3>
+<ul>
+<li><strong>用 <code>&lt;br&gt;</code> 換行：</strong>電腦上看起來剛好，換到別的寬度就會斷在奇怪的位置。</li>
+<li><strong>每段包 <code>&lt;span&gt;</code> 再設 <code>inline-block</code>：</strong>畫面效果相近，但在 Chrome 測試時，提供給螢幕閱讀器的標題中間會多出空格。<code>&lt;wbr&gt;</code> 不會。</li>
+<li><strong><code>word-break: auto-phrase</code>：</strong>這個新屬性值會依語言分析片語。我們用 Chrome 159 測試繁體中文標題，結果和預設完全相同，目前不能靠它處理中文。</li>
+</ul>
+<h3 id="source">參考資料</h3>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/word-break" target="_blank" rel="noopener noreferrer nofollow">MDN：word-break</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-wrap-style" target="_blank" rel="noopener noreferrer nofollow">MDN：text-wrap-style</a></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>80+</b></li><li>Edge<b>80+</b></li><li>Safari<b>15.4+</b></li><li>Firefox<b>65+</b></li></ul>
+<p>這是「不拆字」的門檻。讓每行平均的 text-wrap: balance 需要 Chrome 114、Safari 17.5、Firefox 121 以上，自動斷詞在 Firefox 需要 125 以上。更舊的版本只是少了這些效果，標題照樣看得到。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_faq_accordion.html" style="grid-column:span 3">不用 JavaScript 的 FAQ</a>
+<a class="tile s" href="example_container_card.html" style="grid-column:span 2">放哪裡都好看的卡片</a>
+<a class="tile r" href="example_reading_progress.html" style="grid-column:span 1">閱讀進度條</a>
+<a class="tile n" href="example_form_validation.html" style="grid-column:2 / span 2">邊打邊檢查的表單</a>
+<a class="tile gd" href="example_css_easing.html" style="grid-column:span 3">一條曲線決定動畫手感</a>
+<a class="tile r" href="example_auto_grid.html" style="grid-column:span 2">不寫斷點的格線版面</a>
+<a class="tile s" href="example_image_compare.html" style="grid-column:span 2">圖片前後對照</a>
+<a class="tile g full" href="example_rwd_menu.html" style="grid-column:span 2">會自己收合的 RWD 選單</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js"></script>
+<script src="js/example.js"></script>
+</body>
+</html>

@@ -59,7 +59,7 @@
 
 <main id="main">
 <section class="sec" id="examples" style="padding-top:120px;padding-bottom:128px;scroll-margin-top:40px">
-<div class="split"><h2 class="h2">先動手玩，再看原始碼</h2><p>下面六個都不是截圖。拉一拉、打幾個字，底下的程式碼會跟著你的操作改變。點標題看完整的 HTML、CSS、JavaScript。</p></div>
+<div class="split"><h2 class="h2">先動手玩，再看原始碼</h2><p>下面九個都不是截圖。拉一拉、打幾個字，底下的程式碼會跟著你的操作改變。點標題看完整的 HTML、CSS、JavaScript。</p></div>
 <div class="exs">
 <article class="ex w8" id="ex-nav">
 <div class="stage n">
@@ -102,6 +102,28 @@
 <div class="read"><div class="read-bar"><i></i></div>
 <div class="read-t" tabindex="0" role="region" aria-label="可捲動的範例文字"><p>往下捲，上面的進度條會跟著走。</p><p>做法是拿「已經捲了多少」除以「總共能捲多少」。總共能捲的距離，等於內容高度減去看得見的高度。</p><p>算出來的比例直接當成進度條的長度，就完成了。</p><p>進度條固定在最上方，不會跟著文章跑掉。</p><p>長文章放一條，讀的人就知道還剩多少。頁面很短的話不需要它。</p><p>捲到底了，進度條剛好填滿。</p></div></div>
 <div><h3><a href="example_reading_progress.html">閱讀進度條</a></h3><code class="live">transform: scaleX(0.00);</code></div>
+</article>
+<article class="ex w4" id="ex-title">
+<div class="stage n">
+<div class="brk"><small>瀏覽器預設</small><p>台灣傳統產業網站架設案例分享</p><small>keep-all 加 wbr</small><p class="ok">台灣傳統產業<wbr>網站架設<wbr>案例分享</p></div>
+<label class="ctl">拉動寬度<input type="range" min="50" max="100" value="82"></label>
+</div>
+<div><h3><a href="example_heading_break.html">中文標題斷行不拆字</a></h3><code class="live">h2 { width: 82%; word-break: keep-all; }</code></div>
+</article>
+<article class="ex w4" id="ex-faq">
+<div class="stage pale qa">
+<details name="home-faq" open><summary>為什麼其他題會自動收起來？</summary><p>三題的 name 一樣，瀏覽器就會一次只開一題。</p></details>
+<details name="home-faq"><summary>可以同時打開好幾題嗎？</summary><p>可以，把 name 拿掉就好。</p></details>
+<details name="home-faq"><summary>用鍵盤能操作嗎？</summary><p>可以，按 Tab 移到題目，再按 Enter。</p></details>
+</div>
+<div><h3><a href="example_faq_accordion.html">不用 JavaScript 的 FAQ</a></h3><code class="live">&lt;details name="faq" open&gt; 第 1 題</code></div>
+</article>
+<article class="ex w4" id="ex-card">
+<div class="stage g">
+<div class="slot"><div class="crd"><img src="images/intro.jpg" width="540" height="650" alt="木地板上的紅色單椅" loading="lazy"><div><strong>紅色單椅</strong><p>適合放在窗邊看書。</p></div></div></div>
+<label class="ctl">欄位寬度<input type="range" min="50" max="100" value="60"></label>
+</div>
+<div><h3><a href="example_container_card.html">放哪裡都好看的卡片</a></h3><code class="live">.slot { width: 60%; } /* 直式 */</code></div>
 </article>
 </div>
 </section>

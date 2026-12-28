@@ -99,7 +99,7 @@
   const onScroll = () => stick.classList.toggle('on', hero.getBoundingClientRect().bottom < 72);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* ---------- 六個示範 ---------- */
+  /* ---------- 九個示範 ---------- */
   const live = (id, text) => { $('#' + id + ' .live').textContent = text; };
 
   const mock = $('#ex-nav .mock');
@@ -129,6 +129,17 @@
 
   const cmp = $('#ex-image .cmp');
   $('#ex-image input').addEventListener('input', (e) => { cmp.style.setProperty('--cut', e.target.value + '%'); live('ex-image', 'clip-path: inset(0 0 0 ' + e.target.value + '%);'); });
+
+  const brk = $('#ex-title .brk'), setBrk = (v) => { brk.style.width = v + '%'; live('ex-title', 'h2 { width: ' + v + '%; word-break: keep-all; }'); };
+  $('#ex-title input').addEventListener('input', (e) => setBrk(e.target.value));
+  setBrk($('#ex-title input').value);
+
+  const qa = $$('#ex-faq details');
+  qa.forEach((x) => x.addEventListener('toggle', () => { const n = qa.findIndex((d) => d.open); live('ex-faq', n < 0 ? '<details name="faq"> 全部收合' : '<details name="faq" open> 第 ' + (n + 1) + ' 題'); }));
+
+  const slot = $('#ex-card .slot'), setSlot = (v) => { slot.style.width = v + '%'; live('ex-card', '.slot { width: ' + v + '%; } /* ' + (slot.clientWidth >= 290 ? '橫式' : '直式') + ' */'); };
+  $('#ex-card input').addEventListener('input', (e) => setSlot(e.target.value));
+  setSlot($('#ex-card input').value);
 
   const box = $('#ex-scroll .read-t'), bar = $('#ex-scroll .read-bar i');
   box.addEventListener('scroll', () => { const r = box.scrollTop / Math.max(1, box.scrollHeight - box.clientHeight); bar.style.transform = 'scaleX(' + r + ')'; live('ex-scroll', 'transform: scaleX(' + Math.min(1, r).toFixed(2) + ');'); }, { passive: true });
