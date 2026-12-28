@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>商品篩選，記在網址裡示範</title><link rel="icon" href="../images/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap"><style>*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,"Noto Sans TC","Microsoft JhengHei",sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}</style><style>
+.goods {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.goods li[hidden] { display: none; }
+</style><style>body{background:#dfe9e4}.filters,.url,.count,.goods,.re{max-width:900px;margin:0 auto}.filters{display:flex;flex-wrap:wrap;align-items:end;gap:14px 28px;padding:18px 22px;background:#fff}fieldset{display:flex;flex-wrap:wrap;gap:2px 16px;margin:0;padding:0;border:0}legend{padding:0;font-weight:900}.filters label{display:flex;align-items:center;gap:6px;min-height:40px;font-weight:700;cursor:pointer}.filters input{width:22px;height:22px;margin:0;accent-color:#007a4f}select{height:44px;padding:0 8px;font:inherit;color:#101010;background:#fff;border:2px solid #101010;border-radius:0}.filters button,.re{min-height:44px;padding:0 16px;font:inherit;font-weight:700;color:#fff;background:#101010;border:0;cursor:pointer}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;max-width:900px;margin:8px auto 12px}.re{margin:0;background:#007a4f}.url{flex:1 1 260px;margin:0;font-size:15px;font-weight:700;overflow-wrap:anywhere}.count{margin-bottom:8px;font-size:20px;font-weight:900}.goods{padding:0;list-style:none}.goods li{padding:16px;font-weight:700;background:#fff}.goods b{display:block;color:#b8371a}@media(max-width:560px){body{padding:12px}.filters{padding:14px 16px}.goods{grid-template-columns:1fr 1fr!important}}</style></head><body><form class="filters">  <fieldset>    <legend>分類</legend>    <label><input type="checkbox" name="type" value="桌子"> 桌子</label>    <label><input type="checkbox" name="type" value="椅子"> 椅子</label>    <label><input type="checkbox" name="type" value="燈具"> 燈具</label>  </fieldset>  <fieldset>    <legend>顏色</legend>    <label><input type="checkbox" name="color" value="木色"> 木色</label>    <label><input type="checkbox" name="color" value="黑色"> 黑色</label>    <label><input type="checkbox" name="color" value="白色"> 白色</label>    <label><input type="checkbox" name="color" value="紅色"> 紅色</label>  </fieldset>  <label>價格上限    <select name="max">      <option value="">不限</option>      <option value="2000">2,000 元</option>      <option value="5000">5,000 元</option>    </select>  </label>  <button type="reset">清除全部</button></form><div class="bar"><p class="url"></p><button type="button" class="re">重新整理</button></div><p class="count" role="status"></p><ul class="goods"><li data-type="桌子" data-color="木色" data-price="4800">木頭書桌 <b>4,800 元</b></li><li data-type="桌子" data-color="黑色" data-price="12800">站立書桌 <b>12,800 元</b></li><li data-type="桌子" data-color="白色" data-price="1200">小邊桌 <b>1,200 元</b></li><li data-type="椅子" data-color="紅色" data-price="3600">紅色單椅 <b>3,600 元</b></li><li data-type="椅子" data-color="木色" data-price="2200">木頭餐椅 <b>2,200 元</b></li><li data-type="椅子" data-color="黑色" data-price="5900">辦公椅 <b>5,900 元</b></li><li data-type="燈具" data-color="黑色" data-price="900">桌上檯燈 <b>900 元</b></li><li data-type="燈具" data-color="白色" data-price="2600">立燈 <b>2,600 元</b></li><li data-type="燈具" data-color="木色" data-price="3400">吊燈 <b>3,400 元</b></li></ul><script>
+const form = document.querySelector('.filters');
+const goods = [...document.querySelectorAll('.goods li')];
+const count = document.querySelector('.count');
+
+function apply() {
+  const data = new FormData(form);
+  const types = data.getAll('type');
+  const colors = data.getAll('color');
+  const max = Number(data.get('max')) || Infinity;
+
+  let total = 0;
+  for (const item of goods) {
+    const { type, color, price } = item.dataset;
+    // 同一組是「或」，不同組是「而且」
+    const ok = (!types.length || types.includes(type))
+      && (!colors.length || colors.includes(color))
+      && Number(price) <= max;
+    item.hidden = !ok;
+    if (ok) total++;
+  }
+  count.textContent = total ? `${total} 件商品` : '沒有符合的商品，少勾一個條件試試看。';
+
+  // 把有選的條件寫進網址，空的不要寫
+  const query = new URLSearchParams([...data].filter(([, value]) => value));
+  history.replaceState(null, '', query.size ? `?${query}` : location.pathname);
+}
+
+// 打開網頁時，照網址把條件勾回來
+const start = new URLSearchParams(location.search);
+for (const field of form.elements) {
+  if (field.type === 'checkbox') field.checked = start.getAll(field.name).includes(field.value);
+  else if (field.name) field.value = start.get(field.name) ?? '';
+}
+
+form.addEventListener('change', apply);
+form.addEventListener('reset', (event) => {
+  event.preventDefault(); // 直接清空，不要回到網址帶來的狀態
+  for (const field of form.elements) {
+    if (field.type === 'checkbox') field.checked = false;
+    else if (field.name) field.value = '';
+  }
+  apply();
+});
+apply();
+</script><script>document.addEventListener("click",function(e){if(e.target.closest("a"))e.preventDefault()});(()=>{const p=document.querySelector('.url');const s=()=>{p.textContent='網址：'+location.pathname.split('/').pop()+decodeURIComponent(location.search)};const o=history.replaceState.bind(history);history.replaceState=(...a)=>{o(...a);s()};s();document.querySelector('.re').onclick=()=>location.reload()})();</script></body></html>

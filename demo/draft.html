@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>表單打到一半不會不見示範</title><link rel="icon" href="../images/favicon.svg" type="image/svg+xml"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap"><style>*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,"Noto Sans TC","Microsoft JhengHei",sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}</style><style>
+.restored[hidden] { display: none; }
+</style><style>body{background:#dfe9e4}.restored,form{max-width:640px;margin:0 auto 8px;padding:22px 26px;background:#fff}.restored{padding:14px 26px;font-weight:700;color:#fff;background:#0b1512}.restored button{padding:0;font:inherit;font-weight:700;color:#17c489;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}label{display:block;margin-bottom:12px;font-weight:700}input,select,textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;font:inherit;font-size:18px;color:#101010;background:#fff;border:3px solid #101010;border-radius:0;resize:vertical}select{height:54px}form>button{min-height:50px;margin:0 6px 8px 0;padding:0 20px;font:inherit;font-weight:700;color:#fff;background:#007a4f;border:0;cursor:pointer}form>.cl{color:#101010;background:#e9f0ed}.ok{margin:4px 0 0;min-height:1.7em;font-weight:700}@media(max-width:560px){body{padding:12px}form{padding:18px 16px}.restored{padding:12px 16px}}</style></head><body><p class="restored" role="status" hidden>
+  已經放回你上次打到一半的內容。<button type="button">清除，重新填</button>
+</p>
+<form data-draft="contact">
+  <label>怎麼稱呼你 <input name="name" autocomplete="name"></label>
+  <label>想詢問的服務
+    <select name="service">
+      <option value="">請選擇</option>
+      <option>網站改版</option>
+      <option>網站健檢</option>
+    </select>
+  </label>
+  <label>說明 <textarea name="message" rows="3"></textarea></label>
+  <button>送出</button>
+</form><script>
+const DAYS = 7;
+const form = document.querySelector('[data-draft]');
+const notice = document.querySelector('.restored');
+const key = `draft:${form.dataset.draft}`;
+let timer;
+
+function save() {
+  // 密碼、身分證、信用卡欄位加上 data-private，就不會存
+  const entries = [...new FormData(form)].filter(
+    ([name, value]) => typeof value === 'string' && value && !form.elements[name].dataset?.private
+  );
+  try {
+    if (entries.length) localStorage.setItem(key, JSON.stringify({ time: Date.now(), entries }));
+    else localStorage.removeItem(key);
+  } catch {} // 無痕模式或空間滿了，就不存，不影響填寫
+}
+
+function clear() {
+  clearTimeout(timer);
+  try { localStorage.removeItem(key); } catch {}
+  notice.hidden = true;
+}
+
+function restore() {
+  try {
+    const draft = JSON.parse(localStorage.getItem(key));
+    if (!draft) return;
+    if (Date.now() - draft.time > DAYS * 86400000) return clear();
+    for (const [name, value] of draft.entries) {
+      if (form.elements[name]) form.elements[name].value = value;
+    }
+    notice.hidden = false;
+  } catch { clear(); }
+}
+
+form.addEventListener('input', () => {
+  clearTimeout(timer);
+  timer = setTimeout(save, 400); // 停下來 0.4 秒再存
+});
+addEventListener('pagehide', () => { if (timer) save(); }); // 關掉前補存最後幾個字
+
+notice.querySelector('button').addEventListener('click', () => {
+  form.reset();
+  clear();
+  form.elements[0].focus();
+});
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  // 等伺服器回應成功之後，再清掉草稿
+  timer = undefined;
+  clear();
+  form.reset();
+});
+
+restore();
+</script><script>document.addEventListener("click",function(e){if(e.target.closest("a"))e.preventDefault()});(()=>{const b=document.createElement('button');b.type='button';b.className='cl';b.textContent='假裝不小心關掉';form.append(b);b.onclick=()=>location.reload();const p=document.createElement('p');p.className='ok';p.setAttribute('role','status');form.append(p);form.addEventListener('submit',()=>{p.textContent='這是示範，沒有真的送出。草稿已經清掉了。'});form.addEventListener('input',()=>{p.textContent=''})})();</script></body></html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圖片燈箱範例：點照片放大，左右鍵換張，免套件｜文網</title>
+<meta name="description" content="點縮圖放大看照片，可以按上一張、下一張或鍵盤左右鍵，按 Esc 或點旁邊關閉，並回到原本的位置。用瀏覽器內建的 dialog 完成，附 HTML、CSS、JavaScript 原始碼。">
+<link rel="canonical" href="https://chccd.github.io/example_photo_lightbox.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="圖片燈箱範例：點照片放大，左右鍵換張，免套件｜文網">
+<meta property="og:description" content="點縮圖放大看照片，可以按上一張、下一張或鍵盤左右鍵，按 Esc 或點旁邊關閉，並回到原本的位置。用瀏覽器內建的 dialog 完成，附 HTML、CSS、JavaScript 原始碼。">
+<meta property="og:url" content="https://chccd.github.io/example_photo_lightbox.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "圖片燈箱，不裝套件也能做", "description": "點縮圖放大看照片，可以按上一張、下一張或鍵盤左右鍵，按 Esc 或點旁邊關閉，並回到原本的位置。用瀏覽器內建的 dialog 完成，附 HTML、CSS、JavaScript 原始碼。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_photo_lightbox.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "點照片放大看", "item": "https://chccd.github.io/example_photo_lightbox.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 圖片燈箱</nav>
+<h1 class="phrase">圖片燈箱，<wbr>不裝套件也能做</h1>
+<p>點一張照片放大，再用鍵盤左右鍵換下一張。按 Esc 或點旁邊的空白處就會關掉。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="點照片放大看示範" class="tall" style="--mh:440px" height="460" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+.lightbox {
+  width: min(1000px, 94vw);
+  max-width: none;
+  max-height: 94vh;
+  padding: 14px;
+  border: 0;
+}
+.lightbox::backdrop { background: rgb(0 0 0 / 0.85); }
+.lightbox img {
+  display: block;
+  width: 100%;
+  max-height: calc(94vh - 150px); /* 留位置給說明和按鈕 */
+  object-fit: contain;
+}
+&lt;/style&gt;&lt;style&gt;body{background:#dfe9e4}.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:860px;margin:0 auto;padding:0;list-style:none}.gallery img{display:block;width:100%;height:auto}.gallery a{display:block}.gallery a:hover{opacity:.85}.lightbox{color:#101010;background:#fff}.caption{margin:10px 0;font-size:18px;font-weight:700}.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.tools button{min-height:48px;padding:0 18px;font:inherit;font-weight:700;color:#fff;background:#007a4f;border:0;cursor:pointer}.tools .close{margin-left:auto;background:#101010}.count{min-width:4em;text-align:center;font-weight:700}@media(max-width:560px){body{padding:12px}.gallery{grid-template-columns:1fr 1fr}.tools button{padding:0 11px}.count{min-width:3em}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;ul class=&quot;gallery&quot;&gt;&lt;li&gt;&lt;a href=&quot;images/n01.jpg&quot;&gt;&lt;img src=&quot;images/n01.jpg&quot; width=&quot;800&quot; height=&quot;500&quot; alt=&quot;在木桌上使用筆電&quot;&gt;&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;images/n02.jpg&quot;&gt;&lt;img src=&quot;images/n02.jpg&quot; width=&quot;800&quot; height=&quot;500&quot; alt=&quot;看著筆電思考的人&quot;&gt;&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;images/n03.jpg&quot;&gt;&lt;img src=&quot;images/n03.jpg&quot; width=&quot;800&quot; height=&quot;500&quot; alt=&quot;一手拿手機、一手用筆電&quot;&gt;&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;images/n05.jpg&quot;&gt;&lt;img src=&quot;images/n05.jpg&quot; width=&quot;800&quot; height=&quot;500&quot; alt=&quot;在空白筆記本上寫字&quot;&gt;&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;images/n06.jpg&quot;&gt;&lt;img src=&quot;images/n06.jpg&quot; width=&quot;800&quot; height=&quot;500&quot; alt=&quot;木桌上的手機、繪圖板和咖啡&quot;&gt;&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;images/n08.jpg&quot;&gt;&lt;img src=&quot;images/n08.jpg&quot; width=&quot;800&quot; height=&quot;500&quot; alt=&quot;兩位同事一起看平板&quot;&gt;&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;dialog class=&quot;lightbox&quot; aria-label=&quot;放大的照片&quot;&gt;&lt;img alt=&quot;&quot;&gt;&lt;p class=&quot;caption&quot;&gt;&lt;/p&gt;&lt;div class=&quot;tools&quot;&gt;&lt;button type=&quot;button&quot; data-go=&quot;-1&quot;&gt;上一張&lt;/button&gt;&lt;span class=&quot;count&quot; role=&quot;status&quot;&gt;&lt;/span&gt;&lt;button type=&quot;button&quot; data-go=&quot;1&quot;&gt;下一張&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;close&quot; autofocus&gt;關閉&lt;/button&gt;&lt;/div&gt;&lt;/dialog&gt;&lt;script&gt;
+const links = [...document.querySelectorAll(&#x27;.gallery a&#x27;)];
+const box = document.querySelector(&#x27;.lightbox&#x27;);
+const photo = box.querySelector(&#x27;img&#x27;);
+let now = 0;
+
+function show(i) {
+  now = (i + links.length) % links.length; // 最後一張的下一張是第一張
+  const link = links[now];
+  photo.src = link.href;
+  photo.alt = link.querySelector(&#x27;img&#x27;).alt;
+  box.querySelector(&#x27;.caption&#x27;).textContent = photo.alt;
+  box.querySelector(&#x27;.count&#x27;).textContent = `${now + 1} / ${links.length}`;
+  new Image().src = links[(now + 1) % links.length].href; // 先下載下一張
+}
+
+document.querySelector(&#x27;.gallery&#x27;).addEventListener(&#x27;click&#x27;, (event) =&gt; {
+  const link = event.target.closest(&#x27;a&#x27;);
+  // 按住 Ctrl 或 Shift，是想開新分頁
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  show(links.indexOf(link));
+  box.showModal();
+});
+
+box.addEventListener(&#x27;click&#x27;, (event) =&gt; {
+  const go = event.target.closest(&#x27;[data-go]&#x27;);
+  if (go) show(now + Number(go.dataset.go));
+  else if (event.target === box || event.target.closest(&#x27;.close&#x27;)) box.close();
+});
+
+box.addEventListener(&#x27;keydown&#x27;, (event) =&gt; {
+  if (event.key === &#x27;ArrowRight&#x27;) show(now + 1);
+  if (event.key === &#x27;ArrowLeft&#x27;) show(now - 1);
+});
+
+// 關掉之後，回到最後看的那一張
+box.addEventListener(&#x27;close&#x27;, () =&gt; links[now].focus());
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;ul class="gallery"&gt;
+  &lt;li&gt;&lt;a href="large-1.jpg"&gt;&lt;img src="small-1.jpg" width="800" height="500" alt="在木桌上使用筆電"&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;a href="large-2.jpg"&gt;&lt;img src="small-2.jpg" width="800" height="500" alt="看著筆電思考的人"&gt;&lt;/a&gt;&lt;/li&gt;
+  &lt;!-- 其他照片 --&gt;
+&lt;/ul&gt;
+
+&lt;dialog class="lightbox" aria-label="放大的照片"&gt;
+  &lt;img alt=""&gt;
+  &lt;p class="caption"&gt;&lt;/p&gt;
+  &lt;div class="tools"&gt;
+    &lt;button type="button" data-go="-1"&gt;上一張&lt;/button&gt;
+    &lt;span class="count" role="status"&gt;&lt;/span&gt;
+    &lt;button type="button" data-go="1"&gt;下一張&lt;/button&gt;
+    &lt;button type="button" class="close" autofocus&gt;關閉&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>.lightbox {
+  width: min(1000px, 94vw);
+  max-width: none;
+  max-height: 94vh;
+  padding: 14px;
+  border: 0;
+}
+.lightbox::backdrop { background: rgb(0 0 0 / 0.85); }
+.lightbox img {
+  display: block;
+  width: 100%;
+  max-height: calc(94vh - 150px); /* 留位置給說明和按鈕 */
+  object-fit: contain;
+}</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>const links = [...document.querySelectorAll('.gallery a')];
+const box = document.querySelector('.lightbox');
+const photo = box.querySelector('img');
+let now = 0;
+
+function show(i) {
+  now = (i + links.length) % links.length; // 最後一張的下一張是第一張
+  const link = links[now];
+  photo.src = link.href;
+  photo.alt = link.querySelector('img').alt;
+  box.querySelector('.caption').textContent = photo.alt;
+  box.querySelector('.count').textContent = `${now + 1} / ${links.length}`;
+  new Image().src = links[(now + 1) % links.length].href; // 先下載下一張
+}
+
+document.querySelector('.gallery').addEventListener('click', (event) =&gt; {
+  const link = event.target.closest('a');
+  // 按住 Ctrl 或 Shift，是想開新分頁
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  show(links.indexOf(link));
+  box.showModal();
+});
+
+box.addEventListener('click', (event) =&gt; {
+  const go = event.target.closest('[data-go]');
+  if (go) show(now + Number(go.dataset.go));
+  else if (event.target === box || event.target.closest('.close')) box.close();
+});
+
+box.addEventListener('keydown', (event) =&gt; {
+  if (event.key === 'ArrowRight') show(now + 1);
+  if (event.key === 'ArrowLeft') show(now - 1);
+});
+
+// 關掉之後，回到最後看的那一張
+box.addEventListener('close', () =&gt; links[now].focus());</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>每張縮圖都是連結</h3><p>縮圖連到大圖。JavaScript 沒載入也打得開，想另存或開新分頁也可以。燈箱只是多出來的方便。</p><code>&lt;a href=&quot;large-1.jpg&quot;&gt;</code></div>
+<div><h3>dialog 幫你做好一半</h3><p>鎖住後面的頁面、按 Esc 關閉、Tab 鍵不會跑到外面，都是瀏覽器內建。以前要裝套件，就是為了這些。</p><code>box.showModal();</code></div>
+<div><h3>最常卡住的地方</h3><p>直式照片在電腦上超出畫面，按鈕被擠到看不見。要限制照片的高度，並扣掉說明和按鈕需要的空間。</p><code>max-height: calc(94vh - 150px);</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">使用建議</h2>
+<div class="prose">
+<h3 id="when">什麼時候需要燈箱</h3>
+<div class="tw"><table>
+<thead><tr><th>情況</th><th>建議</th></tr></thead>
+<tbody>
+<tr><td>作品集、施工照、活動照片</td><td>適合</td></tr>
+<tr><td>商品照，要看材質細節</td><td>適合，大圖要真的比較大張</td></tr>
+<tr><td>文章裡的說明圖</td><td>直接放大一點就好，不用多點一次</td></tr>
+<tr><td>大圖和縮圖幾乎一樣大</td><td>不要用，點了沒有意義</td></tr>
+</tbody>
+</table></div>
+<h3 id="size">準備兩種尺寸</h3>
+<ul>
+<li>縮圖寬 600 到 800px，讓列表開得快。</li>
+<li>大圖寬 1600 到 2000px，點了才下載。</li>
+<li>只有一種尺寸，就會變成列表很慢，或放大很模糊。</li>
+</ul>
+<h3 id="mobile">手機版</h3>
+<p>手機的照片本來就快和螢幕一樣寬，燈箱放大的效果不明顯。可以改成<a href="example_scroll_snap_carousel.html">左右滑動的照片</a>，或讓照片連到單獨的頁面，客人可以用手指放大。</p>
+<p>手機上很多人習慣按「上一頁」關掉燈箱，結果整個離開網頁。照片是主要內容的網站，可以在打開時多記一筆瀏覽紀錄，讓上一頁變成關閉。</p>
+<h3 id="alt">說明文字</h3>
+<p>範例直接用照片的 alt 當說明，不用寫兩次。alt 要描述照片裡有什麼，例如「客廳鋪上深色木地板」，不要寫「照片 1」或塞關鍵字。</p>
+<h3 id="protect">可以防止別人下載嗎</h3>
+<p>沒辦法。鎖右鍵擋不住截圖，還會讓想開新分頁的客人不方便。真的在意，就放小一點的圖，或加上浮水印。</p>
+<h3 id="related">相關範例</h3>
+<ul><li><a href="example_dialog_modal.html">用 dialog 做彈出視窗</a>：dialog 的基本用法。</li><li><a href="example_view_transition.html">換頁時照片滑到定位</a>：另一種從小圖到大圖的方式。</li></ul>
+<h3 id="source">參考資料</h3>
+<ul><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog" target="_blank" rel="noopener noreferrer nofollow">MDN：dialog</a></li></ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>37+</b></li><li>Edge<b>79+</b></li><li>Safari<b>15.4+</b></li><li>Firefox<b>98+</b></li></ul>
+<p>不支援 dialog 的瀏覽器會出錯，建議加上判斷：沒有 showModal 就讓連結正常打開大圖。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_product_filter.html" style="grid-column:span 3">商品篩選，記在網址裡</a>
+<a class="tile s" href="example_form_draft.html" style="grid-column:span 2">表單打到一半不會不見</a>
+<a class="tile r" href="example_money_chinese.html" style="grid-column:span 1">金額轉大寫國字</a>
+<a class="tile n" href="example_roc_date.html" style="grid-column:2 / span 2">民國年和西元年互換</a>
+<a class="tile gd" href="example_image_upload.html" style="grid-column:span 3">圖片上傳前先縮小</a>
+<a class="tile r" href="example_star_rating.html" style="grid-column:span 2">可以點的評分星星</a>
+<a class="tile s" href="example_quantity_stepper.html" style="grid-column:span 2">購物車的數量加減</a>
+<a class="tile g full" href="example_password_toggle.html" style="grid-column:span 2">顯示密碼的按鈕</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>
