@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PixiJS - 一個2D網頁遊戲引擎，它提供了豐富的圖形渲染器和工具，可以幫助開發者更輕鬆地開發網頁遊戲和交互式網頁圖形應用</title>
-<meta name="description" content="PixiJS 是使用 WebGL 渲染的 2D 繪圖引擎，適合網頁遊戲與互動圖形。介紹它的特性、優勢，以及在網頁設計上可以怎麼應用。">
+<title>PixiJS 介紹：功能、第 8 版入門範例與使用時機｜文網</title>
+<meta name="description" content="PixiJS 是開放原始碼的網頁 2D 繪圖函式庫，用 WebGL 或 WebGPU 快速繪製大量圖形。附第 8 版可直接執行的入門範例，說明適合與不適合的情況、效能技巧和無障礙做法。">
 <meta name="author" content="張銘峰">
 <link rel="canonical" href="https://chccd.github.io/pixijs.html">
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="文網前端實作範例庫">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:title" content="PixiJS - 一個2D網頁遊戲引擎，它提供了豐富的圖形渲染器和工具，可以幫助開發者更輕鬆地開發網頁遊戲和交互式網頁圖形應用">
-<meta property="og:description" content="PixiJS 是使用 WebGL 渲染的 2D 繪圖引擎，適合網頁遊戲與互動圖形。介紹它的特性、優勢，以及在網頁設計上可以怎麼應用。">
+<meta property="og:title" content="PixiJS 介紹：功能、第 8 版入門範例與使用時機｜文網">
+<meta property="og:description" content="PixiJS 是開放原始碼的網頁 2D 繪圖函式庫，用 WebGL 或 WebGPU 快速繪製大量圖形。附第 8 版可直接執行的入門範例，說明適合與不適合的情況、效能技巧和無障礙做法。">
 <meta property="og:url" content="https://chccd.github.io/pixijs.html">
 <meta property="og:image" content="https://chccd.github.io/images/n03.jpg">
 <meta name="theme-color" content="#0b1512">
@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
 <link rel="stylesheet" href="css/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PixiJS - 一個2D網頁遊戲引擎，它提供了豐富的圖形渲染器和工具，可以幫助開發者更輕鬆地開發網頁遊戲和交互式網頁圖形應用", "description": "PixiJS 是使用 WebGL 渲染的 2D 繪圖引擎，適合網頁遊戲與互動圖形。介紹它的特性、優勢，以及在網頁設計上可以怎麼應用。", "image": "https://chccd.github.io/images/n03.jpg", "datePublished": "2023-09-07", "author": {"@type": "Person", "name": "張銘峰"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/pixijs.html", "inLanguage": "zh-Hant-TW"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "學習資源", "item": "https://chccd.github.io/visit_web_design_tutorial_sites.html"}, {"@type": "ListItem", "position": 3, "name": "PixiJS - 一個2D網頁遊戲引擎，它提供了豐富的圖形渲染器和工具，可以幫助開發者更輕鬆地開發網頁遊戲和交互式網頁圖形應用", "item": "https://chccd.github.io/pixijs.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "PixiJS 介紹：網頁 2D 繪圖函式庫", "description": "PixiJS 是開放原始碼的網頁 2D 繪圖函式庫，用 WebGL 或 WebGPU 快速繪製大量圖形。附第 8 版可直接執行的入門範例，說明適合與不適合的情況、效能技巧和無障礙做法。", "image": "https://chccd.github.io/images/n03.jpg", "datePublished": "2023-09-07", "dateModified": "2026-12-29", "author": {"@type": "Person", "name": "張銘峰"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/pixijs.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "學習資源", "item": "https://chccd.github.io/visit_web_design_tutorial_sites.html"}, {"@type": "ListItem", "position": 3, "name": "PixiJS 介紹", "item": "https://chccd.github.io/pixijs.html"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
@@ -34,43 +34,105 @@
 <nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
 <div class="lead sec">
 <nav class="crumb" aria-label="所在位置"><a class="lk" href="visit_web_design_tutorial_sites.html">學習資源</a></nav>
-<h1>PixiJS - 一個2D網頁遊戲引擎，它提供了豐富的圖形渲染器和工具，可以幫助開發者更輕鬆地開發網頁遊戲和交互式網頁圖形應用</h1>
+<h1>PixiJS 介紹：網頁 2D 繪圖函式庫</h1>
 </div>
 </div>
 
 <main id="main">
 <article class="art sec">
-<aside class="side"><dl><dt>作者</dt><dd>張銘峰</dd><dt>日期</dt><dd><time datetime="2023-09-07">2023-09-07</time></dd></dl></aside>
+<aside class="side"><dl><dt>作者</dt><dd>張銘峰</dd><dt>日期</dt><dd><time datetime="2023-09-07">2023-09-07</time></dd><dt>更新</dt><dd><time datetime="2026-12-29">2026-12-29</time></dd></dl><nav class="toc" aria-label="本頁目錄"><strong>本頁目錄</strong><a href="#features">PixiJS 能做什麼</a><a href="#renderer">WebGL、WebGPU 和 3D</a><a href="#start">第一個範例：會轉的方塊</a><a href="#when">什麼時候該用，什麼時候不用</a><a href="#performance">讓畫面保持順暢</a><a href="#a11y">別忘了看不到畫布的人</a></nav></aside>
 <div class="prose">
-<p><a href="https://pixijs.com/" target="_blank" rel="noopener noreferrer">PixiJS</a>具有以下特性和優勢:</p>
-		<ol>
-		<li>性能優秀，渲染速度快。PixiJS利用WebGL在GPU上進行渲染，相比HTML5 Canvas更快。</li>
-		<li>良好的跨平台支援。可在桌面和移動端流暢運行。</li>
-		<li>提供Sprite、Texture、Animator等工具類。</li>
-		<li>支持多種插件和延伸庫。</li>
-		<li>社群活躍，許多開源遊戲使用PixiJS開發。</li>
-		<li>容易上手，文檔詳盡。</li>
-		</ol>
-		<p>總之，PixiJS是一個功能強大、使用便利的2D網頁遊戲引擎，適合各類遊戲及動畫開發。有興趣的開發者可以參考其官方文檔，開始使用PixiJS開發自己的網頁遊戲!</p>
-		<h2>PixiJS應用在網頁設計</h2>
-		<p>隨著網頁技術的發展，越來越多精美的圖形效果被應用在網頁中，以提升用戶體驗和網站質感。PixiJS作為一個功能強大的2D canvas渲染引擎，為實現更豐富的網頁視覺效果提供了可能。它被廣泛應用於各類網頁設計項目中。</p>
-		<p>一、PixiJS用於實現網頁動畫效果</p>
-		<p>傳統的CSS和JavaScript實現的動畫效果有時會顯得生硬或效率不高，而PixiJS原生支持Sprite動畫渲染，可以輕鬆實現網頁中的風格化動畫。常見的應用有：</p>
-		<ol>
-		<li>首頁Banner的文字、圖片切換動畫</li>
-		<li>click或hover時元素的放大/旋轉等動畫</li>
-		<li>加载動畫的處理器顯示</li>
-		<li>交互式按鈕 hover效果</li>
-		</ol>
-		<p>PixiJS提供了豐富的Ease工具以及MovieClip類，可用於製作從简單到复雜的各種動畫，處理流暢優雅。</p>
-		<p>二、開發富交互的圖形化組件</p>
-		<p>像日期選擇器、視頻播放器等組件，可通過PixiJS自定義出色彩鮮艷的圖形介面及交互效果，提升組件的可用性和趣味性。一些網頁遊戲也常基於PixiJS開發。</p>
-		<p>三、運用PixiJS實現資料可視化</p>
-		<p>PixiJS提供的Graphics類，能夠高效渲染出各種圖表、提示框、標記視窗等。結合D3.js等數據可視化庫，可以方便製作出交互性強的圖形化資料展示，優化網頁的訊息傳遞。</p>
-		<p>四、構建WebGL類遊戲場景</p>
-		<p>PixiJS對WebGL的良好支持，使其可以渲染出逼真的3D效果。一些類遊戲網頁，會以PixiJS構建虛擬的場景環境、搭建光影效果，令人有身臨其境的感受。</p>
-		<p>總之，PixiJS為<a href="https://www.cadch.com/" target="_blank" rel="noopener">網頁設計</a>增加了無限的視覺可能。它性能優異、操作便捷、生態完善，已成為實現網頁視覺效果的重要工具。許多優秀的設計師都在利用PixiJS開發出精美的網站和組件，值得網頁從業者掌握並活用這一強大引擎，創造出更吸睛的網頁效果。</p>
-<figure><img src="images/n03.jpg" alt="PixiJS - 一個2D網頁遊戲引擎，它提供了豐富的圖形渲染器和工具，可以幫助開發者更輕鬆地開發網頁遊戲和交互式網頁圖形應用" width="800" height="500" loading="lazy" decoding="async"></figure>
+<p><a href="https://pixijs.com/" target="_blank" rel="noopener noreferrer">PixiJS</a> 是開放原始碼的網頁繪圖函式庫，透過顯示卡在瀏覽器裡快速繪製大量 2D 圖形。互動廣告、活動網站、網頁小遊戲和資料視覺化都能用它來做。它採用 MIT 授權，商業專案也能免費使用。</p>
+<p>很多人稱它為遊戲引擎，其實它主要負責「畫」。物理碰撞、關卡管理這些遊戲功能沒有內建，需要自己寫或搭配其他套件。這篇以 2026 年 12 月的 8.24.0 版為準，說明它能做什麼、怎麼開始，以及什麼情況不需要用。</p>
+
+<h2 id="features">PixiJS 能做什麼</h2>
+<div class="tw"><table>
+<thead><tr><th>功能</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td>Sprite、AnimatedSprite</td><td>顯示圖片，或連續播放多張圖做成動畫</td></tr>
+<tr><td>Graphics</td><td>畫線條、圓角方塊、圓形等圖形</td></tr>
+<tr><td>Text、BitmapText</td><td>顯示文字；內容常常變動時用 BitmapText 比較快</td></tr>
+<tr><td>Container</td><td>把多個物件組成一組，一起移動或縮放</td></tr>
+<tr><td>Ticker</td><td>每一格畫面更新時執行你的程式</td></tr>
+<tr><td>Filter、Mask</td><td>模糊、調色、遮罩等效果</td></tr>
+<tr><td>Assets</td><td>載入圖片、字型和圖集</td></tr>
+</tbody>
+</table></div>
+<p>核心套件沒有內建補間動畫的緩動函式，需要「先快後慢」這類效果時，可以自己計算，或搭配 GSAP 等動畫套件。想先了解緩動是什麼，可以玩玩看<a href="example_css_easing.html">一條曲線決定動畫手感</a>。</p>
+
+<h2 id="renderer">WebGL、WebGPU 和 3D</h2>
+<p>PixiJS 8 提供三種繪製方式：</p>
+<ul>
+<li><strong>WebGL：</strong>預設選項，穩定而且支援度最廣，官方建議使用。</li>
+<li><strong>WebGPU：</strong>較新的技術，許多情況下更快，文件目前仍標示為實驗性質。</li>
+<li><strong>Canvas：</strong>前兩者都不能用時的備援，同樣標示為實驗性質。</li>
+</ul>
+<p>PixiJS 本身以 2D 為主。官方另外推出 3D 擴充套件 PixiJS 3D，2026 年 12 月是 0.2.1 版，還在很早期的階段。如果專案的重點是 3D，建議一併評估 Three.js 等成熟的工具。</p>
+
+<h2 id="start">第一個範例：會轉的方塊</h2>
+<p>把下面的程式存成 HTML 檔，用瀏覽器打開，就會看到一個旋轉的金色方塊，點一下會往反方向轉。</p>
+<pre><code>&lt;div id="stage"&gt;&lt;/div&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/pixi.js@8.24.0/dist/pixi.min.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+(async () =&gt; {
+  const app = new PIXI.Application();
+  await app.init({ width: 640, height: 360, background: '#13294B', antialias: true });
+  document.getElementById('stage').appendChild(app.canvas);
+
+  const box = new PIXI.Graphics().roundRect(-50, -50, 100, 100, 16).fill('#C8A24A');
+  box.position.set(app.screen.width / 2, app.screen.height / 2);
+  box.eventMode = 'static';
+  box.cursor = 'pointer';
+  app.stage.addChild(box);
+
+  let speed = 0.02;
+  box.on('pointertap', () =&gt; { speed *= -1; });
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still) app.ticker.add((t) =&gt; { box.rotation += speed * t.deltaTime; });
+})();
+&lt;/script&gt;</code></pre>
+<p>三個地方值得注意：</p>
+<ul>
+<li>第 8 版要先建立 <code>Application</code>，再用 <code>await app.init()</code> 初始化。舊教學把設定直接寫在 <code>new PIXI.Application({...})</code> 裡，照抄到第 8 版會出問題。</li>
+<li>轉動角度乘上 <code>t.deltaTime</code>，在更新率不同的螢幕上，速度才會一致。</li>
+<li>使用者在系統設定裡選了「減少動態效果」時，方塊會保持靜止。</li>
+</ul>
+
+<h2 id="when">什麼時候該用，什麼時候不用</h2>
+<div class="tw"><table>
+<thead><tr><th>需求</th><th>建議</th></tr></thead>
+<tbody>
+<tr><td>按鈕滑過變色、圖片淡入、選單展開</td><td>用 CSS 就好</td></tr>
+<tr><td>日期選擇器、表單、影片播放器</td><td>用 HTML 原生元件，鍵盤和螢幕閱讀器才容易操作</td></tr>
+<tr><td>幾十個點的圖表</td><td>用 SVG，文字清楚也好維護</td></tr>
+<tr><td>大量粒子、上千個會動的物件</td><td>適合 PixiJS</td></tr>
+<tr><td>2D 小遊戲、互動活動頁</td><td>適合 PixiJS</td></tr>
+</tbody>
+</table></div>
+<p>檔案大小也要考慮。8.24.0 的完整壓縮檔約 920 KB，經過 gzip 傳輸後大約 260 KB。只為了一個小動畫就載入它並不划算，所以做<a href="https://www.cadch.com/" target="_blank" rel="noopener">網頁設計</a>時，建議先問這個效果能不能用 CSS 完成。</p>
+
+<h2 id="performance">讓畫面保持順暢</h2>
+<ul>
+<li><strong>合併圖片：</strong>把小圖做成圖集（spritesheet），減少切換圖片的次數。</li>
+<li><strong>同類放一起：</strong>圖片和向量圖形交錯排列會增加繪製次數，盡量分組。</li>
+<li><strong>少用濾鏡：</strong>濾鏡很耗效能，不用時把 <code>filters</code> 設為 <code>null</code>。</li>
+<li><strong>遮罩用方形：</strong>方形遮罩最快，圖片遮罩最慢。</li>
+<li><strong>文字別每格都改：</strong>分數、倒數這類常變動的數字改用 BitmapText。</li>
+</ul>
+
+<h2 id="a11y">別忘了看不到畫布的人</h2>
+<p>畫布裡的內容，螢幕閱讀器和搜尋引擎都讀不到。重要的標題、說明和連結要寫在 HTML 裡，不要只畫在畫布上。</p>
+<p>PixiJS 也有無障礙功能，會在畫布上方放透明的 HTML 元素，讓鍵盤和螢幕閱讀器找得到按鈕。這項功能預設沒有開啟，要先載入 <code>pixi.js/accessibility</code>，再替需要操作的物件設定 <code>accessible</code> 和 <code>accessibleTitle</code>。</p>
+
+<h2 id="source">參考資料</h2>
+<ul>
+<li><a href="https://pixijs.com/8.x/guides/components/renderers" target="_blank" rel="noopener noreferrer nofollow">PixiJS：Renderers</a></li>
+<li><a href="https://pixijs.com/8.x/guides/concepts/performance-tips" target="_blank" rel="noopener noreferrer nofollow">PixiJS：Performance Tips</a></li>
+<li><a href="https://pixijs.com/8.x/guides/components/accessibility" target="_blank" rel="noopener noreferrer nofollow">PixiJS：Accessibility</a></li>
+<li><a href="https://www.npmjs.com/package/pixi.js" target="_blank" rel="noopener noreferrer nofollow">npm：pixi.js 套件</a></li>
+</ul>
+<figure><img src="images/n03.jpg" alt="PixiJS 介紹" width="800" height="500" loading="lazy" decoding="async"></figure>
 </div>
 </article>
 <section class="sec" style="padding-bottom:128px">

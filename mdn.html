@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MDN Web Docs - Mozilla提供的網頁開發文檔和教程，內容詳細</title>
-<meta name="description" content="MDN Web Docs 是網頁開發者常查的技術文件，涵蓋 HTML、CSS、JavaScript 與瀏覽器 API。介紹它的內容範圍、特色，以及適合怎麼使用。">
+<title>MDN Web Docs 介紹：查詢方法、Baseline 與中文版｜文網</title>
+<meta name="description" content="MDN Web Docs 是 Mozilla 主導的免費網頁技術文件，涵蓋 HTML、CSS、JavaScript。教你快速讀懂一頁文件、用 Baseline 判斷瀏覽器支援，以及中英文版怎麼選。">
 <meta name="author" content="張銘峰">
 <link rel="canonical" href="https://chccd.github.io/mdn.html">
 <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="文網前端實作範例庫">
 <meta property="og:locale" content="zh_TW">
-<meta property="og:title" content="MDN Web Docs - Mozilla提供的網頁開發文檔和教程，內容詳細">
-<meta property="og:description" content="MDN Web Docs 是網頁開發者常查的技術文件，涵蓋 HTML、CSS、JavaScript 與瀏覽器 API。介紹它的內容範圍、特色，以及適合怎麼使用。">
+<meta property="og:title" content="MDN Web Docs 介紹：查詢方法、Baseline 與中文版｜文網">
+<meta property="og:description" content="MDN Web Docs 是 Mozilla 主導的免費網頁技術文件，涵蓋 HTML、CSS、JavaScript。教你快速讀懂一頁文件、用 Baseline 判斷瀏覽器支援，以及中英文版怎麼選。">
 <meta property="og:url" content="https://chccd.github.io/mdn.html">
 <meta property="og:image" content="https://chccd.github.io/images/n03.jpg">
 <meta name="theme-color" content="#0b1512">
@@ -20,8 +20,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
 <link rel="stylesheet" href="css/site.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "MDN Web Docs - Mozilla提供的網頁開發文檔和教程，內容詳細", "description": "MDN Web Docs 是網頁開發者常查的技術文件，涵蓋 HTML、CSS、JavaScript 與瀏覽器 API。介紹它的內容範圍、特色，以及適合怎麼使用。", "image": "https://chccd.github.io/images/n03.jpg", "datePublished": "2025-09-05", "author": {"@type": "Person", "name": "張銘峰"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/mdn.html", "inLanguage": "zh-Hant-TW"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "學習資源", "item": "https://chccd.github.io/visit_web_design_tutorial_sites.html"}, {"@type": "ListItem", "position": 3, "name": "MDN Web Docs - Mozilla提供的網頁開發文檔和教程，內容詳細", "item": "https://chccd.github.io/mdn.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "MDN Web Docs 介紹：網頁技術字典", "description": "MDN Web Docs 是 Mozilla 主導的免費網頁技術文件，涵蓋 HTML、CSS、JavaScript。教你快速讀懂一頁文件、用 Baseline 判斷瀏覽器支援，以及中英文版怎麼選。", "image": "https://chccd.github.io/images/n03.jpg", "datePublished": "2025-09-05", "dateModified": "2026-12-29", "author": {"@type": "Person", "name": "張銘峰"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/mdn.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "學習資源", "item": "https://chccd.github.io/visit_web_design_tutorial_sites.html"}, {"@type": "ListItem", "position": 3, "name": "MDN Web Docs 介紹", "item": "https://chccd.github.io/mdn.html"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
@@ -34,20 +34,76 @@
 <nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
 <div class="lead sec">
 <nav class="crumb" aria-label="所在位置"><a class="lk" href="visit_web_design_tutorial_sites.html">學習資源</a></nav>
-<h1>MDN Web Docs - Mozilla提供的網頁開發文檔和教程，內容詳細</h1>
+<h1>MDN Web Docs 介紹：網頁技術字典</h1>
 </div>
 </div>
 
 <main id="main">
 <article class="art sec">
-<aside class="side"><dl><dt>作者</dt><dd>張銘峰</dd><dt>日期</dt><dd><time datetime="2025-09-05">2025-09-05</time></dd></dl></aside>
+<aside class="side"><dl><dt>作者</dt><dd>張銘峰</dd><dt>日期</dt><dd><time datetime="2025-09-05">2025-09-05</time></dd><dt>更新</dt><dd><time datetime="2026-12-29">2026-12-29</time></dd></dl><nav class="toc" aria-label="本頁目錄"><strong>本頁目錄</strong><a href="#content">網站裡有什麼</a><a href="#read">怎麼讀一頁參考文件</a><a href="#baseline">用 Baseline 判斷能不能用</a><a href="#chinese">中文版和英文版怎麼選</a><a href="#practice">邊查邊做，記得比較牢</a><a href="#license">內容可以轉載嗎</a></nav></aside>
 <div class="prose">
-<p><a href="https://developer.mozilla.org/zh-TW/docs/Learn/Getting_started_with_the_web" target="_blank" rel="noopener noreferrer nofollow">MDN Web Docs</a>是Mozilla基金會維護的一個以網頁開發者為對象的技術知識庫。全名為Mozilla Developer Network，其以提供高質量、標準化的網頁開發教程見長，是<a href="https://www.cadch.com.tw/" target="_blank" rel="noopener">網頁設計</a>開發者的重要學習資源之一。</p>
-		<p>MDN Web Docs涵蓋了HTML、CSS、JavaScript等前端三大技術標準的基礎知識和新標準特性介紹，並包含了眾多實際編碼示例和互動演示，從語法基礎到API使用全面而詳細。以JavaScript為例，MDN從變量和數據類型的基本概念開始講解，涵蓋數組、函數、面向對象編程等內容，還介紹了DOM、BOM操作及Ajax、JSONP等在瀏覽器端的API應用。每個知識點都配有通俗易懂的講解和示例代碼，適合作為JavaScript入門教程。</p>
-		<p>除了前端內容，MDN還包含了大量後端知識，如Node.js、MongoDB和WebAssembly等。Node.js章節既講解了其基本概念和模塊管理，也詳細介紹了諸如路由、文件上傳、數據庫連接等實戰開發技巧。對於WebAssembly，MDN也從編譯環境構建開始，實際演示了C/C++到WASM的編譯過程和應用方法。</p>
-		<p>MDN的一大特色在於內容的詳盡程度。以CSS Flexbox彈性盒模型為例，MDN從基本概念出發，講解了容器和項目的各項屬性，並用大量圖例示範了不同屬性值的呈現效果。此外，MDN還提供了在線編輯器供讀者直接調試CSS代碼，看到實際渲染效果。這種理論與實踐相結合的教學方式，令MDN成為學習新網頁標準的好教材。</p>
-		<p>總體來說，MDN提供了從入門到高級，系統而完整的網頁開發技術文檔。它的示例詳細、內容權威，適合作為開發者的速查手冊。而其中許多互動編輯器，也使複雜概念更易理解，降低新手的學習門檻。隨著新標準的不斷產生，MDN已成為網頁開發者必不可少的技術文檔平台。</p>
-<figure><img src="images/n03.jpg" alt="MDN Web Docs - Mozilla提供的網頁開發文檔和教程，內容詳細" width="800" height="500" loading="lazy" decoding="async"></figure>
+<p><a href="https://developer.mozilla.org/zh-TW/" target="_blank" rel="noopener noreferrer nofollow">MDN Web Docs</a> 是免費的網頁技術文件網站，涵蓋 HTML、CSS、JavaScript 和瀏覽器 API。它由 Mozilla 主導，和 Google、微軟、W3C、Open Web Docs 等夥伴以及全球志工一起維護。</p>
+<p>它在 2005 年以 DevMo 的名稱上線，2010 年改名為 Mozilla Developer Network，縮寫 MDN 就是這樣來的，現在的正式名稱是 MDN Web Docs。官網說明目前約有 4 萬 5 千頁內容、7 種語言，是<a href="https://www.cadch.com.tw/" target="_blank" rel="noopener">網頁設計</a>開發者很常查的資料來源。</p>
+
+<h2 id="content">網站裡有什麼</h2>
+<div class="tw"><table>
+<thead><tr><th>區塊</th><th>內容</th><th>什麼時候用</th></tr></thead>
+<tbody>
+<tr><td>參考文件</td><td>每個標籤、屬性、函式的語法和範例</td><td>寫到一半忘記用法</td></tr>
+<tr><td>Learn</td><td>從零開始的網頁開發課程</td><td>想有系統地學</td></tr>
+<tr><td>Playground</td><td>在瀏覽器裡寫 HTML、CSS、JavaScript 並看結果</td><td>想快速試一小段程式</td></tr>
+<tr><td>HTTP Observatory</td><td>檢查網站的安全性標頭設定</td><td>網站上線前後</td></tr>
+<tr><td>CSS 產生器</td><td>圓角、陰影、邊框圖片、形狀和顏色工具</td><td>想用拖拉的方式調數值</td></tr>
+</tbody>
+</table></div>
+<p>後端的內容比較少，但也有完整教學。例如 Express 和 Node.js 單元會帶你做一個圖書館網站，從建立專案、用 Mongoose 連接資料庫、設定路由，一路做到部署上線。</p>
+
+<h2 id="read">怎麼讀一頁參考文件</h2>
+<p>MDN 的頁面很長，查資料時不用從頭讀到尾，可以照這個順序：</p>
+<ol>
+<li><strong>看開頭第一段：</strong>確認這是不是你要找的功能。</li>
+<li><strong>看互動範例：</strong>切換不同的值，直接觀察畫面怎麼變。</li>
+<li><strong>看語法和可用的值：</strong>找到你需要的那一個就好。</li>
+<li><strong>看瀏覽器相容性：</strong>頁面底部的表格會列出各瀏覽器從哪一版開始支援。</li>
+</ol>
+
+<h2 id="baseline">用 Baseline 判斷能不能用</h2>
+<p>很多頁面上方有 Baseline 標示，一眼就能看出主流瀏覽器的支援情況，範圍是 Chrome、Edge、Firefox 和 Safari。</p>
+<div class="tw"><table>
+<thead><tr><th>標示</th><th>意思</th><th>建議</th></tr></thead>
+<tbody>
+<tr><td>Widely available</td><td>所有主流瀏覽器都已支援至少兩年半</td><td>可以放心使用</td></tr>
+<tr><td>Newly available</td><td>最新版的主流瀏覽器都支援，舊版可能不行</td><td>準備替代做法，或只用在加分效果</td></tr>
+<tr><td>Limited availability</td><td>還有主流瀏覽器不支援</td><td>不要讓重要功能依賴它</td></tr>
+</tbody>
+</table></div>
+<p>Baseline 沒有涵蓋 App 內建的瀏覽器和輔助科技。如果訪客大多從社群 App 點進網站，上線前還是要用實機測試。</p>
+
+<h2 id="chinese">中文版和英文版怎麼選</h2>
+<p>繁體中文頁面由社群志工翻譯，有些主題還沒有中文，內容也可能比英文版舊。入門觀念看中文比較輕鬆；要確認最新語法或瀏覽器支援時，建議切換到英文版。只要把網址裡的 <code>zh-TW</code> 改成 <code>en-US</code>，就能看到同一頁的英文內容。</p>
+<p>完全沒有基礎的人，可以從中文的<a href="https://developer.mozilla.org/zh-TW/docs/Learn_web_development/Getting_started/Your_first_website" target="_blank" rel="noopener noreferrer nofollow">Web 入門</a>開始。它會帶你準備軟體、規劃網站、認識 HTML、CSS 和 JavaScript，最後把網站放到網路上。</p>
+
+<h2 id="practice">邊查邊做，記得比較牢</h2>
+<p>看懂說明和寫得出來是兩回事。可以選一個小功能，把用到的語法逐一查過一遍：</p>
+<ul>
+<li><a href="example_auto_grid.html">自動排列的卡片</a>：查 <code>grid-template-columns</code> 和 <code>minmax()</code></li>
+<li><a href="example_form_validation.html">邊打邊檢查的表單</a>：查 Constraint Validation API</li>
+<li><a href="example_image_compare.html">圖片前後對照</a>：查 <code>clip-path</code></li>
+</ul>
+<p>如果比較喜歡一題一題做練習，可以先用 <a href="codecademy.html">Codecademy</a> 打底，再回來把 MDN 當成字典。</p>
+
+<h2 id="license">內容可以轉載嗎</h2>
+<p>MDN 的文章採用創用 CC 姓名標示、相同方式分享（CC BY-SA 2.5 或之後的版本）。轉載或改寫時要標明出處並附上連結，說明改了什麼，而且你的版本也要用相同的授權方式公開。</p>
+<p>2010 年 8 月 20 日之後加入的程式碼範例屬於公眾領域（CC0），可以直接用在自己的專案；更早的範例則是 MIT 授權。</p>
+
+<h2 id="source">參考資料</h2>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/about" target="_blank" rel="noopener noreferrer nofollow">MDN：About</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility" target="_blank" rel="noopener noreferrer nofollow">MDN：Baseline</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Express_Nodejs" target="_blank" rel="noopener noreferrer nofollow">MDN：Express web framework</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license" target="_blank" rel="noopener noreferrer nofollow">MDN：Attribution and copyright licensing</a></li>
+</ul>
+<figure><img src="images/n03.jpg" alt="MDN Web Docs 介紹" width="800" height="500" loading="lazy" decoding="async"></figure>
 </div>
 </article>
 <section class="sec" style="padding-bottom:128px">
