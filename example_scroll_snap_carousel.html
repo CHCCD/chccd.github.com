@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圖片輪播範例：用 scroll-snap 做，不用 jQuery 套件｜文網</title>
+<meta name="description" content="用 CSS scroll-snap 做圖片輪播，手指滑動、觸控板、鍵盤和按鈕都能操作，不必安裝 jQuery 或輪播套件。附 HTML、CSS、JavaScript 原始碼、無障礙做法與使用建議。">
+<link rel="canonical" href="https://chccd.github.io/example_scroll_snap_carousel.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="圖片輪播範例：用 scroll-snap 做，不用 jQuery 套件｜文網">
+<meta property="og:description" content="用 CSS scroll-snap 做圖片輪播，手指滑動、觸控板、鍵盤和按鈕都能操作，不必安裝 jQuery 或輪播套件。附 HTML、CSS、JavaScript 原始碼、無障礙做法與使用建議。">
+<meta property="og:url" content="https://chccd.github.io/example_scroll_snap_carousel.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=6136dcd6">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "圖片輪播不裝套件，用 CSS 就能滑", "description": "用 CSS scroll-snap 做圖片輪播，手指滑動、觸控板、鍵盤和按鈕都能操作，不必安裝 jQuery 或輪播套件。附 HTML、CSS、JavaScript 原始碼、無障礙做法與使用建議。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_scroll_snap_carousel.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "不裝套件的圖片輪播", "item": "https://chccd.github.io/example_scroll_snap_carousel.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 圖片輪播</nav>
+<h1 class="phrase">圖片輪播不裝套件，<wbr>用 CSS 就能滑</h1>
+<p>用手指滑、按箭頭，或點一下圖片再按鍵盤的左右鍵。每一張都會自動停在正中間。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="不裝套件的圖片輪播示範" class="tall" style="--mh:335px" height="600" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+.track {
+  --size: 85%; /* 留一點空間，露出下一張的邊邊 */
+  position: relative;
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.track li {
+  flex: 0 0 var(--size);
+  scroll-snap-align: center;
+}
+.track img { display: block; width: 100%; height: auto; }
+
+.controls button[aria-disabled=&quot;true&quot;] { opacity: .35; }
+&lt;/style&gt;&lt;style&gt;body{background:#dfe9e4}.carousel{max-width:760px;margin:0 auto}.controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px;font-weight:900;font-size:20px}.controls button{width:56px;height:48px;font:inherit;color:#fff;background:#101010;border:0;cursor:pointer}.count{min-width:4em;text-align:center}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;carousel&quot; aria-label=&quot;工作室照片&quot;&gt;
+  &lt;ul class=&quot;track&quot; tabindex=&quot;0&quot;&gt;
+    &lt;li&gt;&lt;img src=&quot;images/n05.jpg&quot; width=&quot;800&quot; height=&quot;500&quot; alt=&quot;在空白筆記本上寫字&quot;&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;img src=&quot;images/n06.jpg&quot; width=&quot;800&quot; height=&quot;500&quot; alt=&quot;木桌上的手機、繪圖板和咖啡&quot; loading=&quot;lazy&quot;&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;img src=&quot;images/n07.jpg&quot; width=&quot;800&quot; height=&quot;500&quot; alt=&quot;兩個人在電腦前寫程式&quot; loading=&quot;lazy&quot;&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;img src=&quot;images/n03.jpg&quot; width=&quot;800&quot; height=&quot;500&quot; alt=&quot;一手拿手機、一手用筆電&quot; loading=&quot;lazy&quot;&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;div class=&quot;controls&quot;&gt;
+    &lt;button type=&quot;button&quot; aria-label=&quot;上一張&quot;&gt;←&lt;/button&gt;
+    &lt;span class=&quot;count&quot; role=&quot;status&quot;&gt;1 / 4&lt;/span&gt;
+    &lt;button type=&quot;button&quot; aria-label=&quot;下一張&quot;&gt;→&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/section&gt;&lt;script&gt;
+const track = document.querySelector(&#x27;.track&#x27;);
+const slides = [...track.children];
+const [prev, next] = document.querySelectorAll(&#x27;.controls button&#x27;);
+const count = document.querySelector(&#x27;.count&#x27;);
+const calm = matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;);
+let now = 0;
+
+function go(i) {
+  const slide = slides[i];
+  if (!slide) return; // 已經是第一張或最後一張
+  track.scrollTo({
+    left: slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2,
+    behavior: calm.matches ? &#x27;auto&#x27; : &#x27;smooth&#x27;,
+  });
+}
+prev.addEventListener(&#x27;click&#x27;, () =&gt; go(now - 1));
+next.addEventListener(&#x27;click&#x27;, () =&gt; go(now + 1));
+
+// 用滑的、用按的都會經過這裡，更新目前是第幾張
+const watcher = new IntersectionObserver((entries) =&gt; {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    now = slides.indexOf(entry.target);
+    count.textContent = `${now + 1} / ${slides.length}`;
+    prev.setAttribute(&#x27;aria-disabled&#x27;, String(now === 0));
+    next.setAttribute(&#x27;aria-disabled&#x27;, String(now === slides.length - 1));
+  }
+}, { root: track, threshold: 0.6 });
+
+slides.forEach((slide) =&gt; watcher.observe(slide));
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+<div class="ctls" data-sel=".track" data-prop="--size" data-unit="%" data-start="85"><div class="pick" role="group" aria-label="每張圖的寬度"><button type="button" data-v="100" aria-pressed="false">一次一張</button><button type="button" data-v="85" aria-pressed="true">露出下一張</button><button type="button" data-v="70" aria-pressed="false">左右都露出</button></div></div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;section class="carousel" aria-label="工作室照片"&gt;
+  &lt;ul class="track" tabindex="0"&gt;
+    &lt;li&gt;&lt;img src="images/n05.jpg" width="800" height="500" alt="在空白筆記本上寫字"&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;img src="images/n06.jpg" width="800" height="500" alt="木桌上的手機、繪圖板和咖啡" loading="lazy"&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;img src="images/n07.jpg" width="800" height="500" alt="兩個人在電腦前寫程式" loading="lazy"&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;img src="images/n03.jpg" width="800" height="500" alt="一手拿手機、一手用筆電" loading="lazy"&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;div class="controls"&gt;
+    &lt;button type="button" aria-label="上一張"&gt;←&lt;/button&gt;
+    &lt;span class="count" role="status"&gt;1 / 4&lt;/span&gt;
+    &lt;button type="button" aria-label="下一張"&gt;→&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>.track {
+  --size: 85%; /* 留一點空間，露出下一張的邊邊 */
+  position: relative;
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.track li {
+  flex: 0 0 var(--size);
+  scroll-snap-align: center;
+}
+.track img { display: block; width: 100%; height: auto; }
+
+.controls button[aria-disabled="true"] { opacity: .35; }</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>const track = document.querySelector('.track');
+const slides = [...track.children];
+const [prev, next] = document.querySelectorAll('.controls button');
+const count = document.querySelector('.count');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let now = 0;
+
+function go(i) {
+  const slide = slides[i];
+  if (!slide) return; // 已經是第一張或最後一張
+  track.scrollTo({
+    left: slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2,
+    behavior: calm.matches ? 'auto' : 'smooth',
+  });
+}
+prev.addEventListener('click', () =&gt; go(now - 1));
+next.addEventListener('click', () =&gt; go(now + 1));
+
+// 用滑的、用按的都會經過這裡，更新目前是第幾張
+const watcher = new IntersectionObserver((entries) =&gt; {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    now = slides.indexOf(entry.target);
+    count.textContent = `${now + 1} / ${slides.length}`;
+    prev.setAttribute('aria-disabled', String(now === 0));
+    next.setAttribute('aria-disabled', String(now === slides.length - 1));
+  }
+}, { root: track, threshold: 0.6 });
+
+slides.forEach((slide) =&gt; watcher.observe(slide));</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>滑動交給瀏覽器</h3><p>輪播其實就是一排可以左右捲動的圖片。手指滑動的慣性、觸控板和鍵盤左右鍵，瀏覽器本來就會處理，不必自己計算手指移動了多少。</p><code>overflow-x: auto;</code></div>
+<div><h3>scroll-snap 負責停好位置</h3><p>mandatory 表示放手之後一定要停在某一張，scroll-snap-align: center 指定停在正中間，不會卡在兩張圖的中間。</p><code>scroll-snap-type: x mandatory;</code></div>
+<div><h3>最常卡住的地方</h3><p>到了最後一張，很多人會把按鈕設成 disabled。用鍵盤的人正好停在那個按鈕上，一停用，選取的位置就不見了。改用 aria-disabled，畫面一樣變淡，位置還在。</p><code>next.setAttribute(&#x27;aria-disabled&#x27;, &#x27;true&#x27;);</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">放輪播之前</h2>
+<div class="prose">
+<h3 id="need">先確定真的需要輪播</h3>
+<p>輪播會把內容藏起來，W3C 的無障礙教學也提醒，裡面的內容不容易被發現。重要的訊息請不要只放在第二張以後。</p>
+<div class="tw"><table>
+<thead><tr><th>內容</th><th>建議</th></tr></thead>
+<tbody>
+<tr><td>同一個商品的多張照片</td><td>適合，看的人會主動往下滑</td></tr>
+<tr><td>作品照、環境照</td><td>適合，也可以改用格線一次看完</td></tr>
+<tr><td>首頁最上方的活動訊息</td><td>只放最重要的一張，其他往下排</td></tr>
+<tr><td>服務項目、聯絡方式</td><td>不要放進輪播，直接列出來</td></tr>
+</tbody>
+</table></div>
+<h3 id="auto">不建議自動播放</h3>
+<p>文字還沒看完就被換掉，是輪播最惹人厭的地方。真的要自動播放時，一定要有暫停按鈕，而且滑鼠移上去、用鍵盤選到輪播時也要停下來。</p>
+<h3 id="peek">露出下一張，比小圓點有效</h3>
+<p>每張圖設成 85% 寬，旁邊會露出下一張的邊緣，不用說明也知道可以滑。小圓點在手機上很難點準，圖片一多也看不出差別，用「1 / 4」這種數字更清楚。</p>
+<h3 id="image">圖片怎麼準備</h3>
+<ul>
+<li>每張圖的長寬比要一樣，否則滑動時高度會忽大忽小。</li>
+<li>標題和活動內容用 HTML 寫，不要做進圖片，手機上才看得清楚。</li>
+<li>第一張正常載入，後面的加上 <code>loading="lazy"</code>。原因請看<a href="example_lazy_image.html">圖片延遲載入</a>。</li>
+</ul>
+<h3 id="next">以後可能連 JavaScript 都不用</h3>
+<p>Chrome 和 Edge 從 135 版開始，可以只用 CSS 的 <code>::scroll-button()</code> 和 <code>::scroll-marker</code> 做出按鈕和頁碼。Safari 和 Firefox 還不支援，現在用在正式網站太早，可以先留意。</p>
+<h3 id="source">參考資料</h3>
+<ul>
+<li><a href="https://www.w3.org/WAI/tutorials/carousels/" target="_blank" rel="noopener noreferrer nofollow">W3C：Carousels Tutorial</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/scroll-snap-type" target="_blank" rel="noopener noreferrer nofollow">MDN：scroll-snap-type</a></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>69+</b></li><li>Edge<b>79+</b></li><li>Safari<b>12.1+</b></li><li>Firefox<b>99+</b></li></ul>
+<p>更舊的瀏覽器還是可以左右滑動，只是不會自動停在正中間。隱藏捲軸的寫法在 Safari 需要 18.2 以上，舊版會看到捲軸，不影響操作。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_sticky_header.html" style="grid-column:span 3">固定選單不蓋住標題</a>
+<a class="tile s" href="example_mobile_table.html" style="grid-column:span 2">手機表格的三種做法</a>
+<a class="tile r" href="example_lazy_image.html" style="grid-column:span 1">圖片延遲載入</a>
+<a class="tile n" href="example_chinese_webfont.html" style="grid-column:2 / span 2">中文字型要下載多大</a>
+<a class="tile gd" href="example_dialog_modal.html" style="grid-column:span 3">用 dialog 做彈出視窗</a>
+<a class="tile r" href="example_heading_break.html" style="grid-column:span 2">中文標題斷行不拆字</a>
+<a class="tile s" href="example_faq_accordion.html" style="grid-column:span 2">不用 JavaScript 的 FAQ</a>
+<a class="tile g full" href="example_container_card.html" style="grid-column:span 2">放哪裡都好看的卡片</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>

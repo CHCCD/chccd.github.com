@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
-<link rel="stylesheet" href="css/site.css?v=a0c4c715">
+<link rel="stylesheet" href="css/site.css?v=6136dcd6">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "文網前端實作範例庫", "url": "https://chccd.github.io/", "inLanguage": "zh-Hant-TW", "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "會自己收合的 RWD 選單", "url": "https://chccd.github.io/example_rwd_menu.html"}, {"@type": "ListItem", "position": 2, "name": "邊打邊檢查的表單", "url": "https://chccd.github.io/example_form_validation.html"}, {"@type": "ListItem", "position": 3, "name": "一條曲線決定動畫手感", "url": "https://chccd.github.io/example_css_easing.html"}, {"@type": "ListItem", "position": 4, "name": "不寫斷點的格線版面", "url": "https://chccd.github.io/example_auto_grid.html"}, {"@type": "ListItem", "position": 5, "name": "圖片前後對照", "url": "https://chccd.github.io/example_image_compare.html"}, {"@type": "ListItem", "position": 6, "name": "閱讀進度條", "url": "https://chccd.github.io/example_reading_progress.html"}]}</script>
 </head>
@@ -59,7 +59,7 @@
 
 <main id="main">
 <section class="sec" id="examples" style="padding-top:120px;padding-bottom:128px;scroll-margin-top:40px">
-<div class="split"><h2 class="h2">先動手玩，再看原始碼</h2><p>下面十二個都不是截圖。拉一拉、打幾個字，底下的程式碼會跟著你的操作改變。點標題看完整的 HTML、CSS、JavaScript。</p></div>
+<div class="split"><h2 class="h2">先動手玩，再看原始碼</h2><p>下面十五個都不是截圖。拉一拉、打幾個字，底下的程式碼會跟著你的操作改變。點標題看完整的 HTML、CSS、JavaScript。</p></div>
 <div class="exs">
 <article class="ex w8" id="ex-nav">
 <div class="stage n">
@@ -148,6 +148,27 @@
 </div>
 <div><h3><a href="example_dialog_modal.html">用 dialog 做彈出視窗</a></h3><code class="live">dialog.showModal();</code></div>
 </article>
+<article class="ex w4" id="ex-slide">
+<div class="stage pale">
+<div class="sld" tabindex="0" role="group" aria-label="可以左右滑動的照片"><div><img src="images/n05.jpg" width="800" height="500" alt="在空白筆記本上寫字" loading="lazy"></div><div><img src="images/n06.jpg" width="800" height="500" alt="木桌上的手機、繪圖板和咖啡" loading="lazy"></div><div><img src="images/n07.jpg" width="800" height="500" alt="兩個人在電腦前寫程式" loading="lazy"></div></div>
+<div class="sld-c"><button type="button" aria-label="上一張" aria-disabled="true">←</button><span role="status">1 / 3</span><button type="button" aria-label="下一張">→</button></div>
+</div>
+<div><h3><a href="example_scroll_snap_carousel.html">不裝套件的圖片輪播</a></h3><code class="live">scroll-snap-type: x mandatory;</code></div>
+</article>
+<article class="ex w4" id="ex-sticky">
+<div class="stage n">
+<div class="stk" tabindex="0" role="region" aria-label="固定選單示範"><div class="stk-h"><button type="button">服務</button><button type="button">費用</button><button type="button">聯絡</button></div><strong>服務項目</strong><p>往下捲，上方的選單會一直留著。</p><strong>費用怎麼算</strong><p>點選單跳過來，看標題有沒有被擋住。</p><strong>聯絡我們</strong><p>打電話或寫信都可以。</p></div>
+<label class="chk"><input type="checkbox"> 加上 scroll-padding-top</label>
+</div>
+<div><h3><a href="example_sticky_header.html">固定選單不蓋住標題</a></h3><code class="live">scroll-padding-top: 0;</code></div>
+</article>
+<article class="ex w4" id="ex-lazy">
+<div class="stage g">
+<div class="lzy" tabindex="0" role="region" aria-label="延遲載入示範"><img src="images/n01.jpg" width="800" height="500" alt="在木桌上使用筆電" loading="lazy"><img src="images/n02.jpg" width="800" height="500" alt="看著筆電思考的人" loading="lazy"><img src="images/n03.jpg" width="800" height="500" alt="一手拿手機、一手用筆電" loading="lazy"><img src="images/n04.jpg" width="800" height="500" alt="桌上的筆電、圖表和計算機" loading="lazy"><img src="images/n08.jpg" width="800" height="500" alt="兩位同事一起看平板" loading="lazy"></div>
+<p class="lzy-t" role="status">在上面的框裡往下捲</p>
+</div>
+<div><h3><a href="example_lazy_image.html">圖片延遲載入</a></h3><code class="live">&lt;img loading="lazy"&gt;</code></div>
+</article>
 </div>
 </section>
 
@@ -185,6 +206,6 @@
 <p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
 </footer>
 <script src="js/site.js?v=650cb4f4"></script>
-<script src="js/home.js?v=593f5ec7"></script>
+<script src="js/home.js?v=629c4e04"></script>
 </body>
 </html>

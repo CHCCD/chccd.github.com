@@ -99,7 +99,7 @@
   const onScroll = () => stick.classList.toggle('on', hero.getBoundingClientRect().bottom < 72);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* ---------- 十二個示範 ---------- */
+  /* ---------- 十五個示範 ---------- */
   const live = (id, text) => { $('#' + id + ' .live').textContent = text; };
 
   const mock = $('#ex-nav .mock');
@@ -160,6 +160,22 @@
   $('#ex-dialog .btn').addEventListener('click', () => { ask.returnValue = ''; ask.showModal(); live('ex-dialog', 'dialog.showModal();'); });
   ask.addEventListener('click', (e) => { if (e.target === ask) ask.close('cancel'); });
   ask.addEventListener('close', () => live('ex-dialog', "dialog.returnValue // '" + (ask.returnValue || 'cancel') + "'"));
+
+  const soft = () => (mq.matches ? 'auto' : 'smooth');
+  const sld = $('#ex-slide .sld'), sl = [...sld.children], [sp, sn] = $$('#ex-slide .sld-c button'); let at = 0;
+  const slideTo = (i) => { if (sl[i]) sld.scrollTo({ left: sl[i].offsetLeft - (sld.clientWidth - sl[i].clientWidth) / 2, behavior: soft() }); };
+  sp.addEventListener('click', () => slideTo(at - 1)); sn.addEventListener('click', () => slideTo(at + 1));
+  const sw = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; at = sl.indexOf(e.target); $('#ex-slide .sld-c span').textContent = at + 1 + ' / ' + sl.length; sp.setAttribute('aria-disabled', String(at === 0)); sn.setAttribute('aria-disabled', String(at === sl.length - 1)); }), { root: sld, threshold: .6 });
+  sl.forEach((x) => sw.observe(x));
+
+  const stk = $('#ex-sticky .stk'), fix = $('#ex-sticky input'), heads = $$('strong', stk); let goal = 1;
+  const jump = (i) => { goal = i; heads.forEach((x, n) => x.classList.toggle('now', n === i)); stk.scrollTop += heads[i].getBoundingClientRect().top - stk.getBoundingClientRect().top - (fix.checked ? 64 : 0); };
+  $$('.stk-h button', stk).forEach((b, i) => b.addEventListener('click', () => jump(i)));
+  fix.addEventListener('change', () => { live('ex-sticky', 'scroll-padding-top: ' + (fix.checked ? '64px' : '0') + ';'); jump(goal); });
+
+  const lz = $$('#ex-lazy img'), lt = $('#ex-lazy .lzy-t'), got = new Set();
+  const mark = (x) => { got.add(x); lt.textContent = '已下載 ' + got.size + ' / ' + lz.length + (got.size < lz.length ? ' 張，往下捲再看' : ' 張，全部下載完了'); };
+  lz.forEach((x) => (x.complete && x.naturalWidth ? mark(x) : x.addEventListener('load', () => mark(x))));
 
   const box = $('#ex-scroll .read-t'), bar = $('#ex-scroll .read-bar i');
   box.addEventListener('scroll', () => { const r = box.scrollTop / Math.max(1, box.scrollHeight - box.clientHeight); bar.style.transform = 'scaleX(' + r + ')'; live('ex-scroll', 'transform: scaleX(' + Math.min(1, r).toFixed(2) + ');'); }, { passive: true });

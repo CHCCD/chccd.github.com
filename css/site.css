@@ -153,6 +153,25 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--mint);curso
 .crd>div{padding:14px 16px 18px}
 .crd strong{font-size:22px;font-weight:900}
 .crd p{margin:2px 0 0;font-size:16px;line-height:1.6}
+.sld{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -32px;padding:0 32px}
+.sld>div{flex:0 0 88%;scroll-snap-align:center}
+.sld img{display:block;width:100%;height:290px;object-fit:cover;background:#cfd8d3}
+.sld-c{display:flex;align-items:center;justify-content:space-between;font-size:20px;font-weight:900}
+.sld-c button{width:56px;height:48px;font:inherit;color:#fff;background:var(--ink);border:0;cursor:pointer}
+.sld-c button[aria-disabled=true]{opacity:.35}
+.stk{flex:1 1 0;min-height:280px;overflow-y:auto;padding:0 18px;background:#fff;color:var(--ink)}
+.stk-h{position:sticky;top:0;display:flex;gap:2px;margin:0 -18px 16px;padding:4px 8px;background:var(--green)}
+.stk-h button{min-height:44px;padding:0 14px;font:inherit;font-size:16px;font-weight:700;color:#fff;background:none;border:0;cursor:pointer}
+.stk strong{display:block;font-size:24px;font-weight:900;line-height:1.5}
+.stk strong.now{color:#b8371a}
+.stk p{margin:4px 0 150px;font-size:16px;line-height:1.7}
+.chk{font-size:16px;font-weight:700}
+.chk input{width:20px;height:20px;margin:0 6px 0 0;vertical-align:-4px;accent-color:var(--mint)}
+.lzy{flex:1 1 0;min-height:290px;overflow-y:auto;background:#fff}
+.lzy img{display:block;width:100%;height:auto;background:#dfe5e2}
+.lzy img+img{margin-top:1100px}
+.lzy{background:repeating-linear-gradient(#fff 0 14px,#e6ece9 14px 24px) local}
+.lzy-t{margin:0;font-weight:700}
 .tb{container:tb/inline-size;max-width:100%;background:#fff;color:var(--ink)}
 .tb table{width:100%;border-collapse:separate;border-spacing:0;font-size:17px;line-height:1.6}
 .tb :is(th,td){padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
@@ -316,6 +335,7 @@ html:has(dialog[open]){overflow:hidden}
 @media (min-width:992px){.drop{display:none}}
 @media (max-width:575px){
 .stage{min-height:400px;padding:24px 18px}
+.sld{margin:0 -18px;padding:0 18px}
 .stage.form{min-height:250px}
 .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 .steps>div{padding:22px 18px}

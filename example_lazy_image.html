@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圖片延遲載入 loading=&quot;lazy&quot; 範例：第一張大圖不要加｜文網</title>
+<meta name="description" content="替圖片加上 loading=&quot;lazy&quot;，看不到的圖就先不下載。示範會即時顯示已下載幾張、多少 KB，並說明為什麼第一張大圖不能延遲、圖片寬高怎麼寫，附原始碼。">
+<link rel="canonical" href="https://chccd.github.io/example_lazy_image.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="圖片延遲載入 loading=&quot;lazy&quot; 範例：第一張大圖不要加｜文網">
+<meta property="og:description" content="替圖片加上 loading=&quot;lazy&quot;，看不到的圖就先不下載。示範會即時顯示已下載幾張、多少 KB，並說明為什麼第一張大圖不能延遲、圖片寬高怎麼寫，附原始碼。">
+<meta property="og:url" content="https://chccd.github.io/example_lazy_image.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=6136dcd6">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "圖片延遲載入，哪一張不該延遲", "description": "替圖片加上 loading=\"lazy\"，看不到的圖就先不下載。示範會即時顯示已下載幾張、多少 KB，並說明為什麼第一張大圖不能延遲、圖片寬高怎麼寫，附原始碼。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_lazy_image.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "圖片延遲載入", "item": "https://chccd.github.io/example_lazy_image.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 圖片載入</nav>
+<h1 class="phrase">圖片延遲載入，<wbr>哪一張不該延遲</h1>
+<p>在示範裡往下捲，看上方的數字什麼時候增加。再切換成「全部馬上載入」比較看看。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="圖片延遲載入示範" class="tall" style="--mh:600px" height="620" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+/* HTML 的 width 和 height 會變成長寬比，
+   圖片還沒到之前就先把位置留好，文字不會跳動 */
+img {
+  max-width: 100%;
+  height: auto;
+}
+&lt;/style&gt;&lt;style&gt;body{padding:0}.bar{position:sticky;top:0;z-index:1;padding:18px 28px;background:#0b1512;color:#fff}.mode{display:flex;flex-wrap:wrap;gap:6px}.mode button{min-height:44px;padding:0 16px;font-size:16px;font-weight:700;font-family:inherit;color:#fff;background:transparent;border:2px solid #fff;cursor:pointer}.mode button[aria-pressed=true]{color:#0b1512;background:#fff}.sum{margin:12px 0 10px;font-size:24px;font-weight:900;line-height:1.4}.sum span{white-space:nowrap}.map{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.map i{height:12px;background:#3b4d47}.map i.on{background:#17c489}.list{padding:0 28px}.list figure{min-height:900px;margin:0;padding:28px 0}.list img{display:block;width:100%;max-width:720px;height:auto;background:#dfe5e2}.list figcaption{padding-top:10px;font-weight:700;color:#3c4a45}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;bar&quot;&gt;&lt;div class=&quot;mode&quot; role=&quot;group&quot; aria-label=&quot;載入方式&quot;&gt;&lt;button type=&quot;button&quot; data-m=&quot;lazy&quot; aria-pressed=&quot;true&quot;&gt;延遲載入&lt;/button&gt;&lt;button type=&quot;button&quot; data-m=&quot;eager&quot; aria-pressed=&quot;false&quot;&gt;全部馬上載入&lt;/button&gt;&lt;/div&gt;&lt;p class=&quot;sum&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;div class=&quot;map&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;list&quot;&gt;&lt;/div&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});(function(){var alt=[&quot;在木桌上使用筆電&quot;,&quot;看著筆電思考的人&quot;,&quot;一手拿手機、一手用筆電&quot;,&quot;桌上的筆電、圖表和計算機&quot;,&quot;在空白筆記本上寫字&quot;,&quot;木桌上的手機、繪圖板和咖啡&quot;,&quot;兩個人在電腦前寫程式&quot;,&quot;兩位同事一起看平板&quot;],kb=[77,52,70,86,73,73,73,61],q=function(s){return document.querySelector(s)},list=q(&quot;.list&quot;),map=q(&quot;.map&quot;),sum=q(&quot;.sum&quot;),run=0;
+map.innerHTML=&quot;&lt;i&gt;&lt;/i&gt;&quot;.repeat(8);
+function start(mode){var id=++run,n=0,size=0;scrollTo(0,0);[].forEach.call(map.children,function(c){c.className=&quot;&quot;});list.textContent=&quot;&quot;;
+function tell(){sum.innerHTML=&quot;已下載 &quot;+n+&quot; / 8 張，&lt;span&gt;&quot;+size+&quot; KB&lt;/span&gt;&quot;}tell();
+alt.forEach(function(a,i){var f=document.createElement(&quot;figure&quot;),m=document.createElement(&quot;img&quot;),c=document.createElement(&quot;figcaption&quot;);m.width=800;m.height=500;m.alt=a;if(mode===&quot;lazy&quot;&amp;&amp;i)m.loading=&quot;lazy&quot;;m.onload=function(){if(id!==run)return;n++;size+=kb[i];map.children[i].className=&quot;on&quot;;tell()};c.textContent=&quot;第 &quot;+(i+1)+&quot; 張。下面留白，模擬很長的網頁。&quot;;f.append(m,c);list.append(f);m.src=&quot;images/n0&quot;+(i+1)+&quot;.jpg?demo=&quot;+id})}
+document.querySelectorAll(&quot;.mode button&quot;).forEach(function(b,i,all){b.addEventListener(&quot;click&quot;,function(){all.forEach(function(o){o.setAttribute(&quot;aria-pressed&quot;,String(o===b))});start(b.dataset.m)})});start(&quot;lazy&quot;)})();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;!-- 一打開就看得到的大圖：不要延遲，還要優先下載 --&gt;
+&lt;img src="images/n01.jpg" width="800" height="500"
+     alt="在木桌上使用筆電" fetchpriority="high"&gt;
+
+&lt;!-- 往下捲才看得到的圖：快捲到時再下載 --&gt;
+&lt;img src="images/n02.jpg" width="800" height="500"
+     alt="看著筆電思考的人" loading="lazy"&gt;
+
+&lt;!-- 地圖和影片也可以延遲 --&gt;
+&lt;iframe src="https://www.google.com/maps/embed?pb=..."
+        width="600" height="450" title="公司地圖"
+        loading="lazy"&gt;&lt;/iframe&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>/* HTML 的 width 和 height 會變成長寬比，
+   圖片還沒到之前就先把位置留好，文字不會跳動 */
+img {
+  max-width: 100%;
+  height: auto;
+}</code></pre>
+<p class="note">上面的計數工具另外寫了程式，這裡是要放進網站的寫法。這個做法不需要 JavaScript。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>一個屬性就夠了</h3><p>以前要安裝套件，還得把圖片網址藏在 data-src 裡。現在寫 loading=&quot;lazy&quot;，瀏覽器會自己判斷什麼時候下載，圖片網址也維持正常寫法。</p><code>loading=&quot;lazy&quot;</code></div>
+<div><h3>第一張大圖不能延遲</h3><p>一打開就看得到的圖，應該越早下載越好。加了 lazy，瀏覽器要先排好版面、確認它在畫面裡才開始下載，反而變慢。</p><code>fetchpriority=&quot;high&quot;</code></div>
+<div><h3>最常卡住的地方</h3><p>沒有寫 width 和 height。圖片還沒下載時高度是 0，瀏覽器以為所有圖片都擠在畫面裡，結果全部一起下載，延遲就白做了。</p><code>width=&quot;800&quot; height=&quot;500&quot;</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">實際使用時</h2>
+<div class="prose">
+<h3 id="early">圖還沒捲到就下載了，正常嗎</h3>
+<p>正常。瀏覽器會提早下載，避免捲到時還是空白。Chrome 在一般網速下，距離畫面約 1,250 像素就會開始下載，網速慢時會提早到 2,500 像素。這個距離不能自己設定。</p>
+<p>所以示範一打開就會看到不只一張，短的網頁也可能感覺不到差別。圖片多、頁面長的網站才會省很多。</p>
+<h3 id="cost">第一張加了 lazy 會慢多少</h3>
+<p>Google 的 web.dev 團隊用 WordPress 示範站做過實驗。在文章列表頁，畫面上方的圖片不再延遲之後，主要圖片在電腦上出現的時間從 2,029 毫秒縮短到 1,749 毫秒，手機從 1,657 縮短到 1,352 毫秒，下載的圖片總量完全沒有增加。</p>
+<p>單篇文章頁則幾乎沒有差別。這只是一個網站的測試結果，您的網站會快多少，還是要自己量。</p>
+<h3 id="which">哪些圖該加，哪些不該加</h3>
+<div class="tw"><table>
+<thead><tr><th>圖片</th><th>做法</th></tr></thead>
+<tbody>
+<tr><td>首頁最上方的大圖</td><td>不要 lazy，加 <code>fetchpriority="high"</code></td></tr>
+<tr><td>頁首的標誌</td><td>不要 lazy，也不用特別提高優先順序</td></tr>
+<tr><td>文章裡、商品列表下方的圖</td><td>加 <code>loading="lazy"</code></td></tr>
+<tr><td>頁尾的地圖、影片</td><td>在 <code>iframe</code> 加 <code>loading="lazy"</code></td></tr>
+<tr><td>CSS 的背景圖</td><td>這個屬性沒有作用，重要的圖改用 <code>img</code></td></tr>
+</tbody>
+</table></div>
+<p><code>fetchpriority="high"</code> 一頁用一張就好。每張都說自己最重要，等於都不重要。</p>
+<h3 id="cms">用後台或套件的網站要檢查</h3>
+<p>有些網站系統和外掛會替所有圖片自動加上 lazy，連第一張也不放過。檢查方法很簡單：在最上方的大圖按右鍵選「檢查」，看標籤裡有沒有 <code>loading="lazy"</code>。</p>
+<h3 id="size">延遲載入不能取代壓縮</h3>
+<p>一張 5 MB 的照片，延遲之後還是 5 MB。上傳前先縮到實際顯示的大小，存成 WebP 或 AVIF，效果通常比延遲載入更明顯。</p>
+<h3 id="source">參考資料</h3>
+<ul>
+<li><a href="https://web.dev/articles/browser-level-image-lazy-loading" target="_blank" rel="noopener noreferrer nofollow">web.dev：Browser-level image lazy loading</a></li>
+<li><a href="https://web.dev/articles/lcp-lazy-loading" target="_blank" rel="noopener noreferrer nofollow">web.dev：The performance effects of too much lazy loading</a></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>77+</b></li><li>Edge<b>79+</b></li><li>Safari<b>15.4+</b></li><li>Firefox<b>75+</b></li></ul>
+<p>更舊的瀏覽器會忽略這個屬性，所有圖片一次下載，畫面不會壞。fetchpriority 需要 Chrome 101、Safari 17.2、Firefox 132 以上，iframe 延遲在 Firefox 需要 121 以上。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_mobile_table.html" style="grid-column:span 3">手機表格的三種做法</a>
+<a class="tile s" href="example_chinese_webfont.html" style="grid-column:span 2">中文字型要下載多大</a>
+<a class="tile r" href="example_form_validation.html" style="grid-column:span 1">邊打邊檢查的表單</a>
+<a class="tile n" href="example_heading_break.html" style="grid-column:2 / span 2">中文標題斷行不拆字</a>
+<a class="tile gd" href="example_faq_accordion.html" style="grid-column:span 3">不用 JavaScript 的 FAQ</a>
+<a class="tile r" href="example_container_card.html" style="grid-column:span 2">放哪裡都好看的卡片</a>
+<a class="tile s" href="example_rwd_menu.html" style="grid-column:span 2">會自己收合的 RWD 選單</a>
+<a class="tile g full" href="example_dialog_modal.html" style="grid-column:span 2">用 dialog 做彈出視窗</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>
