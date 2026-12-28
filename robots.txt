@@ -1,2 +1,4 @@
 User-agent: *
 Disallow: /images/owl/
+
+Sitemap: https://chccd.github.io/sitemap.xml

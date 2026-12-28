@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>表單即時驗證範例：不用外掛，邊打邊提示錯誤｜文網</title>
+<meta name="description" content="可直接操作的表單即時驗證範例。用瀏覽器內建的 validity 檢查電子郵件，打錯當下就提示原因，附 HTML、CSS、JavaScript 原始碼與無障礙寫法說明。">
+<link rel="canonical" href="https://chccd.github.io/example_form_validation.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="表單即時驗證範例：不用外掛，邊打邊提示錯誤｜文網">
+<meta property="og:description" content="可直接操作的表單即時驗證範例。用瀏覽器內建的 validity 檢查電子郵件，打錯當下就提示原因，附 HTML、CSS、JavaScript 原始碼與無障礙寫法說明。">
+<meta property="og:url" content="https://chccd.github.io/example_form_validation.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "邊打邊檢查的表單", "description": "可直接操作的表單即時驗證範例。用瀏覽器內建的 validity 檢查電子郵件，打錯當下就提示原因，附 HTML、CSS、JavaScript 原始碼與無障礙寫法說明。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-28", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_form_validation.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "邊打邊檢查的表單", "item": "https://chccd.github.io/example_form_validation.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 表單驗證</nav>
+<h1><span>邊打邊檢查的</span><span>表單</span></h1>
+<p>第一次離開欄位才開始檢查，之後每打一個字就更新提示。告訴使用者哪裡錯、怎麼改，不只是把框變紅。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="邊打邊檢查的表單示範" height="360" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+.form  { display: grid; gap: 10px; max-width: 420px; }
+.form input {
+  padding: 14px 16px;
+  font-size: 16px;            /* 小於 16px，iPhone 會自動放大畫面 */
+  border: 3px solid #101010;
+}
+.msg   { margin: 0; min-height: 1.7em; }
+
+[aria-invalid=&quot;true&quot;]        { border-color: #b8371a; }
+[aria-invalid=&quot;true&quot;] + .msg { color: #a02c12; }
+&lt;/style&gt;&lt;style&gt;body{display:grid;place-items:center;min-height:100vh;box-sizing:border-box;background:#e9f0ed}.form{width:100%;font-weight:700}.form input{width:100%;box-sizing:border-box;font-family:inherit;border-radius:0}.form button{justify-self:start;min-height:48px;padding:0 26px;font:inherit;color:#fff;background:#007a4f;border:0;cursor:pointer}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;form class=&quot;form&quot; novalidate&gt;
+  &lt;label for=&quot;mail&quot;&gt;電子郵件&lt;/label&gt;
+  &lt;input id=&quot;mail&quot; name=&quot;mail&quot; type=&quot;email&quot; required
+         pattern=&quot;[^@\s]+@[^@\s]+\.[^@\s]+&quot;
+         autocomplete=&quot;email&quot; aria-describedby=&quot;mail-msg&quot;&gt;
+  &lt;p id=&quot;mail-msg&quot; class=&quot;msg&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
+  &lt;button&gt;送出&lt;/button&gt;
+&lt;/form&gt;&lt;script&gt;
+const form = document.querySelector(&#x27;.form&#x27;);
+const mail = form.querySelector(&#x27;#mail&#x27;);
+const msg  = form.querySelector(&#x27;#mail-msg&#x27;);
+let touched = false;
+
+function check() {
+  const v = mail.validity;
+  let text = &#x27;&#x27;;
+  if (v.valueMissing) {
+    text = &#x27;請填寫電子郵件&#x27;;
+  } else if (v.typeMismatch || v.patternMismatch) {
+    text = mail.value.includes(&#x27;@&#x27;)
+      ? &#x27;@ 後面還要有網域，例如 example.com&#x27;
+      : &#x27;少了 @，例如 name@example.com&#x27;;
+  }
+  msg.textContent = text;
+  mail.setAttribute(&#x27;aria-invalid&#x27;, String(text !== &#x27;&#x27;));
+  return text === &#x27;&#x27;;
+}
+
+mail.addEventListener(&#x27;blur&#x27;,  () =&gt; { touched = true; check(); });
+mail.addEventListener(&#x27;input&#x27;, () =&gt; { if (touched) check(); });
+
+form.addEventListener(&#x27;submit&#x27;, (e) =&gt; {
+  touched = true;
+  if (!check()) {
+    e.preventDefault();
+    mail.focus();
+  }
+});
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});document.querySelector(&#x27;.form&#x27;).addEventListener(&#x27;submit&#x27;,e=&gt;{e.preventDefault();const m=document.querySelector(&#x27;.msg&#x27;);if(!m.textContent)m.textContent=&#x27;格式正確。這裡是示範，不會真的送出。&#x27;});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;form class="form" novalidate&gt;
+  &lt;label for="mail"&gt;電子郵件&lt;/label&gt;
+  &lt;input id="mail" name="mail" type="email" required
+         pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+         autocomplete="email" aria-describedby="mail-msg"&gt;
+  &lt;p id="mail-msg" class="msg" aria-live="polite"&gt;&lt;/p&gt;
+  &lt;button&gt;送出&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>.form  { display: grid; gap: 10px; max-width: 420px; }
+.form input {
+  padding: 14px 16px;
+  font-size: 16px;            /* 小於 16px，iPhone 會自動放大畫面 */
+  border: 3px solid #101010;
+}
+.msg   { margin: 0; min-height: 1.7em; }
+
+[aria-invalid="true"]        { border-color: #b8371a; }
+[aria-invalid="true"] + .msg { color: #a02c12; }</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>const form = document.querySelector('.form');
+const mail = form.querySelector('#mail');
+const msg  = form.querySelector('#mail-msg');
+let touched = false;
+
+function check() {
+  const v = mail.validity;
+  let text = '';
+  if (v.valueMissing) {
+    text = '請填寫電子郵件';
+  } else if (v.typeMismatch || v.patternMismatch) {
+    text = mail.value.includes('@')
+      ? '@ 後面還要有網域，例如 example.com'
+      : '少了 @，例如 name@example.com';
+  }
+  msg.textContent = text;
+  mail.setAttribute('aria-invalid', String(text !== ''));
+  return text === '';
+}
+
+mail.addEventListener('blur',  () =&gt; { touched = true; check(); });
+mail.addEventListener('input', () =&gt; { if (touched) check(); });
+
+form.addEventListener('submit', (e) =&gt; {
+  touched = true;
+  if (!check()) {
+    e.preventDefault();
+    mail.focus();
+  }
+});</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>不要一開始就罵人</h3><p>使用者才打第一個字就跳紅字，只會讓人煩。用 touched 記住「離開過欄位了沒」，離開之後才開始檢查，再回來修改時就即時更新。</p><code>mail.addEventListener(&#x27;input&#x27;, () =&gt; { if (touched) check(); });</code></div>
+<div><h3>錯誤要讓所有人知道</h3><p>aria-live 讓螢幕閱讀器念出提示，aria-invalid 說明是哪一欄有問題。紅框也直接用 aria-invalid 來畫，看得到和聽得到的永遠一致。</p><code>[aria-invalid=&quot;true&quot;] { border-color: #b8371a; }</code></div>
+<div><h3>最常卡住的地方</h3><p>type=&quot;email&quot; 認為 name@company 是合格的信箱，因為規格允許沒有點的網域。一般網站通常不要這種，所以多加 pattern 規定 @ 後面要有點。前端檢查只是方便使用者，伺服器收到資料後還是要再驗證一次。</p></div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>4+</b></li><li>Edge<b>12+</b></li><li>Safari<b>5+</b></li><li>Firefox<b>4+</b></li></ul>
+<p>現在的瀏覽器全都支援。就算 JavaScript 沒載入，把 novalidate 拿掉，瀏覽器內建的提示仍然會擋下錯誤格式。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_rwd_menu.html" style="grid-column:span 3">會自己收合的 RWD 選單</a>
+<a class="tile s" href="example_css_easing.html" style="grid-column:span 2">一條曲線決定動畫手感</a>
+<a class="tile r" href="example_reading_progress.html" style="grid-column:span 1">閱讀進度條</a>
+<a class="tile n" href="example_image_compare.html" style="grid-column:2 / span 2">圖片前後對照</a>
+<a class="tile gd" href="example_auto_grid.html" style="grid-column:span 3">不寫斷點的格線版面</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js"></script>
+<script src="js/example.js"></script>
+</body>
+</html>

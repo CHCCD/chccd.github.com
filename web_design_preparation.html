@@ -1,183 +1,49 @@
 <!DOCTYPE html>
-<html lang="zh-tw">
+<html lang="zh-Hant-TW">
 <head>
-	<meta charset="UTF-8">
-	<meta name="author" content="Bonnie">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>網頁設計前置準備</title>
-	<link rel="shortcut icon" type="image/svg+xml" href="images/favicon.svg" />
-	<meta name="description" content="進行網頁設計前，有幾個重要的前置準備步驟能夠幫助您更有效地進行設計工作，確保最終產出符合您的期望。">
-	<meta property="og:description" content="進行網頁設計前，有幾個重要的前置準備步驟能夠幫助您更有效地進行設計工作，確保最終產出符合您的期望。" />
-	<meta property="og:title" content="網頁設計前置準備" />
-	<meta property="og:image" content="images/n02.jpg" />
-	<!-- css -->
-	
-	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-	<link rel="stylesheet" type="text/css" href="css/reset.css" />
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.2/font/bootstrap-icons.css" integrity="sha384-b6lVK+yci+bfDmaY1u0zE8YYJt0TZxLEAFyYSLHId4xoVvsrQu3INevFKo+Xir8e" crossorigin="anonymous">
-
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" integrity="sha512-tS3S5qG0BlhnQROyJXvNjeEM4UpMXHrQfTGmbQ1gKmelCxlSEBUaxhRBj/EFTzpbP4RVSrpEikbmdJobCvhE3g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" integrity="sha512-sMXtMNL1zRzolHYKEujM2AqCLUR9F2C4/05cdbxjjLSRvMQIciEPCQZo++nk7go3BtSuK9kfa/s+a4f4i5pLkw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-	<link rel="stylesheet" type="text/css" href="css/mainvision.css" />
-	<link rel="stylesheet" type="text/css" href="css/news_block_new.css" />
-	<link rel="stylesheet" type="text/css" href="css/rd-navbar.css" />
-	<link rel="stylesheet" type="text/css" href="css/rd-navbar-fix.css" />
-	<link rel="stylesheet" type="text/css" href="css/btp.css" />
-	<link rel="stylesheet" type="text/css" href="css/style.css" />
-
-	<!-- js -->
-	<script src="https://code.jquery.com/jquery-3.7.0.js" integrity="sha256-JlqSTELeR4TLqP0OG9dxM7yDPqX1ox/HfgiSLBj8+kM=" crossorigin="anonymous"></script>
-	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-	<script src="js/jquery.rd-navbar.js" type="text/javascript"></script>
-	<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js" integrity="sha512-bPs7Ae6pVvhOSiIcyUClR7/q2OAsRiovw4vAkX+zJbw3ShAeeqezq50RIIcIURq7Oa20rW2n2q+fyXBNcU9lrw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-	<script>
-	$(document).ready(function(){
-
-		var o = $('.rd-navbar');
-		o.RDNavbar({
-			autoHeight:false,
-			stickUpClone:false,
-			stickUpOffset:170,
-			responsive: {
-			0: {
-				layout: 'rd-navbar-fixed',
-				focusOnHover: false
-			},
-			1200: {
-				layout: 'rd-navbar-static',
-				focusOnHover: true
-			}
-			}
-		});
-
-	});
-	</script>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>網頁設計前置準備</title>
+<meta name="description" content="進行網頁設計前，有幾個重要的前置準備步驟能夠幫助您更有效地進行設計工作，確保最終產出符合您的期望。">
+<meta name="author" content="張銘峰">
+<link rel="canonical" href="https://chccd.github.io/web_design_preparation.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="網頁設計前置準備">
+<meta property="og:description" content="進行網頁設計前，有幾個重要的前置準備步驟能夠幫助您更有效地進行設計工作，確保最終產出符合您的期望。">
+<meta property="og:url" content="https://chccd.github.io/web_design_preparation.html">
+<meta property="og:image" content="https://chccd.github.io/images/n02.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "網頁設計前置準備", "description": "進行網頁設計前，有幾個重要的前置準備步驟能夠幫助您更有效地進行設計工作，確保最終產出符合您的期望。", "image": "https://chccd.github.io/images/n02.jpg", "datePublished": "2023-09-16", "author": {"@type": "Person", "name": "張銘峰"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/web_design_preparation.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "技術文章", "item": "https://chccd.github.io/article.html"}, {"@type": "ListItem", "position": 3, "name": "網頁設計前置準備", "item": "https://chccd.github.io/web_design_preparation.html"}]}</script>
 </head>
-
 <body>
-
-<button onclick="topFunction()" id="totop" title="Go to top"><i class="bi bi-chevron-up"></i></button>
-<script>
-let mybutton = document.getElementById("totop");
-
-window.onscroll = function() {scrollFunction()};
-
-function scrollFunction() {
-	if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-		mybutton.style.display = "block";
-	} else {
-		mybutton.style.display = "none";
-	}
-}
-
-function topFunction() {
-	document.body.scrollTop = 0; // For Safari
-	document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
-}
-</script>
-
-<!-- header Start -->
-<header>
-    <!-- RD Navbar -->
-    <div class="rd-navbar-wrap">
-        <nav class="rd-navbar" data-rd-navbar-lg="rd-navbar-static">
-            <div class="navbar-block text-end">
-			<div class="rd-navbar-inner">
-                <!-- RD Navbar Panel -->
-                <div class="rd-navbar-panel">
-                    <div class="rd-navbar-panel-canvas"></div>
-
-                    <!-- RD Navbar Toggle -->
-                    <button class="rd-navbar-toggle" data-rd-navbar-toggle=".rd-navbar-nav-wrap"><span></span></button>
-                    <!-- END RD Navbar Toggle -->
-
-                </div>
-                <!-- END RD Navbar Panel -->
-            </div>
-            </div>
-			
-            <div class="rd-navbar-outer">
-                <div class="rd-navbar-inner">
-
-
-                    <div class="rd-navbar-subpanel">
-
-                    <!-- RD Navbar Brand --><!-- logo -->
-                    <div class="rd-navbar-brand">
-                        <a href="index.html" target="_top" title="文網-網頁設計公司">
-							<img src="images/logo_w.svg" alt="文網-網頁設計公司" class="brand-logo logo_w" />
-							<img src="images/logo.svg" alt="文網-網頁設計公司" class="brand-logo logo_c" />
-                        </a>
-                    </div>
-                    <!-- END RD Navbar Brand --><!-- logo -->
-
-                        <div class="rd-navbar-nav-wrap">
-                            <!-- RD Navbar Nav -->
-                            <ul class="rd-navbar-nav">
-                                <li><a href="about.html" target="_top" title="關於我們">關於我們</a></li>
-                                <li><a href="news.html" target="_top" title="最新訊息">最新訊息</a></li>
-                                <li>
-                                    <a href="article.html" target="_top" title="專題文章">專題文章</a>
-
-                                    <!-- RD Navbar Dropdown -->
-                                    <ul class="rd-navbar-dropdown">
-                                        <li>
-                                            <a href="web_design_price.html" target="_top" title="網頁設計報價解說">網頁設計報價解說</a>
-                                        </li>
-                                        <li>
-                                            <a href="web_design_preparation.html" target="_top" title="網頁設計前置準備">網頁設計前置準備</a>
-                                            <ul class="rd-navbar-dropdown">
-                                                <li>
-                                                    <a href="visit_web_design_tutorial_sites.html" target="_top" title="逛逛網頁設計教學網站">逛逛網頁設計教學網站</a>
-                                                </li>
-                                                <li>
-                                                    <a href="web_design_museum.html" target="_top" title="網頁設計大觀園">網頁設計大觀園</a>
-                                                </li>
-                                            </ul>
-                                        </li>
-                                    </ul>
-                                    <!-- END RD Navbar Dropdown -->
-
-                                </li>
-                                <li><a href="service.html" target="_top" title="服務介紹">服務介紹</a></li>
-                                <li><a href="contact_us.html" target="_top" title="聯絡我們">聯絡我們</a></li>
-                            </ul>
-                            <!-- END RD Navbar Nav -->
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </nav>
-    </div>
-    <!-- END RD Navbar -->
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples">範例總覽</a><a class="tile s" href="article.html" aria-current="page">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
 </header>
-<!-- header End -->
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="article.html">技術文章</a></nav>
+<h1>網頁設計前置準備</h1>
+</div>
+</div>
 
-
+<main id="main">
+<article class="art sec">
+<aside class="side"><dl><dt>作者</dt><dd>張銘峰</dd><dt>日期</dt><dd><time datetime="2023-09-16">2023-09-16</time></dd></dl><nav class="toc" aria-label="本頁目錄"><strong>本頁目錄</strong><a href="#intent">確定目標和目的</a><a href="#audience">定義目標群眾</a><a href="#collect">收集內容</a><a href="#sitemap">制定網站結構</a><a href="#style">選擇設計風格</a><a href="#tool">選擇技術工具</a><a href="#rwd">設計響應式佈局</a><a href="#ux">考慮使用者體驗（UX）</a></nav></aside>
+<div class="prose">
+<p>進行網頁設計前，有幾個重要的前置準備步驟能夠幫助您更有效地進行設計工作，確保最終產出符合您的期望。</p>
 		
-<div id="maincontent">
-
-										
-	<div class="center-blocks">
-		<div class="container-fluid maincontainer">
-		<div class="row">
-		<div class="col-md-12 col-lg-12">
-	<div class="row justify-content-center">
-	<div class="col-12 col-xl-8">
-<section role="main" class="news-item">
-	<article role="article">
-        
-	<blockquote>
-		<h2 role="heading" class="news-no-image"><a href="news.html">最新訊息</a>：網頁設計前置準備 </h2>
-		<footer><cite title="作者"><em><strong>作者：</strong><a href="https://www.facebook.com/cadch.com.tw/" target="_blank" rel="noopener noreferrer nofollow">張銘峰</a> 於 2023-09-16</em></cite></footer>
-	</blockquote>
-	<div class="news-main clearfix">
-		<p>進行網頁設計前，有幾個重要的前置準備步驟能夠幫助您更有效地進行設計工作，確保最終產出符合您的期望。</p>
-		<h1>網頁設計前置準備</h1>
 		
 		<p>以下是一些關鍵的前置準備步驟：</p>
 		<ol>
@@ -193,7 +59,7 @@ function topFunction() {
 		<li><p><strong>設定分析工具：</strong> 在網站上集成分析工具（如Google Analytics），以便您能夠跟踪訪問者流量、行為和其他有關數據，以進行持續的優化。</p></li>
 		</ol>
 		<h3>網頁設計前的這些準備步驟將為您的設計工作奠定堅實的基礎，有助於您更有系統地創建出滿足需求且具有吸引力的網站。</h3>
-		<h2 name="intent" id="intent" class="pt-5 link-warning">網頁設計前置準備 - 確定目標和目的</h2>
+		<h2 id="intent">網頁設計前置準備 - 確定目標和目的</h2>
 		<p>在進行任何一項重要的工程之前，一項精心計劃的前置工作是不可或缺的，網頁設計也不例外。要打造一個引人注目且具有功能性的網站，首要的一步是確定目標和目的。這個步驟為整個設計過程奠定了堅實的基礎，有助於確保最終成品符合您的期望。</p>
 		<p><strong>瞭解目標與目的的關鍵性</strong></p><p>在設計開始之前，您必須清楚地瞭解您的網站的主要目標和目的。這不僅僅是一個流行的口號，而是您的設計過程的核心。以下是一些重要的問題，可以幫助您明確您的目標和目的：</p>
 		<ol>
@@ -211,21 +77,21 @@ function topFunction() {
 		</ol>
 		<h3>網頁設計前置準備中的首要步驟 - 確定目標和目的，為整個設計過程奠定了基礎。這個步驟不僅有助於您創建一個有吸引力的網站，還確保了網站的功能和效能與您的期望一致。因此，在開始設計之前，請花時間仔細考慮您的目標和目的，並將它們納入您的設計計劃中。這將是您建立成功網站的第一步。</h3>
 		
-		<h2 name="audience" id="audience" class="pt-5 link-warning">網頁設計前置準備 - 定義目標群眾</h2>
+		<h2 id="audience">網頁設計前置準備 - 定義目標群眾</h2>
 		<p>在現代數位世界中，網頁設計早已不再僅僅是關於創建一個美觀的網站。它更重要的功能之一是確保網站的目標受眾能夠輕鬆地找到所需的信息，並與網站互動。因此，在開始設計之前，一項至關重要的前置工作是明確定義您的目標受眾。這個過程不僅幫助您更好地了解您的受眾，還有助於為他們提供一個個性化的用戶體驗，提高網站的成功機會。</p>
 		<p><strong>誰是您的目標受眾？</strong></p><p>定義目標受眾意味著明確回答一個關鍵問題：您的網站是為誰而設計的？以下是一些步驟來幫助您更好地定義您的目標受眾：</p>
 		<ol><li><p><strong>年齡範圍：</strong> 首先，考慮您的受眾的年齡範圍。不同年齡組可能對網站的內容和風格有不同的期望。例如，年輕的受眾可能更傾向於現代和多媒體化的設計，而年長的受眾可能更喜歡簡潔和容易閱讀的設計。</p></li>
 		<li><p><strong>性別：</strong> 性別也可以是一個重要的分類因素。某些網站可能更受男性歡迎，而其他則更受女性歡迎。確定您的目標受眾的性別分佈可以幫助您調整網站的內容和風格。</p></li>
 		<li><p><strong>興趣和需求：</strong> 瞭解您的受眾的興趣和需求是至關重要的。如果您知道他們在網站上尋找什麼信息或體驗什麼內容，您可以更好地為他們提供有價值的內容。</p></li>
 		<li><p><strong>地理位置：</strong> 您的受眾的地理位置也可能影響他們的需求。例如，一家當地的小企業可能主要關注本地客戶，而一家國際性企業可能需要以全球觀眾為目標。</p></li></ol>
-		<p><strong>為什麼定義目標受眾重要？</strong></p><p>定義目標受眾對<a href="https://www.cadch.com/" target="_blank" class="link-success">網頁設計</a>至關重要，因為它直接影響了以下方面：</p><ol><li><p><strong>內容策略：</strong> 知道您的受眾是誰，可以幫助您創建有吸引力且有價值的內容。您可以編寫和展示與他們的需求和興趣相關的內容。</p></li>
+		<p><strong>為什麼定義目標受眾重要？</strong></p><p>定義目標受眾對<a href="https://www.cadch.com/" target="_blank" rel="noopener">網頁設計</a>至關重要，因為它直接影響了以下方面：</p><ol><li><p><strong>內容策略：</strong> 知道您的受眾是誰，可以幫助您創建有吸引力且有價值的內容。您可以編寫和展示與他們的需求和興趣相關的內容。</p></li>
 		<li><p><strong>設計風格：</strong> 不同的受眾可能對不同的設計風格有不同的反應。了解您的受眾可以幫助您選擇適合他們喜好的顏色、圖像和版面配置。</p></li>
 		<li><p><strong>功能需求：</strong> 您的受眾需要什麼功能？他們是否需要一個強大的搜索功能、互動式地圖，或是註冊和登入系統？這些都是基於受眾需求而定的。</p></li>
 		<li><p><strong>用戶體驗（UX）：</strong> 設計一個針對目標受眾的友好界面，能夠提高用戶滿意度，並增加用戶互動和忠誠度。</p></li>
 		</ol>
 		<h3>總之，定義目標受眾是網頁設計前的關鍵步驟，它有助於確保您的設計真正迎合您的受眾，提供有價值且令人愉悅的用戶體驗。不要忽略這一步驟，因為它將為您的網站的成功奠定堅實的基礎。無論您是設計一個個人部落格還是一個大型企業網站，都要始終記住，受眾是您的設計過程中最重要的參考點之一。</h3>
 		
-		<h2 name="collect" id="collect" class="pt-5 link-warning">網頁設計前置準備 - 收集內容</h2>
+		<h2 id="collect">網頁設計前置準備 - 收集內容</h2>
 		<p>在網頁設計的藝術中，內容被譽為國王，正確無誤。無論您的網站是用於商業、個人部落格、教育還是其他用途，都需要有吸引力且有價值的內容。因此，在開始設計之前，一個至關重要的前置工作是收集內容。這個過程不僅確保您有足夠的內容填充您的網站，還有助於確保您的設計和內容相互配合，創造出一個無縫的用戶體驗。</p>
 		<p><strong>內容是網站的靈魂</strong></p><p>內容是網站的核心。無論多麼精美的設計，如果沒有有用、有吸引力的內容，網站將難以吸引訪問者，更難以保持他們的關注。以下是一些關於收集內容的關鍵考慮因素：</p>
 		<ol><li><p><strong>文本內容：</strong> 文本是網站的基礎。收集和編寫清晰、具有吸引力的文字內容是至關重要的。這包括網站的首頁文字、產品描述、部落格文章、服務介紹等。確保文字通俗易懂，適合您的目標受眾。</p></li>
@@ -237,7 +103,7 @@ function topFunction() {
 		<li><p><strong>SEO優化：</strong> 搜索引擎優化需要有關內容的關鍵字和描述。在網站設計之前收集這些信息可以有助於提高您的網站在搜索引擎中的排名。</p></li></ol>
 		<h3>總之，收集內容是網頁設計前不容忽視的關鍵步驟。它確保您的網站具有有價值的內容，並且設計和內容相互匹配，提供無縫的用戶體驗。只有在確保內容充實和有質量的情況下，您的網站才能真正吸引和保留訪問者，達到其預期目標。因此，在開始網頁設計之前，不要忽略這一關鍵步驟。</h3>
 		
-		<h2 name="sitemap" id="sitemap" class="pt-5 link-warning">網頁設計前置準備 - 制定網站結構</h2>
+		<h2 id="sitemap">網頁設計前置準備 - 制定網站結構</h2>
 		<p>當我們談論網頁設計時，許多人首先想到的可能是華麗的圖形和視覺效果。然而，在網站的美觀設計之前，有一項關鍵的前置工作，即制定網站結構。這個步驟是設計過程中的基礎，它確保網站的內容有組織地呈現給訪問者，並確保用戶可以輕鬆尋找他們所需的信息。</p>
 		<p><strong>什麼是網站結構？</strong></p><p>網站結構是指網站內容的組織方式和佈局。它決定了網站上不同頁面之間的關係以及如何導航。制定一個良好的網站結構是一個精心策劃的過程，需要考慮以下幾個重要因素：</p>
 		<ol><li><p><strong>首頁：</strong> 首頁通常是網站的門面，是訪問者的第一個印象。它應該提供簡要的概述，引導訪問者深入探索網站的其他部分。</p></li>
@@ -257,7 +123,7 @@ function topFunction() {
 		</ol>
 		<h3>總之，制定網站結構是網頁設計的重要一步，它確保網站內容有組織地呈現給訪問者，並提供優秀的用戶體驗。這需要計劃、分析和不斷的改進，但它將為您的網站的成功和長期發展奠定堅實的基礎。因此，在設計之前，請花時間制定網站結構，這將是實現您網站目標的重要一步。</h3>
 		
-		<h2 name="style" id="style" class="pt-5 link-warning">網頁設計前置準備 - 選擇設計風格</h2>
+		<h2 id="style">網頁設計前置準備 - 選擇設計風格</h2>
 		<p>當談到網頁設計時，設計風格是一個至關重要的元素。它不僅影響網站的外觀和視覺吸引力，還在很大程度上塑造了用戶的第一印象。在開始實際設計之前，選擇合適的設計風格是網頁設計前的一個重要步驟。</p>
 		<p><strong>設計風格是什麼？</strong></p><p>設計風格是指網站的整體外觀和感覺，包括顏色、字體、版面配置、圖像風格和其他視覺元素。不同的設計風格可以傳達不同的情感和訊息。以下是一些常見的設計風格：</p>
 		<ol><li><p><strong>現代風格：</strong> 現代風格強調簡潔、明亮的色彩，使用平面設計元素，並通常使用無襯線字體。這種風格通常給人一種現代感和專業感。</p></li>
@@ -275,7 +141,7 @@ function topFunction() {
 		<h3>總之，選擇設計風格是網頁設計前的關鍵步驟，它直接影響網站的外觀、感覺和用戶體驗。選擇適合您的目標、受眾和內容的風格，可以幫助您建立一個引人入勝且具有吸引力的網站。無論您是創建個人部落格、企業網站還是電子商務平台，設計風格都應該是反映您品牌和價值觀的關鍵元素之一。</h3>
 		
 		
-		<h2 name="tool" id="tool" class="pt-5 link-warning">網頁設計前置準備 - 選擇技術工具</h2>
+		<h2 id="tool">網頁設計前置準備 - 選擇技術工具</h2>
 		<p>在現代的數位時代，網頁設計已經發展成一門複雜的藝術，需要運用多種技術工具來實現。在開始實際的網頁設計工作之前，選擇適合的技術工具是一個至關重要的前置準備步驟。這些工具不僅能夠影響您的工作效率，還可以影響最終產品的品質。</p>
 		<p><strong>選擇適合的技術工具</strong></p><p>在選擇技術工具時，需要考慮多個因素，包括以下幾個關鍵要素：</p>
 		<ol><li><p><strong>專業需求：</strong> 首先，您應該考慮您的專業需求。不同的項目可能需要不同的工具。例如，一個網頁設計師可能需要使用不同的工具，以滿足客戶的需求，而一個個人部落格作者可能只需簡單的編輯工具。</p></li>
@@ -293,7 +159,7 @@ function topFunction() {
 		<h3>選擇適合的技術工具是網頁設計前置準備中的一個關鍵步驟。這些工具將直接影響您的工作效率和最終的設計品質。根據您的專業需求、技術能力、預算和未來發展需求，仔細選擇合適的工具，以確保您能夠順利實現您的網頁設計目標。無論您是一個網頁設計師、部落格作者還是前端開發人員，選擇正確的工具將有助於實現您的設計願景。</h3>
 		
 		
-		<h2 name="rwd" id="rwd" class="pt-5 link-warning">網頁設計前置準備 - 設計響應式佈局</h2>
+		<h2 id="rwd">網頁設計前置準備 - 設計響應式佈局</h2>
 		<p>在現代網頁設計中，越來越多的人使用各種設備訪問網站，包括桌面電腦、筆記本電腦、平板電腦和智能手機。因此，設計一個響應式佈局的網站已經成為一個至關重要的前置準備步驟。響應式網頁設計確保您的網站能夠在各種屏幕大小和解析度下都能夠提供優秀的用戶體驗。</p>
 		<p><strong>什麼是響應式佈局？</strong></p><p>響應式佈局是指網站設計的一種方法，其中網站的佈局和內容會根據訪問者使用的設備和屏幕大小進行自動調整和優化。這意味著無論訪問者使用桌面電腦、平板電腦還是智能手機，他們都能夠看到內容，而不需要不斷的捲動或縮放。</p><p><strong>為什麼需要響應式佈局？</strong></p>
 		<ol><li><p><strong>多設備訪問：</strong> 隨著智能手機和平板電腦的普及，訪問者使用不同的設備訪問網站。響應式佈局確保您的網站能夠適應各種屏幕大小。</p></li><li><p><strong>提供更好的用戶體驗：</strong> 響應式網站設計確保用戶無論使用何種設備，都能夠輕鬆訪問您的內容，提供更好的用戶體驗。</p></li>
@@ -304,7 +170,7 @@ function topFunction() {
 		<p><strong>結語</strong></p>
 		<h3>網頁設計前置準備中的一個關鍵步驟是設計響應式佈局。這不僅提供了更好的用戶體驗，還有助於SEO優化，節省時間和成本。確保您的網站能夠在不同設備上無縫運行，這將有助於吸引更多的訪問者並提高您的在線存在感。因此，在著手網頁設計之前，請不要忽視這一關鍵步驟。</h3>
 		
-		<h2 name="ux" id="ux" class="pt-5 link-warning">網頁設計前置準備 - 考慮使用者體驗（UX）</h2>
+		<h2 id="ux">網頁設計前置準備 - 考慮使用者體驗（UX）</h2>
 		<p>在現代網頁設計中，不僅僅關注視覺設計和功能性是足夠的。考慮使用者體驗（User Experience，簡稱UX）已經變得至關重要。UX強調了如何使網站的訪問者獲得無縫、令人滿意的互動體驗，這不僅提高了網站的價值，還有助於提升訪問者的滿意度和忠誠度。</p>
 		<p><strong>什麼是使用者體驗（UX）？</strong></p><p>使用者體驗（UX）是指訪問者與網站或應用程序互動時所感受到的整體體驗。它包括許多因素，如網站的易用性、效率、易學性、可滿足性、可記憶性以及用戶對網站的整體滿意度。簡而言之，好的UX意味著網站應該簡單易用，並且滿足用戶的需求。</p>
 		<p><strong>為什麼考慮使用者體驗（UX）重要？</strong></p>
@@ -318,137 +184,28 @@ function topFunction() {
 		<li><p><strong>移動優先：</strong> 考慮移動設備的使用情況，確保您的網站在智能手機和平板電腦上表現良好。</p></li>
 		<li><p><strong>可訪問性：</strong> 確保您的網站對所有人都具有可訪問性，包括視力障礙和聽力障礙的訪問者。</p></li></ol><p><strong>結語</strong></p>
 		<h3>考慮使用者體驗（UX）是網頁設計前的一個不可或缺的準備步驟。一個良好的使用者體驗可以吸引訪問者，提高他們的滿意度，並增加網站的價值。它不僅僅是一個設計風格或功能的問題，而是關乎整個網站的成功。因此，無論您是設計一個個人部落格、企業網站還是電子商務平台，始終將使用者體驗置於設計的核心位置，這將有助於實現您的網站目標並建立長期的成功。</h3>
-		
-		
-		<style>:target {padding-top: 100px!important;margin-top: -100px;}</style>
-	</div>
-
-	<div class="row justify-content-center">
-		<div class="col-md-12 col-lg-8">
-			<img src="images/n02.jpg" alt="進行網頁設計前，有幾個重要的前置準備步驟能夠幫助您更有效地進行設計工作，確保最終產出符合您的期望。" class="img-fluid center" decoding="async" loading="lazy" />
-		</div>
-	</div>
-	
-    </article>
-
+<figure><img src="images/n02.jpg" alt="進行網頁設計前，有幾個重要的前置準備步驟能夠幫助您更有效地進行設計工作，確保最終產出符合您的期望。" width="800" height="500" loading="lazy" decoding="async"></figure>
+<div class="next"><span>下一篇</span><a href="web_design_price.html">網頁設計報價費用計算方式有哪些項目?</a></div>
+</div>
+</article>
+<section class="sec" style="padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">動手玩範例</h2>
+<div class="tiles">
+<a class="tile g" href="example_rwd_menu.html" style="grid-column:span 3">會自己收合的 RWD 選單</a>
+<a class="tile s" href="example_css_easing.html" style="grid-column:span 2">一條曲線決定動畫手感</a>
+<a class="tile r" href="example_image_compare.html" style="grid-column:span 1">圖片前後對照</a>
+</div>
 </section>
+</main>
 
-<!-- Modal Image -->
-<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-	<div class="modal-dialog">
-		<div class="modal-content">
-		<div class="modal-header">
-			<button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
-			<h4 class="modal-title" id="myModalLabel">進行網頁設計前，有幾個重要的前置準備步驟能夠幫助您更有效地進行設計工作，確保最終產出符合您的期望。</h4>
-		</div>
-		<div class="modal-body">
-		</div>
-		<div class="modal-footer">
-			<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-		</div>
-		</div><!-- .modal-content -->
-	</div><!-- .modal-dialog -->
-</div><!-- .modal -->
-
-<style>
-.news-item blockquote{border-left:5px solid #009E66;padding:10px 20px;}
-.news-main{line-height:2;}
-</style>
-
-<div class="row justify-content-between xoops-news-navigation">
-    <div class="col-6 text-start">
-    </div>
-
-	<div class="col-6 text-end">
-		<a href="web_design_price.html" title="網頁設計報價解說">下一篇 <i class="bi bi-caret-right-fill"></i></a>
-	</div>
-    	
-</div><!-- .row -->
-    
-
-    
-
-
-
-
-
-
-
-
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
 </div>
-</div>
-
-	
-</div>
-</div>
-</div>
-</div>
-
-	
-	<div class="footer-blocks">
-		<div class="container-fluid">
-				<div class="row">
-					<div class="col-md-12 col-lg-12">
-			<div class="xoops-footer-blocks">
-				<div class="row justify-content-center">
-	<div class="col-12 col-xl-8">
-		<ul class="topicnav list-unstyled clearfix">
-			<li><a href="article.html" target="_top" title="專題文章">專題文章</a></li>
-			<li><a href="news.html" target="_top" title="最新訊息">最新訊息</a></li>
-		</ul>
-	</div>
-</div>
-
-<style>
-.topicnav{margin-bottom:20px;}
-.topicnav li{float:left;margin:10px 5px;}
-.topicnav li a{display:inline-block;color:#009E66;background-color:#FFF;border:1px solid #009E66;padding:4px 10px;font-weight:bold;}
-.topicnav li a:hover{color:#FFF;background-color:#009E66;}
-</style>
-		</div>
-	</div>					<div class="col-md-6 col-lg-6">
-	</div>					<div class="col-md-6 col-lg-6">
-	</div>				</div>
-		</div>
-	</div>
-	
-</div>
-
-<!-- footer Start -->
-<footer class="footer">
-	<div class="container-fluid">
-		<div class="row justify-content-center">
-			<div class="col-12 col-xl-8">
-				<div class="row">
-					<div class="col-md-4">
-						<ul class="footer-menu infolist list-unstyled">
-							<li><a href="javascript:;" title="CONTACT">CONTACT</a></li>
-							<li><a href="tel:+886-3-4681000" title="PHONE" rel="noopener noreferrer nofollow">TEL：+886-3-4681000</a></li>
-							<li><a href="mailto:admin@nc.com.tw" title="EMAIL" rel="noopener noreferrer nofollow">EMAIL：admin@nc.com.tw</a></li>
-						</ul>
-					</div>
-					<div class="col-md-4">
-						<ul class="footer-menu infolist list-unstyled">
-							<li><a href="javascript:;" title="COMPANY">COMPANY</a></li>
-							<li><a href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" title="桃園市平鎮區環南路二段195號" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a></li>
-							<li><a href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" title="統一編號：28499021" target="_blank" rel="noopener noreferrer nofollow">統一編號：28499021</a></li>
-						</ul>
-					</div>
-					<div class="col-md-4">
-						<ul class="footer-menu list-unstyled social clearfix">
-							<li><a href="https://www.linkedin.com/in/cadch" target="_top" title="Linkedin" rel="noopener noreferrer nofollow"><i class="bi bi-linkedin"></i></a></li>
-							<li><a href="https://www.facebook.com/cadch.com.tw" target="_top" title="Facebook" rel="noopener noreferrer nofollow"><i class="bi bi-facebook"></i></a></li>
-						</ul>
-						<div class="footer-info">
-							&#169; 2026 CHCCD Digital
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
 </footer>
-<!-- footer End -->
-
+<script src="js/site.js"></script>
 </body>
 </html>

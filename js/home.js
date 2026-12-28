@@ -1,0 +1,135 @@
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* ---------- hero ---------- */
+  const hero = $('.hero'), cv = $('canvas', hero), g = cv.getContext('2d');
+  const wide = $('.wide', hero), line = $('.line', hero), cta = $('.act .btn', hero), pause = $('.pause', hero);
+  const picks = $$('.picker button', hero);
+  const cats = picks.map((b) => ({ token: b.dataset.token, line: b.dataset.line, href: b.dataset.href, cta: b.dataset.cta }));
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  let now = 0, playing = !mq.matches, auto = true, t = 0, px = -9999, py = -9999;
+  let w, h, d, cell, cols, rows, cur, masks = {};
+
+  function pick(i) {
+    now = i;
+    picks.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+    line.textContent = cats[i].line; cta.textContent = cats[i].cta; cta.href = cats[i].href;
+    if (!playing) draw(1);
+  }
+  function setPlay(on) {
+    playing = on;
+    pause.classList.toggle('off', !on);
+    pause.setAttribute('aria-label', on ? '暫停背景動畫' : '播放背景動畫');
+    if (!on) draw(1);
+  }
+  function size() {
+    if (hero.clientWidth === w && hero.clientHeight === h) return;
+    w = hero.clientWidth; h = hero.clientHeight; d = Math.min(devicePixelRatio || 1, 2);
+    cell = w < 700 ? 7 : w < 1200 ? 9 : 11;
+    cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+    cols = Math.ceil(w / cell); rows = Math.ceil(h / cell);
+    cur = new Float32Array(cols * rows); masks = {};
+    draw(1);
+  }
+  // 把程式碼文字畫成小圖，每個像素對應一個方塊
+  function mask(i) {
+    if (masks[i]) return masks[i];
+    const c = document.createElement('canvas'); c.width = cols; c.height = rows;
+    const x = c.getContext('2d', { willReadFrequently: true }), big = w >= 992;
+    const pad = big ? Math.max(20, Math.min(56, w * .039)) : 20;
+    const side = Math.max(104, Math.min(172, w * .098, innerHeight * .162));
+    const room = big ? w - pad * 2 - side * 3 - 30 : w - 40;
+    const top = big ? side + 48 : 112, bot = Math.max(top + 40, wide.offsetTop - (big ? 26 : 14));
+    x.font = "900 100px Archivo, 'Arial Black', sans-serif";
+    const q = x.measureText(cats[i].token), up = q.actualBoundingBoxAscent / 100, dn = q.actualBoundingBoxDescent / 100;
+    const fs = Math.min(room / (q.width / 100), (bot - top) / (up + dn)) / cell;
+    x.font = '900 ' + fs + "px Archivo, 'Arial Black', sans-serif";
+    x.fillStyle = '#fff';
+    x.fillText(cats[i].token, pad / cell, (top + bot) / 2 / cell + fs * (up - dn) / 2);
+    const a = x.getImageData(0, 0, cols, rows).data, out = new Float32Array(cols * rows);
+    for (let n = 0; n < out.length; n++) out[n] = a[n * 4 + 3] / 255;
+    return (masks[i] = out);
+  }
+  function wave(i, x, y) {
+    if (i === 0) return .5 + .5 * Math.sin(x * .09 - t * 2.2);
+    if (i === 1) return .5 + .5 * Math.sin(Math.hypot(x - cols * .3, y - rows * .35) * .22 - t * 2.6);
+    if (i === 2) return Math.abs(Math.sin(x * .07 - t * 1.6)) * (1 - .3 * Math.sin(y * .1));
+    if (i === 3) return .5 + .5 * Math.sin(Math.floor(x / 8) * 1.7 + Math.floor(y / 8) * 2.3 + t * 1.5);
+    if (i === 4) return .5 + .5 * Math.sin((x + y * 1.4) * .075 - t * 1.8);
+    return .5 + .5 * Math.sin(y * .2 + t * 2.8);
+  }
+  const ink = ['#2f463e', '#17c489', '#e8fff6', '#ff6a3d'];
+  function draw(k) {
+    if (!cols) return;
+    const m = mask(now), lots = [[], [], [], []];
+    g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
+    for (let y = 0, n = 0; y < rows; y++) for (let x = 0; x < cols; x++, n++) {
+      const v = wave(now, x, y);
+      const near = Math.max(0, 1 - Math.hypot(x * cell - px, y * cell - py) / 150);
+      const to = .12 + .12 * v + m[n] * (.46 + .24 * v) + near * .4;
+      cur[n] += (to - cur[n]) * k;
+      lots[near > .12 ? 3 : m[n] > .4 ? (v > .62 ? 2 : 1) : 0].push(x, y, Math.min(.94, cur[n]));
+    }
+    lots.forEach((L, b) => {
+      g.fillStyle = ink[b];
+      for (let q = 0; q < L.length; q += 3) { const s = L[q + 2] * cell; g.fillRect(L[q] * cell + (cell - s) / 2, L[q + 1] * cell + (cell - s) / 2, s, s); }
+    });
+  }
+  picks.forEach((b, i) => b.addEventListener('click', () => { auto = false; pick(i); }));
+  pause.addEventListener('click', () => setPlay(!playing));
+  mq.addEventListener('change', () => setPlay(!mq.matches));
+  hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; });
+  hero.addEventListener('pointerleave', () => { px = py = -9999; });
+  let seen = true;
+  new IntersectionObserver((es) => { seen = es[0].isIntersecting; }).observe(hero);
+  new ResizeObserver(size).observe(hero);
+  size(); setPlay(playing);
+  if (document.fonts) document.fonts.load('900 40px Archivo', '<nav>').then(() => { masks = {}; draw(1); }).catch(() => {});
+  setInterval(() => { if (auto && playing && seen && !document.hidden) pick((now + 1) % cats.length); }, 7000);
+  let last = 0;
+  requestAnimationFrame(function loop(ts) {
+    requestAnimationFrame(loop);
+    if (!playing || !seen || ts - last < 30) return;
+    t += Math.min(.05, (ts - last) / 1000); last = ts; draw(.13);
+  });
+
+  /* ---------- 捲過 hero 後固定頁首 ---------- */
+  const stick = $('.stick');
+  const onScroll = () => stick.classList.toggle('on', hero.getBoundingClientRect().bottom < 72);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* ---------- 六個示範 ---------- */
+  const live = (id, text) => { $('#' + id + ' .live').textContent = text; };
+
+  const mock = $('#ex-nav .mock');
+  $('#ex-nav input').addEventListener('input', (e) => { mock.style.width = e.target.value + '%'; live('ex-nav', '.site-header { width: ' + e.target.value + '%; } @container (max-width: 560px)'); });
+  $('.burger', mock).addEventListener('click', (e) => { const b = e.currentTarget; b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true')); });
+
+  const form = $('#ex-form .form'), mail = $('input', form), msg = $('p', form);
+  mail.addEventListener('input', () => {
+    const v = mail.value, ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    form.classList.toggle('ok', ok); form.classList.toggle('bad', !!v && !ok);
+    msg.textContent = !v ? '打一個信箱試試看，先故意打錯。' : ok ? '格式正確，可以送出。' : !v.includes('@') ? '少了 @，例如 name@example.com' : '@ 後面還要有網域，例如 example.com';
+    live('ex-form', !v ? 'input:placeholder-shown' : ok ? 'input:valid' : 'input:invalid');
+  });
+
+  const run = $('#ex-motion .runner i'), path = $('#ex-motion .c'), es = $$('#ex-motion .pick button');
+  let far = false;
+  es.forEach((b) => b.addEventListener('click', () => {
+    const c = b.dataset.c.split(',').map(Number), bez = 'cubic-bezier(' + c.join(', ') + ')';
+    es.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+    path.setAttribute('d', 'M0 150C' + c[0] * 300 + ' ' + (150 - c[1] * 150) + ' ' + c[2] * 300 + ' ' + (150 - c[3] * 150) + ' 300 0');
+    far = !far; run.style.transitionTimingFunction = bez; run.style.left = far ? '100%' : '0';
+    live('ex-motion', 'transition: transform 1s ' + bez + ';');
+  }));
+
+  const auto_ = $('#ex-grid .auto');
+  $('#ex-grid input').addEventListener('input', (e) => { const v = e.target.value; auto_.style.setProperty('--min', v + 'px'); auto_.style.gridAutoRows = v > 200 ? '58px' : '96px'; live('ex-grid', 'grid-template-columns: repeat(auto-fit, minmax(' + v + 'px, 1fr));'); });
+
+  const cmp = $('#ex-image .cmp');
+  $('#ex-image input').addEventListener('input', (e) => { cmp.style.setProperty('--cut', e.target.value + '%'); live('ex-image', 'clip-path: inset(0 0 0 ' + e.target.value + '%);'); });
+
+  const box = $('#ex-scroll .read-t'), bar = $('#ex-scroll .read-bar i');
+  box.addEventListener('scroll', () => { const r = box.scrollTop / Math.max(1, box.scrollHeight - box.clientHeight); bar.style.transform = 'scaleX(' + r + ')'; live('ex-scroll', 'transform: scaleX(' + Math.min(1, r).toFixed(2) + ');'); }, { passive: true });
+})();
