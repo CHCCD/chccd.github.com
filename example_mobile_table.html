@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=a0c4c715">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "手機表格放不下，三種做法一次比較", "description": "表格在手機上放不下，可以左右捲動、變成卡片，或只留重點欄位。三種 RWD 表格做法放在同一張表格上比較，附 HTML、CSS 原始碼與選擇建議。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_mobile_table.html", "inLanguage": "zh-Hant-TW"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "手機表格的三種做法", "item": "https://chccd.github.io/example_mobile_table.html"}]}</script>
 </head>
@@ -89,7 +89,7 @@
   .brief .show-all { display: block; }
   .brief:not(:has(:checked)) .more { display: none; }
 }
-&lt;/style&gt;&lt;style&gt;body{background:#dfe9e4}.mode{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}.mode button{min-height:44px;padding:0 16px;font:700 16px/1.4 inherit;font-family:inherit;color:#101010;background:#fff;border:2px solid #101010;cursor:pointer}.mode button[aria-pressed=true]{color:#fff;background:#101010}.table-box{max-width:100%;padding:14px;background:#fff}.table-box thead th{color:#fff;background:#101010!important;border:0}.table-box th{font-weight:900;white-space:nowrap}.table-box td{white-space:nowrap}.cards tbody th{font-size:20px}.cards td::before{font-weight:700;color:#007a4f}.show-all{padding:0 0 12px;font-weight:700}.show-all input{width:20px;height:20px;vertical-align:-4px;accent-color:#007a4f}.scroll{padding-left:0}.scroll tr&gt;:first-child{padding-left:14px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;mode&quot; role=&quot;group&quot; aria-label=&quot;選擇做法&quot;&gt;&lt;button type=&quot;button&quot; data-m=&quot;scroll&quot; aria-pressed=&quot;true&quot;&gt;一、左右捲動&lt;/button&gt;&lt;button type=&quot;button&quot; data-m=&quot;cards&quot; aria-pressed=&quot;false&quot;&gt;二、變成卡片&lt;/button&gt;&lt;button type=&quot;button&quot; data-m=&quot;brief&quot; aria-pressed=&quot;false&quot;&gt;三、只留重點&lt;/button&gt;&lt;/div&gt;&lt;!-- 把 scroll 換成 cards 或 brief，就是另外兩種做法 --&gt;
+&lt;/style&gt;&lt;style&gt;body{background:#dfe9e4}.mode{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}.mode button{min-height:44px;padding:0 16px;font-size:16px;font-weight:700;font-family:inherit;color:#101010;background:#fff;border:2px solid #101010;cursor:pointer}.mode button[aria-pressed=true]{color:#fff;background:#101010}.table-box{max-width:100%;padding:14px;background:#fff}.table-box thead th{color:#fff;background:#101010!important;border:0}.table-box th{font-weight:900;white-space:nowrap}.table-box td{white-space:nowrap}.cards tbody th{font-size:20px}.cards td::before{font-weight:700;color:#007a4f}.show-all{padding:0 0 12px;font-weight:700}.show-all input{width:20px;height:20px;vertical-align:-4px;accent-color:#007a4f}.scroll{padding-left:0}.scroll tr&gt;:first-child{padding-left:14px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;mode&quot; role=&quot;group&quot; aria-label=&quot;選擇做法&quot;&gt;&lt;button type=&quot;button&quot; data-m=&quot;scroll&quot; aria-pressed=&quot;true&quot;&gt;一、左右捲動&lt;/button&gt;&lt;button type=&quot;button&quot; data-m=&quot;cards&quot; aria-pressed=&quot;false&quot;&gt;二、變成卡片&lt;/button&gt;&lt;button type=&quot;button&quot; data-m=&quot;brief&quot; aria-pressed=&quot;false&quot;&gt;三、只留重點&lt;/button&gt;&lt;/div&gt;&lt;!-- 把 scroll 換成 cards 或 brief，就是另外兩種做法 --&gt;
 &lt;div class=&quot;table-box scroll&quot; role=&quot;region&quot; aria-label=&quot;會議室比較表&quot; tabindex=&quot;0&quot;&gt;
   &lt;label class=&quot;show-all&quot;&gt;&lt;input type=&quot;checkbox&quot;&gt; 顯示全部欄位&lt;/label&gt;
   &lt;table&gt;
@@ -296,7 +296,7 @@
 </div>
 <p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
 </footer>
-<script src="js/site.js"></script>
-<script src="js/example.js"></script>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
 </body>
 </html>
