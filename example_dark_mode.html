@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深色模式切換範例：記住選擇，重新整理不閃白｜文網</title>
+<meta name="description" content="可以切換跟著系統、淺色、深色的網頁範例，會記住使用者的選擇，重新整理也不會先閃一下白色。附 light-dark() 寫法、完整原始碼，以及深色配色的對比檢查。">
+<link rel="canonical" href="https://chccd.github.io/example_dark_mode.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="深色模式切換範例：記住選擇，重新整理不閃白｜文網">
+<meta property="og:description" content="可以切換跟著系統、淺色、深色的網頁範例，會記住使用者的選擇，重新整理也不會先閃一下白色。附 light-dark() 寫法、完整原始碼，以及深色配色的對比檢查。">
+<meta property="og:url" content="https://chccd.github.io/example_dark_mode.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=4d9c3f67">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "深色模式切換，打開網頁不閃白", "description": "可以切換跟著系統、淺色、深色的網頁範例，會記住使用者的選擇，重新整理也不會先閃一下白色。附 light-dark() 寫法、完整原始碼，以及深色配色的對比檢查。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_dark_mode.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "深色模式切換不閃白", "item": "https://chccd.github.io/example_dark_mode.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 深色模式</nav>
+<h1 class="phrase">深色模式切換，<wbr>打開網頁不閃白</h1>
+<p>先選「深色」，再按下面兩個按鈕，比較同一段程式放在不同位置，重新整理時會不會閃白。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="深色模式切換不閃白示範" class="tall" style="--mh:690px" height="560" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+:root {
+  color-scheme: light dark; /* 沒有選過，就跟著系統 */
+  --bg: light-dark(#e9f0ed, #0b1512);
+  --card: light-dark(#ffffff, #1a2823);
+  --text: light-dark(#101010, #e8f0ec);
+  --link: light-dark(#007a4f, #17c489);
+}
+:root[data-theme=&quot;light&quot;] { color-scheme: light; }
+:root[data-theme=&quot;dark&quot;] { color-scheme: dark; }
+
+body { color: var(--text); background: var(--bg); }
+.card { background: var(--card); }
+a { color: var(--link); }
+&lt;/style&gt;&lt;style&gt;body{padding:28px}.theme{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 20px;padding:0;border:0;font-weight:700}.theme legend{padding:0;margin-bottom:8px}.theme label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.theme input{width:22px;height:22px;margin:0;accent-color:var(--link)}.card{padding:26px 28px}.card h2{margin:0 0 8px;font-size:30px;font-weight:900;line-height:1.35}.card p{margin:0 0 18px;font-size:19px}.card label{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;max-width:360px;font-weight:700}.card input{width:100%;height:50px;padding:0 14px;font:inherit}.re{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.re button{min-height:52px;padding:0 20px;font:inherit;font-weight:700;color:#fff;background:#007a4f;border:0;cursor:pointer}.re button+button{background:#b8371a}.re p{flex:1 0 100%;margin:6px 0 0;min-height:3.4em}@media(max-width:560px){body{padding:18px}.card{padding:20px}.re button{width:100%;padding:0 12px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;script&gt;try{const saved=localStorage.getItem(&#x27;theme&#x27;);if(saved)document.documentElement.dataset.theme=saved}catch{}&lt;/script&gt;&lt;div class=&quot;page&quot;&gt;&lt;fieldset class=&quot;theme&quot;&gt;&lt;legend&gt;畫面顏色&lt;/legend&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;theme&quot; value=&quot;auto&quot; checked&gt; 跟著系統&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;theme&quot; value=&quot;light&quot;&gt; 淺色&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;theme&quot; value=&quot;dark&quot;&gt; 深色&lt;/label&gt;&lt;/fieldset&gt;
+&lt;article class=&quot;card&quot;&gt;&lt;h2&gt;晚上看也舒服&lt;/h2&gt;&lt;p&gt;文字、連結和輸入框，會一起換成適合的顏色。&lt;a href=&quot;#&quot;&gt;看看說明&lt;/a&gt;&lt;/p&gt;&lt;label&gt;電子郵件 &lt;input type=&quot;email&quot; autocomplete=&quot;off&quot;&gt;&lt;/label&gt;&lt;/article&gt;&lt;/div&gt;
+&lt;div class=&quot;re&quot;&gt;&lt;button type=&quot;button&quot; data-late=&quot;0&quot;&gt;重新整理：程式放在 CSS 前面&lt;/button&gt;&lt;button type=&quot;button&quot; data-late=&quot;1&quot;&gt;重新整理：程式放在頁尾&lt;/button&gt;&lt;p role=&quot;status&quot;&gt;「重新整理」是模擬的，閃白的時間放慢到 0.7 秒，方便看清楚。&lt;/p&gt;&lt;/div&gt;&lt;script&gt;
+const root = document.documentElement;
+const picker = document.querySelector(&#x27;.theme&#x27;);
+
+// 打開網頁時，選項要和目前的顏色一致
+const now = root.dataset.theme || &#x27;auto&#x27;;
+picker.querySelector(`[value=&quot;${now}&quot;]`).checked = true;
+
+picker.addEventListener(&#x27;change&#x27;, (event) =&gt; {
+  const theme = event.target.value;
+  if (theme === &#x27;auto&#x27;) delete root.dataset.theme;
+  else root.dataset.theme = theme;
+
+  try {
+    if (theme === &#x27;auto&#x27;) localStorage.removeItem(&#x27;theme&#x27;);
+    else localStorage.setItem(&#x27;theme&#x27;, theme);
+  } catch {} // 不能儲存時，這次還是會換顏色
+});
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});(()=&gt;{const r=document.documentElement,p=document.querySelector(&#x27;.page&#x27;),m=document.querySelector(&#x27;.re p&#x27;);let t=[];document.querySelector(&#x27;.re&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{const b=e.target.closest(&#x27;button&#x27;);if(!b)return;t.forEach(clearTimeout);t=[];const c=document.querySelector(&#x27;.theme :checked&#x27;).value,dark=c===&#x27;dark&#x27;||(c===&#x27;auto&#x27;&amp;&amp;matchMedia(&#x27;(prefers-color-scheme: dark)&#x27;).matches),late=b.dataset.late===&#x27;1&#x27;,back=()=&gt;{if(c===&#x27;auto&#x27;)delete r.dataset.theme;else r.dataset.theme=c;p.style.visibility=&#x27;&#x27;};back();p.style.visibility=&#x27;hidden&#x27;;t.push(setTimeout(()=&gt;{p.style.visibility=&#x27;&#x27;;if(late&amp;&amp;dark)r.dataset.theme=&#x27;light&#x27;},250));if(late&amp;&amp;dark)t.push(setTimeout(back,950));m.textContent=!dark?&#x27;現在是淺色，兩種看起來一樣。先選「深色」再試一次。&#x27;:late?&#x27;先出現淺色，程式執行後才變深色，這就是閃白。&#x27;:&#x27;一出現就是深色，沒有閃白。&#x27;})})();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-Hant-TW"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width"&gt;
+  &lt;meta name="color-scheme" content="light dark"&gt;
+  &lt;script&gt;
+    // 一定要放在 CSS 前面：畫面出現之前就決定好顏色
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.dataset.theme = saved;
+    } catch {}
+  &lt;/script&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;fieldset class="theme"&gt;
+    &lt;legend&gt;畫面顏色&lt;/legend&gt;
+    &lt;label&gt;&lt;input type="radio" name="theme" value="auto" checked&gt; 跟著系統&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="theme" value="light"&gt; 淺色&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="theme" value="dark"&gt; 深色&lt;/label&gt;
+  &lt;/fieldset&gt;
+
+  &lt;article class="card"&gt;
+    &lt;h2&gt;晚上看也舒服&lt;/h2&gt;
+    &lt;p&gt;文字、連結和輸入框，會一起換成適合的顏色。&lt;a href="/about"&gt;看看說明&lt;/a&gt;&lt;/p&gt;
+    &lt;label&gt;電子郵件 &lt;input type="email"&gt;&lt;/label&gt;
+  &lt;/article&gt;
+  &lt;script src="theme.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>:root {
+  color-scheme: light dark; /* 沒有選過，就跟著系統 */
+  --bg: light-dark(#e9f0ed, #0b1512);
+  --card: light-dark(#ffffff, #1a2823);
+  --text: light-dark(#101010, #e8f0ec);
+  --link: light-dark(#007a4f, #17c489);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+body { color: var(--text); background: var(--bg); }
+.card { background: var(--card); }
+a { color: var(--link); }</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>const root = document.documentElement;
+const picker = document.querySelector('.theme');
+
+// 打開網頁時，選項要和目前的顏色一致
+const now = root.dataset.theme || 'auto';
+picker.querySelector(`[value="${now}"]`).checked = true;
+
+picker.addEventListener('change', (event) =&gt; {
+  const theme = event.target.value;
+  if (theme === 'auto') delete root.dataset.theme;
+  else root.dataset.theme = theme;
+
+  try {
+    if (theme === 'auto') localStorage.removeItem('theme');
+    else localStorage.setItem('theme', theme);
+  } catch {} // 不能儲存時，這次還是會換顏色
+});</code></pre>
+<p class="note">示範另外加了字型、留白和模擬重新整理的兩個按鈕。這個示範會在你的瀏覽器記住選的顏色，選回「跟著系統」就會清掉。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>先決定顏色，再畫畫面</h3><p>瀏覽器從上往下讀網頁。讀取設定的程式放在 CSS 前面，等畫面出現時，顏色已經決定好了。放在頁尾，就會先看到淺色再變深。</p><code>&lt;head&gt; 裡、CSS 前面</code></div>
+<div><h3>一行寫兩種顏色</h3><p>light-dark() 前面放淺色，後面放深色。要換整頁的顏色，只需要改 color-scheme，不必把每個顏色再寫一次。</p><code>light-dark(#fff, #1a2823)</code></div>
+<div><h3>最常卡住的地方</h3><p>只改背景和文字，輸入框和捲軸還是亮的。寫了 color-scheme，瀏覽器內建的元件才會一起變深。</p><code>color-scheme: dark;</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">配色和細節</h2>
+<div class="prose">
+<h3 id="three">為什麼是三個選項</h3>
+<p>很多網站只有淺色、深色兩種切換。使用者按過一次，就再也回不到「白天淺色、晚上深色」的自動模式。多一個「跟著系統」，這個問題就解決了。</p>
+<p>選了「跟著系統」時，要把存起來的設定刪掉，不要存成當下的顏色。</p>
+<h3 id="contrast">同一個綠色，不能兩邊都用</h3>
+<p>一般文字和背景的對比，無障礙標準建議至少 4.5。這是示範裡兩個綠色算出來的結果：</p>
+<div class="tw"><table>
+<thead><tr><th>連結顏色</th><th>白底 #ffffff</th><th>深色卡片 #1a2823</th></tr></thead>
+<tbody>
+<tr><td>深綠 #007a4f</td><td>5.4，可以</td><td>2.8，不夠</td></tr>
+<tr><td>亮綠 #17c489</td><td>2.3，不夠</td><td>6.8，可以</td></tr>
+</tbody>
+</table></div>
+<p>所以深色模式通常要準備另一組比較亮的顏色，不能只把背景換掉。</p>
+<h3 id="colors">深色配色的建議</h3>
+<ul>
+<li>背景不一定要純黑，文字也不一定要純白。純黑配純白的對比是 21，長文章看久了有些人會覺得刺眼。示範卡片裡的文字是 13.2。</li>
+<li>陰影在深色背景上看不清楚，改用亮一點的底色來分出卡片。</li>
+<li>大面積的鮮豔色塊要調暗，否則在晚上特別亮。</li>
+</ul>
+<h3 id="image">圖片和 Logo</h3>
+<ul>
+<li><strong>去背的深色 Logo：</strong>在深色背景上會看不見。準備一個淺色版本，或在下面墊一塊白底。</li>
+<li><strong>白底的商品照：</strong>放在有底色的卡片裡，比直接貼在深色背景上自然。</li>
+<li><strong>單色圖示：</strong>用 SVG 並設定 fill="currentColor"，會跟著文字變色。</li>
+</ul>
+<h3 id="need">你的網站需要深色模式嗎</h3>
+<div class="tw"><table>
+<thead><tr><th>網站類型</th><th>建議</th></tr></thead>
+<tbody>
+<tr><td>文章、文件、後台，會長時間閱讀</td><td>值得做</td></tr>
+<tr><td>形象網站、活動頁</td><td>可以不做，把一種配色做好更重要</td></tr>
+<tr><td>購物網站</td><td>先確認商品照在深色背景上好不好看</td></tr>
+</tbody>
+</table></div>
+<p>決定不做的話，什麼都不用加。不要只寫一行 color-scheme: light dark 就上線，沒有設定顏色的地方會自己變深，和其他固定的顏色混在一起。</p>
+<h3 id="check">上線前檢查</h3>
+<ol>
+<li>選深色後重新整理，看有沒有閃白。</li>
+<li>把電腦或手機的系統設定換成另一種顏色，確認「跟著系統」會跟著變。</li>
+<li>檢查輸入框、下拉選單、錯誤訊息和頁尾。</li>
+<li>把每一張 Logo 和圖示都看過一遍。</li>
+</ol>
+<h3 id="source">參考資料</h3>
+<ul>
+<li><a href="https://web.dev/articles/color-scheme" target="_blank" rel="noopener noreferrer nofollow">web.dev：color-scheme</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/light-dark" target="_blank" rel="noopener noreferrer nofollow">MDN：light-dark()</a></li>
+<li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener noreferrer nofollow">W3C：文字對比的最低要求</a></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>123+</b></li><li>Edge<b>123+</b></li><li>Safari<b>17.5+</b></li><li>Firefox<b>120+</b></li></ul>
+<p>這裡列的是 light-dark() 的版本。更舊的瀏覽器不認得這些顏色，會用瀏覽器內建的底色和文字顏色，內容還是看得到。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_popover_tip.html" style="grid-column:span 3">點問號跳出提示泡泡</a>
+<a class="tile s" href="example_fluid_type.html" style="grid-column:span 2">字級縮放計算器</a>
+<a class="tile r" href="example_scroll_reveal.html" style="grid-column:span 1">捲動時淡入</a>
+<a class="tile n" href="example_tabs.html" style="grid-column:2 / span 2">手機也好用的頁籤</a>
+<a class="tile gd" href="example_scroll_snap_carousel.html" style="grid-column:span 3">不裝套件的圖片輪播</a>
+<a class="tile r" href="example_sticky_header.html" style="grid-column:span 2">固定選單不蓋住標題</a>
+<a class="tile s" href="example_lazy_image.html" style="grid-column:span 2">圖片延遲載入</a>
+<a class="tile g full" href="example_mobile_table.html" style="grid-column:span 2">手機表格的三種做法</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>

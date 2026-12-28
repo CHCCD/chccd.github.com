@@ -215,6 +215,19 @@
   // 從其他地方跳到某個範例時，先恢復顯示全部
   document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#ex-"]'), to = a && $(a.getAttribute('href')); if (to && to.hidden) only('', true); }, true);
 
+  const mixI = $('#demo-mix'), mixO = $('#demo-mix-out'), fullw = { ',': '，', '!': '！', '?': '？', ':': '：', ';': '；' };
+  const tidy = (s) => s.replace(/["“]([^"“”]*\p{Script=Han}[^"“”]*)["”]/gu, '「$1」').replace(/\.{3,}|…+/g, '……')
+    .replace(/([\p{Script=Han}」）])\s*([,!?:;])\s*/gu, (_, w, k) => w + fullw[k]).replace(/([,!?:;])\s*(?=[\p{Script=Han}「（])/gu, (k) => fullw[k.trim()])
+    .replace(/(\p{Script=Han})\.(?=\s|$|[\p{Script=Han}」])/gu, '$1。');
+  const setMix = () => { mixO.textContent = tidy(mixI.value) || '在上面打字，結果會出現在這裡。'; };
+  mixI.addEventListener('input', setMix); setMix();
+  $('#ex-mixed .chk input').addEventListener('change', (e) => { mixO.classList.toggle('tight', !e.target.checked); live('ex-mixed', 'text-autospace: ' + (e.target.checked ? 'normal' : 'no-autospace') + ';'); });
+
+  const thm = $('#ex-dark .thm'), tbtn = $$('#ex-dark .thm-c button');
+  tbtn.forEach((b) => b.addEventListener('click', () => { thm.dataset.t = b.dataset.t; tbtn.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); live('ex-dark', 'color-scheme: ' + (b.dataset.t || 'light dark') + ';'); }));
+
+  $$('#ex-tip [popover]').forEach((x) => x.addEventListener('toggle', (e) => live('ex-tip', '<button popovertarget="tip"> // ' + (e.newState === 'open' ? '開啟' : '關閉'))));
+
   const box = $('#ex-scroll .read-t'), bar = $('#ex-scroll .read-bar i');
   box.addEventListener('scroll', () => { const r = box.scrollTop / Math.max(1, box.scrollHeight - box.clientHeight); bar.style.transform = 'scaleX(' + r + ')'; live('ex-scroll', 'transform: scaleX(' + Math.min(1, r).toFixed(2) + ');'); }, { passive: true });
 })();
