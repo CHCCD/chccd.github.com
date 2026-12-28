@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>clamp() 字級計算器：標題隨螢幕寬度自動縮放｜文網</title>
+<meta name="description" content="輸入手機和電腦的字級，馬上算出 CSS clamp() 公式，標題會跟著螢幕寬度平順縮放，不用寫一堆斷點。附計算原理、放大到 200% 的無障礙檢查，以及中文標題的字級建議。">
+<link rel="canonical" href="https://chccd.github.io/example_fluid_type.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="clamp() 字級計算器：標題隨螢幕寬度自動縮放｜文網">
+<meta property="og:description" content="輸入手機和電腦的字級，馬上算出 CSS clamp() 公式，標題會跟著螢幕寬度平順縮放，不用寫一堆斷點。附計算原理、放大到 200% 的無障礙檢查，以及中文標題的字級建議。">
+<meta property="og:url" content="https://chccd.github.io/example_fluid_type.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=d53d5121">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "字級隨螢幕縮放，clamp() 計算器", "description": "輸入手機和電腦的字級，馬上算出 CSS clamp() 公式，標題會跟著螢幕寬度平順縮放，不用寫一堆斷點。附計算原理、放大到 200% 的無障礙檢查，以及中文標題的字級建議。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_fluid_type.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "字級縮放計算器", "item": "https://chccd.github.io/example_fluid_type.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 字級縮放</nav>
+<h1 class="phrase">字級隨螢幕縮放，<wbr>clamp() 計算器</h1>
+<p>填入手機和電腦想要的字級，下面會算出公式。拉動寬度，看標題怎麼變。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="字級縮放計算器示範" class="tall" style="--mh:940px" height="550" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+/* 最小值, 隨螢幕變化的值, 最大值 */
+h1 { font-size: clamp(1.75rem, 1.0652rem + 3.0435vw, 3.5rem); }     /* 28 → 56px */
+h2 { font-size: clamp(1.5rem, 1.1087rem + 1.7391vw, 2.5rem); }      /* 24 → 40px */
+p  { font-size: clamp(1.0625rem, 1.0136rem + 0.2174vw, 1.1875rem); } /* 17 → 19px */
+&lt;/style&gt;&lt;style&gt;.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px 18px}.nums label{font-weight:700}.nums span{display:block;white-space:nowrap}.nums input{width:calc(100% - 34px);height:52px;padding:0 12px;font:inherit;font-size:20px;border:3px solid #101010}.res{display:flex;gap:8px;margin-top:20px}.res code{flex:1;min-width:0;padding:14px 18px;font:500 17px/1.6 &quot;JetBrains Mono&quot;,Consolas,monospace;color:#e6f2ed;background:#0b1512;overflow-wrap:anywhere}.res button{padding:0 20px;font:inherit;font-weight:700;color:#fff;background:#007a4f;border:0;cursor:pointer}.msg{min-height:1.7em;margin:10px 0 14px;font-weight:700;color:#007a4f}.msg.bad{color:#b8371a}.sl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;font-weight:700}.sl input{accent-color:#007a4f}.sl output{min-width:5em;text-align:right;font-weight:900}.pv{height:230px;margin-top:14px;padding:18px 22px;overflow:hidden;background:#eef3f0}.pv p{margin:0;font-weight:900;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;calc&quot;&gt;
+&lt;div class=&quot;nums&quot;&gt;&lt;label&gt;手機字級 &lt;span&gt;&lt;input type=&quot;number&quot; id=&quot;a&quot; min=&quot;10&quot; max=&quot;200&quot; value=&quot;28&quot;&gt; px&lt;/span&gt;&lt;/label&gt;&lt;label&gt;電腦字級 &lt;span&gt;&lt;input type=&quot;number&quot; id=&quot;b&quot; min=&quot;10&quot; max=&quot;300&quot; value=&quot;56&quot;&gt; px&lt;/span&gt;&lt;/label&gt;&lt;label&gt;手機寬度 &lt;span&gt;&lt;input type=&quot;number&quot; id=&quot;c&quot; min=&quot;240&quot; max=&quot;1000&quot; value=&quot;360&quot;&gt; px&lt;/span&gt;&lt;/label&gt;&lt;label&gt;電腦寬度 &lt;span&gt;&lt;input type=&quot;number&quot; id=&quot;d&quot; min=&quot;400&quot; max=&quot;3000&quot; value=&quot;1280&quot;&gt; px&lt;/span&gt;&lt;/label&gt;&lt;/div&gt;
+&lt;div class=&quot;res&quot;&gt;&lt;code id=&quot;out&quot;&gt;&lt;/code&gt;&lt;button type=&quot;button&quot; id=&quot;cp&quot;&gt;複製&lt;/button&gt;&lt;/div&gt;
+&lt;p class=&quot;msg&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;label class=&quot;sl&quot;&gt;螢幕寬度&lt;input type=&quot;range&quot; id=&quot;w&quot; min=&quot;320&quot; max=&quot;1600&quot; value=&quot;360&quot;&gt;&lt;output&gt;&lt;/output&gt;&lt;/label&gt;
+&lt;div class=&quot;pv&quot;&gt;&lt;p&gt;打造一個客人看得懂的網站&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});(function(){var q=function(s){return document.querySelector(s)},f=[&quot;a&quot;,&quot;b&quot;,&quot;c&quot;,&quot;d&quot;].map(function(i){return q(&quot;#&quot;+i)}),w=q(&quot;#w&quot;),out=q(&quot;#out&quot;),msg=q(&quot;.msg&quot;),pv=q(&quot;.pv p&quot;),cp=q(&quot;#cp&quot;),o=q(&quot;output&quot;),r=function(n){return String(+n.toFixed(4))};
+function run(){var v=f.map(function(i){return+i.value}),a=v[0],b=v[1],c=v[2],d=v[3];if(!(a&gt;0&amp;&amp;b&gt;0&amp;&amp;c&gt;0&amp;&amp;d&gt;c&amp;&amp;b&gt;=a)){msg.className=&quot;msg bad&quot;;msg.textContent=d&lt;=c?&quot;電腦寬度要大於手機寬度。&quot;:&quot;電腦字級要大於或等於手機字級。&quot;;return}
+var k=(b-a)/(d-c),m=a-k*c;out.textContent=&quot;clamp(&quot;+r(a/16)+&quot;rem, &quot;+r(m/16)+&quot;rem &quot;+(k&lt;0?&quot;- &quot;:&quot;+ &quot;)+r(Math.abs(k*100))+&quot;vw, &quot;+r(b/16)+&quot;rem)&quot;;
+var s=Math.min(b,Math.max(a,m+k*w.value));pv.style.fontSize=s+&quot;px&quot;;o.textContent=w.value+&quot; px&quot;;var bad=b/a&gt;2.5;msg.className=bad?&quot;msg bad&quot;:&quot;msg&quot;;msg.textContent=&quot;螢幕 &quot;+w.value+&quot; px 時，字級是 &quot;+s.toFixed(1)+&quot; px。&quot;+(bad?&quot;最大值超過最小值的 2.5 倍，放大網頁時可能不夠大。&quot;:&quot;&quot;)}
+f.concat(w).forEach(function(i){i.addEventListener(&quot;input&quot;,run)});
+cp.addEventListener(&quot;click&quot;,function(){var ok=function(t){cp.textContent=t;setTimeout(function(){cp.textContent=&quot;複製&quot;},1800)};navigator.clipboard?navigator.clipboard.writeText(out.textContent).then(function(){ok(&quot;已複製&quot;)},sel):sel();function sel(){getSelection().selectAllChildren(out);ok(&quot;已選取&quot;)}});run()})();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;h1&gt;打造一個客人看得懂的網站&lt;/h1&gt;
+&lt;h2&gt;先決定要給誰看&lt;/h2&gt;
+&lt;p&gt;內文的字級變化要很小，讀起來才舒服。&lt;/p&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>/* 最小值, 隨螢幕變化的值, 最大值 */
+h1 { font-size: clamp(1.75rem, 1.0652rem + 3.0435vw, 3.5rem); }     /* 28 → 56px */
+h2 { font-size: clamp(1.5rem, 1.1087rem + 1.7391vw, 2.5rem); }      /* 24 → 40px */
+p  { font-size: clamp(1.0625rem, 1.0136rem + 0.2174vw, 1.1875rem); } /* 17 → 19px */</code></pre>
+<p class="note">上面的計算器另外寫了程式，這裡是算出來之後放進網站的樣子。這個做法不需要 JavaScript。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>三個數字，一行搞定</h3><p>clamp() 裡依序是最小值、理想值、最大值。瀏覽器會用理想值，但不會小於第一個，也不會大於第三個，不必替手機、平板、電腦各寫一段。</p><code>clamp(1.75rem, 1.0652rem + 3.0435vw, 3.5rem)</code></div>
+<div><h3>中間那串數字怎麼來的</h3><p>它是一條直線：螢幕 360px 時剛好 28px，1280px 時剛好 56px，中間依比例增加。1vw 是螢幕寬度的 1%，算起來麻煩，交給計算器就好。</p><code>1.0652rem + 3.0435vw</code></div>
+<div><h3>最常卡住的地方</h3><p>只寫 vw，不加 rem。使用者把網頁放大時，vw 算出來的字不會跟著變大，視力不好的人就看不清楚。混入 rem，放大才會有作用。</p><code>font-size: 5vw; /* 不要這樣寫 */</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">實際使用時</h2>
+<div class="prose">
+<h3 id="zoom">放大到 200% 會怎樣</h3>
+<p>無障礙標準 WCAG 的 AA 等級要求，文字要能放大到兩倍。用了 <code>clamp()</code> 的標題，放大的速度會比一般文字慢。以上面的 h1 為例，在 1280px 寬的螢幕：</p>
+<div class="tw"><table>
+<thead><tr><th>瀏覽器縮放</th><th>看起來的大小</th><th>和原本相比</th></tr></thead>
+<tbody>
+<tr><td>100%</td><td>56px</td><td>1 倍</td></tr>
+<tr><td>200%</td><td>73px</td><td>1.3 倍</td></tr>
+<tr><td>400%</td><td>112px</td><td>2 倍</td></tr>
+<tr><td>500%</td><td>140px</td><td>2.5 倍</td></tr>
+</tbody>
+</table></div>
+<p>最後還是能放大到兩倍，所以沒有問題。簡單的判斷方法是：最大值不要超過最小值的 2.5 倍。計算器發現超過時會提醒。</p>
+<h3 id="size">中文標題的字級建議</h3>
+<div class="tw"><table>
+<thead><tr><th>用途</th><th>手機</th><th>電腦</th></tr></thead>
+<tbody>
+<tr><td>首頁主標題</td><td>32px</td><td>64px</td></tr>
+<tr><td>內頁標題</td><td>28px</td><td>48px</td></tr>
+<tr><td>段落標題</td><td>24px</td><td>36px</td></tr>
+<tr><td>內文</td><td>17px</td><td>18px</td></tr>
+</tbody>
+</table></div>
+<p>這是我們做網站時的起點，可以依照字型和版面調整。中文字筆畫多，標題太粗又太小會糊成一團，手機上寧可大一點，讓它換成兩行。</p>
+<p>換行時如果把詞拆開，可以搭配<a href="example_heading_break.html">中文標題斷行</a>的做法。</p>
+<h3 id="body">內文不需要縮放那麼多</h3>
+<p>內文從 17px 變到 19px 就夠了，甚至可以固定不變。電腦螢幕比較大，但眼睛離螢幕也比較遠，不需要放大一倍。真正要控制的是每行字數，中文大約 30 到 40 個字最好讀。</p>
+<h3 id="space">間距也能用同一招</h3>
+<p>段落之間的留白、卡片的內距，都可以用 <code>clamp()</code>。例如 <code>padding: clamp(20px, 5vw, 64px)</code>，手機上緊湊一點，電腦上寬鬆一點。間距沒有放大閱讀的問題，只用 vw 也可以。</p>
+<h3 id="container">放在卡片裡的標題</h3>
+<p>卡片的寬度不一定跟著螢幕變。這時把 <code>vw</code> 換成 <code>cqi</code>，就會依照卡片寬度縮放，做法請看<a href="example_container_card.html">放哪裡都好看的卡片</a>。</p>
+<h3 id="source">參考資料</h3>
+<ul>
+<li><a href="https://www.smashingmagazine.com/2023/11/addressing-accessibility-concerns-fluid-type/" target="_blank" rel="noopener noreferrer nofollow">Smashing Magazine：Addressing Accessibility Concerns With Using Fluid Type</a></li>
+<li><a href="https://adrianroselli.com/2019/12/responsive-type-and-zoom.html" target="_blank" rel="noopener noreferrer nofollow">Adrian Roselli：Responsive Type and Zoom</a></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>79+</b></li><li>Edge<b>79+</b></li><li>Safari<b>13.1+</b></li><li>Firefox<b>75+</b></li></ul>
+<p>更舊的瀏覽器會忽略整行 clamp()，改用預設字級。需要支援的話，在前面先寫一行固定的 font-size 就好。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_scroll_snap_carousel.html" style="grid-column:span 3">不裝套件的圖片輪播</a>
+<a class="tile s" href="example_tabs.html" style="grid-column:span 2">手機也好用的頁籤</a>
+<a class="tile r" href="example_scroll_reveal.html" style="grid-column:span 1">捲動時淡入</a>
+<a class="tile n" href="example_sticky_header.html" style="grid-column:2 / span 2">固定選單不蓋住標題</a>
+<a class="tile gd" href="example_lazy_image.html" style="grid-column:span 3">圖片延遲載入</a>
+<a class="tile r" href="example_mobile_table.html" style="grid-column:span 2">手機表格的三種做法</a>
+<a class="tile s" href="example_chinese_webfont.html" style="grid-column:span 2">中文字型要下載多大</a>
+<a class="tile g full" href="example_dialog_modal.html" style="grid-column:span 2">用 dialog 做彈出視窗</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>

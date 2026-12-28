@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>頁籤切換範例：手機可左右滑，支援鍵盤操作｜文網</title>
+<meta name="description" content="可直接操作的頁籤切換範例。手機放不下時可以左右滑動，選到的頁籤會自動移到中間，支援鍵盤左右鍵與螢幕閱讀器。附 HTML、CSS、JavaScript 原始碼與使用時機。">
+<link rel="canonical" href="https://chccd.github.io/example_tabs.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="頁籤切換範例：手機可左右滑，支援鍵盤操作｜文網">
+<meta property="og:description" content="可直接操作的頁籤切換範例。手機放不下時可以左右滑動，選到的頁籤會自動移到中間，支援鍵盤左右鍵與螢幕閱讀器。附 HTML、CSS、JavaScript 原始碼與使用時機。">
+<meta property="og:url" content="https://chccd.github.io/example_tabs.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=d53d5121">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "頁籤切換，手機放不下怎麼辦", "description": "可直接操作的頁籤切換範例。手機放不下時可以左右滑動，選到的頁籤會自動移到中間，支援鍵盤左右鍵與螢幕閱讀器。附 HTML、CSS、JavaScript 原始碼與使用時機。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_tabs.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "手機也好用的頁籤", "item": "https://chccd.github.io/example_tabs.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 頁籤</nav>
+<h1 class="phrase">頁籤切換，<wbr>手機放不下怎麼辦</h1>
+<p>把寬度拉窄，頁籤會變成可以左右滑。點最右邊那個，看它怎麼自己移到中間。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="手機也好用的頁籤示範" height="300" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+.tab-list {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 2px solid #101010;
+}
+.tab-list button {
+  flex: none; /* 不要壓縮，放不下就往右排 */
+  min-height: 52px;
+  padding: 0 22px;
+  white-space: nowrap;
+}
+.tab-list [aria-selected=&quot;true&quot;] {
+  color: #fff;
+  background: #101010;
+}
+[role=&quot;tabpanel&quot;] { padding: 24px 4px; }
+&lt;/style&gt;&lt;style&gt;body{background:#dfe9e4}.tabs{max-width:100%;padding:18px;background:#fff}.tab-list button{font:inherit;font-weight:700;color:#101010;background:none;border:0;cursor:pointer}.tab-list button:focus-visible{outline-offset:-3px}[role=tabpanel]{min-height:120px;font-size:19px}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;tabs&quot;&gt;
+  &lt;div class=&quot;tab-list&quot; role=&quot;tablist&quot; aria-label=&quot;商品說明&quot;&gt;
+    &lt;button type=&quot;button&quot; role=&quot;tab&quot; id=&quot;tab-1&quot; aria-controls=&quot;panel-1&quot;&gt;商品特色&lt;/button&gt;
+    &lt;button type=&quot;button&quot; role=&quot;tab&quot; id=&quot;tab-2&quot; aria-controls=&quot;panel-2&quot;&gt;尺寸規格&lt;/button&gt;
+    &lt;button type=&quot;button&quot; role=&quot;tab&quot; id=&quot;tab-3&quot; aria-controls=&quot;panel-3&quot;&gt;材質保養&lt;/button&gt;
+    &lt;button type=&quot;button&quot; role=&quot;tab&quot; id=&quot;tab-4&quot; aria-controls=&quot;panel-4&quot;&gt;運送方式&lt;/button&gt;
+    &lt;button type=&quot;button&quot; role=&quot;tab&quot; id=&quot;tab-5&quot; aria-controls=&quot;panel-5&quot;&gt;退換貨&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div role=&quot;tabpanel&quot; id=&quot;panel-1&quot; aria-labelledby=&quot;tab-1&quot; tabindex=&quot;0&quot;&gt;椅背往後傾，坐著看書很舒服。&lt;/div&gt;
+  &lt;div role=&quot;tabpanel&quot; id=&quot;panel-2&quot; aria-labelledby=&quot;tab-2&quot; tabindex=&quot;0&quot;&gt;寬 72 公分，深 90 公分，高 82 公分。&lt;/div&gt;
+  &lt;div role=&quot;tabpanel&quot; id=&quot;panel-3&quot; aria-labelledby=&quot;tab-3&quot; tabindex=&quot;0&quot;&gt;羊毛布面，用乾布輕輕擦拭即可。&lt;/div&gt;
+  &lt;div role=&quot;tabpanel&quot; id=&quot;panel-4&quot; aria-labelledby=&quot;tab-4&quot; tabindex=&quot;0&quot;&gt;由專人送到家裡，並協助組裝。&lt;/div&gt;
+  &lt;div role=&quot;tabpanel&quot; id=&quot;panel-5&quot; aria-labelledby=&quot;tab-5&quot; tabindex=&quot;0&quot;&gt;收到後如有瑕疵，請保留包裝並與我們聯絡。&lt;/div&gt;
+&lt;/div&gt;&lt;script&gt;
+const list = document.querySelector(&#x27;[role=&quot;tablist&quot;]&#x27;);
+const tabs = [...list.children];
+const calm = matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;);
+
+function select(tab) {
+  for (const item of tabs) {
+    const on = item === tab;
+    item.setAttribute(&#x27;aria-selected&#x27;, String(on));
+    item.tabIndex = on ? 0 : -1;
+    document.getElementById(item.getAttribute(&#x27;aria-controls&#x27;)).hidden = !on;
+  }
+  // 把選到的頁籤移到中間，只動頁籤列，不會動到整頁
+  list.scrollTo({
+    left: tab.offsetLeft - (list.clientWidth - tab.clientWidth) / 2,
+    behavior: calm.matches ? &#x27;auto&#x27; : &#x27;smooth&#x27;,
+  });
+}
+
+list.addEventListener(&#x27;click&#x27;, (event) =&gt; {
+  const tab = event.target.closest(&#x27;[role=&quot;tab&quot;]&#x27;);
+  if (tab) select(tab);
+});
+
+list.addEventListener(&#x27;keydown&#x27;, (event) =&gt; {
+  const i = tabs.indexOf(document.activeElement);
+  const to = {
+    ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1,
+  }[event.key];
+  if (to === undefined) return;
+  event.preventDefault();
+  const tab = tabs[(to + tabs.length) % tabs.length];
+  select(tab);
+  tab.focus({ preventScroll: true });
+});
+
+select(tabs[0]);
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+<div class="ctls" data-sel=".tabs" data-prop="width" data-unit="px" data-start="330"><div class="pick" role="group" aria-label="頁籤寬度"><button type="button" data-v="330" aria-pressed="true">手機</button><button type="button" data-v="560" aria-pressed="false">平板</button><button type="button" data-v="900" aria-pressed="false">電腦</button></div><input type="range" min="260" max="1000" step="1" value="330" aria-label="頁籤寬度"><output>330 px</output></div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;div class="tabs"&gt;
+  &lt;div class="tab-list" role="tablist" aria-label="商品說明"&gt;
+    &lt;button type="button" role="tab" id="tab-1" aria-controls="panel-1"&gt;商品特色&lt;/button&gt;
+    &lt;button type="button" role="tab" id="tab-2" aria-controls="panel-2"&gt;尺寸規格&lt;/button&gt;
+    &lt;button type="button" role="tab" id="tab-3" aria-controls="panel-3"&gt;材質保養&lt;/button&gt;
+    &lt;button type="button" role="tab" id="tab-4" aria-controls="panel-4"&gt;運送方式&lt;/button&gt;
+    &lt;button type="button" role="tab" id="tab-5" aria-controls="panel-5"&gt;退換貨&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0"&gt;椅背往後傾，坐著看書很舒服。&lt;/div&gt;
+  &lt;div role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0"&gt;寬 72 公分，深 90 公分，高 82 公分。&lt;/div&gt;
+  &lt;div role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0"&gt;羊毛布面，用乾布輕輕擦拭即可。&lt;/div&gt;
+  &lt;div role="tabpanel" id="panel-4" aria-labelledby="tab-4" tabindex="0"&gt;由專人送到家裡，並協助組裝。&lt;/div&gt;
+  &lt;div role="tabpanel" id="panel-5" aria-labelledby="tab-5" tabindex="0"&gt;收到後如有瑕疵，請保留包裝並與我們聯絡。&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>.tab-list {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 2px solid #101010;
+}
+.tab-list button {
+  flex: none; /* 不要壓縮，放不下就往右排 */
+  min-height: 52px;
+  padding: 0 22px;
+  white-space: nowrap;
+}
+.tab-list [aria-selected="true"] {
+  color: #fff;
+  background: #101010;
+}
+[role="tabpanel"] { padding: 24px 4px; }</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>const list = document.querySelector('[role="tablist"]');
+const tabs = [...list.children];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+function select(tab) {
+  for (const item of tabs) {
+    const on = item === tab;
+    item.setAttribute('aria-selected', String(on));
+    item.tabIndex = on ? 0 : -1;
+    document.getElementById(item.getAttribute('aria-controls')).hidden = !on;
+  }
+  // 把選到的頁籤移到中間，只動頁籤列，不會動到整頁
+  list.scrollTo({
+    left: tab.offsetLeft - (list.clientWidth - tab.clientWidth) / 2,
+    behavior: calm.matches ? 'auto' : 'smooth',
+  });
+}
+
+list.addEventListener('click', (event) =&gt; {
+  const tab = event.target.closest('[role="tab"]');
+  if (tab) select(tab);
+});
+
+list.addEventListener('keydown', (event) =&gt; {
+  const i = tabs.indexOf(document.activeElement);
+  const to = {
+    ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1,
+  }[event.key];
+  if (to === undefined) return;
+  event.preventDefault();
+  const tab = tabs[(to + tabs.length) % tabs.length];
+  select(tab);
+  tab.focus({ preventScroll: true });
+});
+
+select(tabs[0]);</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>放不下就往右排，不要擠</h3><p>flex: none 讓每個頁籤保持原本的寬度，overflow-x: auto 讓整排可以左右滑。剛好切到一半的那個頁籤，就是最自然的提示。</p><code>flex: none;</code></div>
+<div><h3>用鍵盤只停一次</h3><p>按 Tab 會停在目前選到的頁籤，再按一次就直接進到內容。要換頁籤用左右鍵，Home 和 End 跳到頭尾。這是 W3C 建議的操作方式。</p><code>item.tabIndex = on ? 0 : -1;</code></div>
+<div><h3>最常卡住的地方</h3><p>用 scrollIntoView() 移動頁籤，連整個網頁也會跟著上下跳。改成只捲動頁籤列本身，畫面才會穩穩的。</p><code>list.scrollTo({ left: … });</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">使用時機</h2>
+<div class="prose">
+<h3 id="when">什麼內容適合放頁籤</h3>
+<div class="tw"><table>
+<thead><tr><th>情況</th><th>建議</th></tr></thead>
+<tbody>
+<tr><td>幾段內容性質相同，一次只看一段</td><td>適合，例如商品特色、規格、保養</td></tr>
+<tr><td>內容需要互相比較</td><td>不要用，改成<a href="example_mobile_table.html">表格</a></td></tr>
+<tr><td>有先後順序的步驟</td><td>不要用，直接從上往下排</td></tr>
+<tr><td>題目很多、每題很短</td><td>改用<a href="example_faq_accordion.html">手風琴</a></td></tr>
+<tr><td>只有兩段短短的文字</td><td>直接列出來，不用收</td></tr>
+</tbody>
+</table></div>
+<h3 id="mobile">手機上的三種做法</h3>
+<ul>
+<li><strong>左右滑動：</strong>就是這個範例。適合五、六個以內，切換時高度不會大變。</li>
+<li><strong>變成手風琴：</strong>適合頁籤名稱很長，或是內容很多的情況。</li>
+<li><strong>換成下拉選單：</strong>頁籤超過八個時可以考慮，但使用者要多點一次才知道有哪些選項。</li>
+</ul>
+<p>不要讓頁籤折成兩行。第二行和下面的內容靠在一起，看不出哪個是選到的。</p>
+<h3 id="hidden">重要的內容別放在第二個以後</h3>
+<p>很多人只看第一個頁籤。運費、退換貨條件這類會影響購買決定的資訊，除了放在頁籤裡，也要在價格附近提一句。</p>
+<p>收起來的內容也沒辦法用 Ctrl + F 搜尋到。說明文件這類常被搜尋的頁面，建議全部攤開，上方放目錄就好。</p>
+<h3 id="name">頁籤名稱怎麼取</h3>
+<ul>
+<li>二到四個字，每個長度差不多，看起來比較整齊。</li>
+<li>名稱要能猜到內容。「其他」「更多資訊」很少有人會點。</li>
+<li>最常看的放第一個。</li>
+</ul>
+<h3 id="speed">內容要先載入好</h3>
+<p>範例按左右鍵時會馬上切換內容，前提是五段內容都已經在頁面上。如果每次切換都要重新向伺服器要資料，W3C 建議改成按 Enter 或空白鍵才切換，否則每經過一個頁籤都要等。</p>
+<h3 id="source">參考資料</h3>
+<ul>
+<li><a href="https://www.w3.org/WAI/ARIA/apg/patterns/tabs/" target="_blank" rel="noopener noreferrer nofollow">W3C：Tabs Pattern</a></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>61+</b></li><li>Edge<b>79+</b></li><li>Safari<b>14+</b></li><li>Firefox<b>55+</b></li></ul>
+<p>平滑移動在 Safari 需要 15.4 以上，隱藏捲軸需要 18.2 以上。舊版會直接跳過去，或看到一條捲軸，都不影響使用。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_scroll_snap_carousel.html" style="grid-column:span 3">不裝套件的圖片輪播</a>
+<a class="tile s" href="example_sticky_header.html" style="grid-column:span 2">固定選單不蓋住標題</a>
+<a class="tile r" href="example_lazy_image.html" style="grid-column:span 1">圖片延遲載入</a>
+<a class="tile n" href="example_mobile_table.html" style="grid-column:2 / span 2">手機表格的三種做法</a>
+<a class="tile gd" href="example_chinese_webfont.html" style="grid-column:span 3">中文字型要下載多大</a>
+<a class="tile r" href="example_dialog_modal.html" style="grid-column:span 2">用 dialog 做彈出視窗</a>
+<a class="tile s" href="example_heading_break.html" style="grid-column:span 2">中文標題斷行不拆字</a>
+<a class="tile g full" href="example_faq_accordion.html" style="grid-column:span 2">不用 JavaScript 的 FAQ</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>

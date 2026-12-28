@@ -153,6 +153,29 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--mint);curso
 .crd>div{padding:14px 16px 18px}
 .crd strong{font-size:22px;font-weight:900}
 .crd p{margin:2px 0 0;font-size:16px;line-height:1.6}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:44px}
+.cats[hidden]{display:none}
+.cats button{min-height:52px;padding:0 24px;font:inherit;font-size:18px;font-weight:700;color:var(--ink);background:var(--pale);border:0;cursor:pointer}
+.cats button:hover{background:#d5e0db}
+.cats button[aria-pressed=true]{color:#fff;background:var(--green)}
+.cats button small{margin-left:8px;font-size:15px;font-weight:700;opacity:.8}
+.cats:not([hidden])+.exs{margin-top:40px}
+.ex[hidden]{display:none}
+@media (min-width:992px){.exs.some .ex{grid-column:span 4}}
+.fld{height:250px;margin:0;padding:18px 20px;overflow:hidden;background:#fff;font-weight:900;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.rvl{position:relative;flex:1 1 0;min-height:270px;overflow-y:auto;padding:14px;background:#fff}
+.rvl p{display:flex;align-items:center;min-height:130px;margin:0 0 14px;padding:0 22px;font-size:22px;font-weight:900;color:#fff;background:var(--green)}
+.rvl p:nth-child(2n){background:#b8371a}
+.rvl p:last-child{margin:0}
+@media (prefers-reduced-motion:no-preference){.rvl p{transition:opacity .6s ease-out,translate .6s ease-out}.rvl p.wait{opacity:0;translate:0 32px}}
+.rvl-b{align-self:flex-start;min-height:46px;padding:0 18px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:#fff;border:0;cursor:pointer}
+.tbs{background:#fff;color:var(--ink)}
+.tbs-l{position:relative;display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--ink)}
+.tbs-l button{flex:none;min-height:52px;padding:0 18px;font:inherit;font-size:17px;font-weight:700;white-space:nowrap;color:var(--ink);background:none;border:0;cursor:pointer}
+.tbs-l button[aria-selected=true]{color:#fff;background:var(--ink)}
+.tbs-l button:focus-visible{outline-offset:-3px}
+.tbs-p{min-height:150px;padding:22px 18px;font-size:19px;font-weight:500;line-height:1.7}
+.tbs-t{margin:0;font-size:16px;font-weight:700;line-height:1.7}
 .sld{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -32px;padding:0 32px}
 .sld>div{flex:0 0 88%;scroll-snap-align:center}
 .sld img{display:block;width:100%;height:290px;object-fit:cover;background:#cfd8d3}

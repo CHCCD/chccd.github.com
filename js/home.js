@@ -99,7 +99,7 @@
   const onScroll = () => stick.classList.toggle('on', hero.getBoundingClientRect().bottom < 72);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* ---------- 十五個示範 ---------- */
+  /* ---------- 首頁示範 ---------- */
   const live = (id, text) => { $('#' + id + ' .live').textContent = text; };
 
   const mock = $('#ex-nav .mock');
@@ -176,6 +176,44 @@
   const lz = $$('#ex-lazy img'), lt = $('#ex-lazy .lzy-t'), got = new Set();
   const mark = (x) => { got.add(x); lt.textContent = '已下載 ' + got.size + ' / ' + lz.length + (got.size < lz.length ? ' 張，往下捲再看' : ' 張，全部下載完了'); };
   lz.forEach((x) => (x.complete && x.naturalWidth ? mark(x) : x.addEventListener('load', () => mark(x))));
+
+  const fld = $('#ex-fluid .fld'), setFld = (v) => { const s = Math.min(56, Math.max(28, 17.0435 + .0304348 * v)); fld.style.fontSize = s + 'px'; live('ex-fluid', '/* ' + v + 'px 寬時是 ' + s.toFixed(1) + 'px */ clamp(1.75rem, 1.0652rem + 3.0435vw, 3.5rem)'); };
+  $('#ex-fluid input').addEventListener('input', (e) => setFld(e.target.value));
+  setFld($('#ex-fluid input').value);
+
+  const rvl = $('#ex-reveal .rvl'), reveals = $$('p', rvl);
+  const rw = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; e.target.classList.remove('wait'); rw.unobserve(e.target); }), { root: rvl, rootMargin: '0px 0px -10% 0px' });
+  const hide = () => reveals.forEach((x) => { if (x.offsetTop < rvl.clientHeight) return; x.classList.add('wait'); rw.observe(x); });
+  $('#ex-reveal .rvl-b').addEventListener('click', () => { rvl.scrollTop = 0; reveals.forEach((x) => { rw.unobserve(x); x.classList.remove('wait'); }); hide(); });
+  hide();
+
+  const tl = $('#ex-tabs .tbs-l'), tabs = [...tl.children], tp = $('#ex-tabs .tbs-p');
+  const says = ['椅背往後傾，坐著看書很舒服。', '寬 72 公分，深 90 公分，高 82 公分。', '羊毛布面，用乾布輕輕擦拭即可。', '由專人送到家裡，並協助組裝。'];
+  const pickTab = (i) => {
+    tabs.forEach((b, n) => { b.setAttribute('aria-selected', String(n === i)); b.tabIndex = n === i ? 0 : -1; });
+    tp.textContent = says[i]; tp.setAttribute('aria-labelledby', tabs[i].id);
+    tl.scrollTo({ left: tabs[i].offsetLeft - (tl.clientWidth - tabs[i].clientWidth) / 2, behavior: soft() });
+    live('ex-tabs', '第 ' + (i + 1) + ' 個 aria-selected="true"');
+  };
+  tabs.forEach((b, i) => b.addEventListener('click', () => pickTab(i)));
+  tl.addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(document.activeElement), to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault(); const n = (to + tabs.length) % tabs.length; pickTab(n); tabs[n].focus({ preventScroll: true });
+  });
+
+  /* ---------- 分類 ---------- */
+  const cbar = $('.cats'), cbs = $$('button', cbar), exs = $('.exs'), cards = $$('.ex', exs), cs = $('[role=status]', cbar);
+  const only = (c, quiet) => {
+    cbs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === c)));
+    let n = 0; cards.forEach((x) => { x.hidden = !!c && x.dataset.cat !== c; if (!x.hidden) n++; });
+    exs.classList.toggle('some', !!c); if (!quiet) cs.textContent = '顯示 ' + n + ' 個範例';
+    setTb($('#ex-table input').value); setSlot($('#ex-card input').value);
+  };
+  cbs.forEach((b) => { const c = b.dataset.c, k = document.createElement('small'); k.textContent = c ? cards.filter((x) => x.dataset.cat === c).length : cards.length; b.append(k); b.addEventListener('click', () => only(c)); });
+  cbar.hidden = false;
+  // 從其他地方跳到某個範例時，先恢復顯示全部
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#ex-"]'), to = a && $(a.getAttribute('href')); if (to && to.hidden) only('', true); }, true);
 
   const box = $('#ex-scroll .read-t'), bar = $('#ex-scroll .read-bar i');
   box.addEventListener('scroll', () => { const r = box.scrollTop / Math.max(1, box.scrollHeight - box.clientHeight); bar.style.transform = 'scaleX(' + r + ')'; live('ex-scroll', 'transform: scaleX(' + Math.min(1, r).toFixed(2) + ');'); }, { passive: true });
