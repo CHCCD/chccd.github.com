@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分頁按鈕範例：頁數多自動縮短，手機不會折行｜文網</title>
+<meta name="description" content="文章、商品列表的分頁按鈕，頁數多的時候自動用刪節號縮短，永遠保留第一頁、最後一頁和目前附近的頁數。每一頁都是真的連結。附 JavaScript 原始碼和設計建議。">
+<link rel="canonical" href="https://chccd.github.io/example_pagination.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="分頁按鈕範例：頁數多自動縮短，手機不會折行｜文網">
+<meta property="og:description" content="文章、商品列表的分頁按鈕，頁數多的時候自動用刪節號縮短，永遠保留第一頁、最後一頁和目前附近的頁數。每一頁都是真的連結。附 JavaScript 原始碼和設計建議。">
+<meta property="og:url" content="https://chccd.github.io/example_pagination.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "分頁按鈕，頁數多也不擠", "description": "文章、商品列表的分頁按鈕，頁數多的時候自動用刪節號縮短，永遠保留第一頁、最後一頁和目前附近的頁數。每一頁都是真的連結。附 JavaScript 原始碼和設計建議。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_pagination.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "會自動縮短的分頁", "item": "https://chccd.github.io/example_pagination.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 分頁</nav>
+<h1 class="phrase">分頁按鈕，<wbr>頁數多也不擠</h1>
+<p>點不同的頁數，看數字怎麼收起來。用拉桿改變總頁數，手機寬度會少顯示幾個。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="會自動縮短的分頁示範" class="tall" style="--mh:290px" height="280" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+.pages {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.pages a, .pages span {
+  display: grid;
+  place-items: center;
+  min-width: 44px; /* 手指點得到 */
+  height: 44px;
+}
+.pages [aria-current] { color: #fff; background: #007a4f; }
+
+@media (max-width: 560px) {
+  .pages .far { display: none; } /* 手機少顯示左右兩頁 */
+}
+&lt;/style&gt;&lt;style&gt;body{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-height:100vh;background:#dfe9e4}.st{margin:0 0 14px;text-align:center;font-size:22px;font-weight:900}.pages{padding:16px 10px;background:#fff}.pages a{padding:0 6px;color:#101010;font-weight:700;text-decoration:none}.pages a:not([aria-current]):hover{background:#e9f0ed}.pages a:not([aria-label]){padding:0 12px;white-space:nowrap}.tot{display:flex;align-items:center;gap:14px;max-width:560px;width:100%;margin:18px auto 0;font-weight:700}.tot input{flex:1;min-width:0;height:40px;accent-color:#007a4f}@media(max-width:560px){body{padding:12px}.pages{gap:0;padding:12px 0}.pages a,.pages span{min-width:38px}.pages span{min-width:20px}.pages a:not([aria-label]){padding:0 7px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;p class=&quot;st&quot; role=&quot;status&quot;&gt;目前在第 1 頁&lt;/p&gt;&lt;nav class=&quot;pages&quot; aria-label=&quot;分頁&quot; data-total=&quot;24&quot;&gt;&lt;/nav&gt;&lt;label class=&quot;tot&quot;&gt;總共 &lt;output&gt;24&lt;/output&gt; 頁&lt;input type=&quot;range&quot; min=&quot;1&quot; max=&quot;60&quot; value=&quot;24&quot;&gt;&lt;/label&gt;&lt;script&gt;
+// 決定要顯示哪些頁數，null 代表刪節號
+function getPages(now, total) {
+  const keep = [1, now - 1, now, now + 1, total].filter((n) =&gt; n &gt;= 1 &amp;&amp; n &lt;= total);
+  const pages = [...new Set(keep)].sort((a, b) =&gt; a - b);
+
+  return pages.flatMap((page, i) =&gt; {
+    const gap = page - (pages[i - 1] ?? 0);
+    if (gap === 2) return [page - 1, page]; // 只差一頁，直接寫出來
+    if (gap &gt; 2) return [null, page];
+    return [page];
+  });
+}
+
+const nav = document.querySelector(&#x27;.pages&#x27;);
+
+function render(now, total) {
+  const link = (page, text, label) =&gt; {
+    const a = document.createElement(&#x27;a&#x27;);
+    a.href = `?page=${page}`; // 真的網址，搜尋引擎也看得到每一頁
+    a.textContent = text;
+    if (label) a.setAttribute(&#x27;aria-label&#x27;, label);
+    if (page === now) a.setAttribute(&#x27;aria-current&#x27;, &#x27;page&#x27;);
+    return a;
+  };
+
+  const parts = getPages(now, total).map((page) =&gt; {
+    if (page === null) {
+      const dots = document.createElement(&#x27;span&#x27;);
+      dots.textContent = &#x27;…&#x27;;
+      return dots;
+    }
+    const a = link(page, page, `第 ${page} 頁`);
+    if (Math.abs(page - now) === 1 &amp;&amp; page !== 1 &amp;&amp; page !== total) a.className = &#x27;far&#x27;;
+    return a;
+  });
+
+  if (now &gt; 1) parts.unshift(link(now - 1, &#x27;上一頁&#x27;));
+  if (now &lt; total) parts.push(link(now + 1, &#x27;下一頁&#x27;));
+  nav.replaceChildren(...parts);
+}
+
+const page = Number(new URLSearchParams(location.search).get(&#x27;page&#x27;)) || 1;
+render(page, Number(nav.dataset.total));
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});(()=&gt;{let n=1;const r=document.querySelector(&#x27;.tot input&#x27;),o=document.querySelector(&#x27;.tot output&#x27;),s=document.querySelector(&#x27;.st&#x27;);const go=()=&gt;{n=Math.min(n,r.value);render(n,Number(r.value));o.textContent=r.value;s.textContent=&#x27;目前在第 &#x27;+n+&#x27; 頁&#x27;};nav.addEventListener(&#x27;click&#x27;,e=&gt;{const a=e.target.closest(&#x27;a&#x27;);if(!a)return;e.preventDefault();n=Number(new URL(a.href,&#x27;https://x.tw/&#x27;).searchParams.get(&#x27;page&#x27;)||a.getAttribute(&#x27;href&#x27;).split(&#x27;=&#x27;)[1]);go();(nav.querySelector(&#x27;[aria-current]&#x27;)||nav).focus()});r.oninput=go;go()})();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;nav class="pages" aria-label="分頁" data-total="24"&gt;&lt;/nav&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>.pages {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.pages a, .pages span {
+  display: grid;
+  place-items: center;
+  min-width: 44px; /* 手指點得到 */
+  height: 44px;
+}
+.pages [aria-current] { color: #fff; background: #007a4f; }
+
+@media (max-width: 560px) {
+  .pages .far { display: none; } /* 手機少顯示左右兩頁 */
+}</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>// 決定要顯示哪些頁數，null 代表刪節號
+function getPages(now, total) {
+  const keep = [1, now - 1, now, now + 1, total].filter((n) =&gt; n &gt;= 1 &amp;&amp; n &lt;= total);
+  const pages = [...new Set(keep)].sort((a, b) =&gt; a - b);
+
+  return pages.flatMap((page, i) =&gt; {
+    const gap = page - (pages[i - 1] ?? 0);
+    if (gap === 2) return [page - 1, page]; // 只差一頁，直接寫出來
+    if (gap &gt; 2) return [null, page];
+    return [page];
+  });
+}
+
+const nav = document.querySelector('.pages');
+
+function render(now, total) {
+  const link = (page, text, label) =&gt; {
+    const a = document.createElement('a');
+    a.href = `?page=${page}`; // 真的網址，搜尋引擎也看得到每一頁
+    a.textContent = text;
+    if (label) a.setAttribute('aria-label', label);
+    if (page === now) a.setAttribute('aria-current', 'page');
+    return a;
+  };
+
+  const parts = getPages(now, total).map((page) =&gt; {
+    if (page === null) {
+      const dots = document.createElement('span');
+      dots.textContent = '…';
+      return dots;
+    }
+    const a = link(page, page, `第 ${page} 頁`);
+    if (Math.abs(page - now) === 1 &amp;&amp; page !== 1 &amp;&amp; page !== total) a.className = 'far';
+    return a;
+  });
+
+  if (now &gt; 1) parts.unshift(link(now - 1, '上一頁'));
+  if (now &lt; total) parts.push(link(now + 1, '下一頁'));
+  nav.replaceChildren(...parts);
+}
+
+const page = Number(new URLSearchParams(location.search).get('page')) || 1;
+render(page, Number(nav.dataset.total));</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>永遠看得到頭和尾</h3><p>第一頁、最後一頁、目前的前後一頁，其他收成刪節號。知道總共有多少，也能一次跳到最後。</p><code>[1, now - 1, now, now + 1, total]</code></div>
+<div><h3>刪節號至少代表兩頁</h3><p>1 … 3 中間只有第 2 頁，寫「…」和寫「2」一樣寬，不如直接寫出來。</p><code>if (gap === 2)</code></div>
+<div><h3>最常卡住的地方</h3><p>分頁做成按鈕，用程式換內容，網址都一樣。按上一頁會離開列表，搜尋引擎也只看得到第一頁。</p><code>href=&quot;?page=2&quot;</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">列表設計</h2>
+<div class="prose">
+<h3 id="which">分頁、載入更多，還是一直捲</h3>
+<div class="tw"><table>
+<thead><tr><th>做法</th><th>適合</th><th>要注意</th></tr></thead>
+<tbody>
+<tr><td>分頁</td><td>商品、文章、搜尋結果，會想回頭找</td><td>每頁數量不要太少</td></tr>
+<tr><td>按「載入更多」</td><td>作品集、手機版列表</td><td>點進內頁再回來，要停在原本的位置</td></tr>
+<tr><td>捲到底自動載入</td><td>社群動態，隨便逛逛</td><td>永遠看不到頁尾的電話和地址</td></tr>
+</tbody>
+</table></div>
+<p>公司網站的頁尾有聯絡資訊，所以不建議用捲到底自動載入。</p>
+<h3 id="how-many">一頁放幾個</h3>
+<ul>
+<li>商品：24 個。可以被 2、3、4、6 整除，每種寬度最後一排都是滿的。</li>
+<li>文章：10 到 15 篇。</li>
+<li>不到兩頁的內容就不要分頁，直接全部放出來。</li>
+</ul>
+<h3 id="after">換頁之後</h3>
+<p>新的一頁要從列表的開頭開始看，不要停在頁面最下面。篩選條件也要留著，網址同時寫上條件和頁數，可以搭配<a href="example_product_filter.html">商品篩選</a>的做法。</p>
+<h3 id="seo">搜尋引擎</h3>
+<ul>
+<li>每一頁都用真的連結（a 標籤加 href），Google 才會沿著找到後面的內容。</li>
+<li>每一頁的 canonical 指向自己，不要全部指回第一頁，不然後面的商品可能不會被收錄。</li>
+<li>標題加上頁數，例如「書桌（第 2 頁）」。</li>
+</ul>
+<h3 id="a11y">小細節</h3>
+<ul>
+<li>目前這一頁加上 aria-current="page"，螢幕閱讀器會說出來。</li>
+<li>按鈕至少 44px，頁數靠太近很容易按錯。手機上可以少顯示幾個，不要縮小字。</li>
+<li>已經在第一頁時，不用顯示「上一頁」。</li>
+</ul>
+<h3 id="source">參考資料</h3>
+<ul><li><a href="https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading" target="_blank" rel="noopener noreferrer nofollow">Google 搜尋中心：分頁和漸進式載入</a></li></ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>86+</b></li><li>Edge<b>86+</b></li><li>Safari<b>14+</b></li><li>Firefox<b>78+</b></li></ul>
+<p>這裡列的是 ?? 和 replaceChildren 的版本。更重要的是由後台直接輸出這些連結，沒有 JavaScript 也能換頁。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_taiwan_phone.html" style="grid-column:span 3">台灣電話格式檢查</a>
+<a class="tile s" href="example_product_filter.html" style="grid-column:span 2">商品篩選，記在網址裡</a>
+<a class="tile r" href="example_photo_lightbox.html" style="grid-column:span 1">點照片放大看</a>
+<a class="tile n" href="example_form_draft.html" style="grid-column:2 / span 2">表單打到一半不會不見</a>
+<a class="tile gd" href="example_roc_date.html" style="grid-column:span 3">民國年和西元年互換</a>
+<a class="tile r" href="example_money_chinese.html" style="grid-column:span 2">金額轉大寫國字</a>
+<a class="tile s" href="example_image_upload.html" style="grid-column:span 2">圖片上傳前先縮小</a>
+<a class="tile g full" href="example_star_rating.html" style="grid-column:span 2">可以點的評分星星</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台灣電話格式檢查範例：手機、市話、分機自動整理｜文網</title>
+<meta name="description" content="輸入手機或市話，自動判斷並加上橫線，少一碼馬上提醒，也看得懂 +886、全形數字和分機。附 JavaScript 原始碼、各地區碼的位數整理，以及可以直接撥打的連結寫法。">
+<link rel="canonical" href="https://chccd.github.io/example_taiwan_phone.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="台灣電話格式檢查範例：手機、市話、分機自動整理｜文網">
+<meta property="og:description" content="輸入手機或市話，自動判斷並加上橫線，少一碼馬上提醒，也看得懂 +886、全形數字和分機。附 JavaScript 原始碼、各地區碼的位數整理，以及可以直接撥打的連結寫法。">
+<meta property="og:url" content="https://chccd.github.io/example_taiwan_phone.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "台灣電話格式，手機市話都看得懂", "description": "輸入手機或市話，自動判斷並加上橫線，少一碼馬上提醒，也看得懂 +886、全形數字和分機。附 JavaScript 原始碼、各地區碼的位數整理，以及可以直接撥打的連結寫法。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_taiwan_phone.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "台灣電話格式檢查", "item": "https://chccd.github.io/example_taiwan_phone.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 電話欄位</nav>
+<h1 class="phrase">台灣電話格式，<wbr>手機市話都看得懂</h1>
+<p>打手機或市話都可以，加不加橫線、有沒有分機都沒關係。離開欄位時會整理好。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="台灣電話格式檢查示範" class="tall" style="--mh:440px" height="360" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+
+&lt;/style&gt;&lt;style&gt;body{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-height:100vh;background:#dfe9e4}.card{width:min(700px,100%);margin:0 auto;padding:26px 28px;background:#fff}label{display:block;margin-bottom:8px;font-size:19px;font-weight:900}input{width:100%;height:60px;padding:0 16px;font:inherit;font-size:24px;font-weight:700;color:#101010;background:#fff;border:3px solid #101010;border-radius:0}input::placeholder{font-weight:500;color:#5b6964}input[aria-invalid=true]{border-color:#b8371a}p{margin:10px 0 14px;min-height:1.7em;font-weight:700;color:#00663f}input[aria-invalid=true]+p{color:#a02c12}.try{display:flex;flex-wrap:wrap;gap:7px}.try button{min-height:46px;padding:0 14px;font:inherit;font-weight:700;color:#101010;background:#e9f0ed;border:0;cursor:pointer}@media(max-width:560px){body{padding:12px}.card{padding:20px 16px}input{font-size:20px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;card&quot;&gt;&lt;label for=&quot;phone&quot;&gt;聯絡電話（手機或市話）&lt;/label&gt;&lt;input id=&quot;phone&quot; name=&quot;phone&quot; type=&quot;tel&quot; autocomplete=&quot;tel&quot; aria-describedby=&quot;phone-msg&quot; placeholder=&quot;例如：0912-345-678&quot;&gt;&lt;p id=&quot;phone-msg&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;div class=&quot;try&quot;&gt;&lt;button type=&quot;button&quot;&gt;+886 912 345 678&lt;/button&gt;&lt;button type=&quot;button&quot;&gt;（02）23456789#12&lt;/button&gt;&lt;button type=&quot;button&quot;&gt;034681000&lt;/button&gt;&lt;button type=&quot;button&quot;&gt;091234567&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;script&gt;
+// 市話：[區碼, 區碼後面有幾碼]。長的區碼要排前面，才不會被 03、04、08 先比對到
+const AREAS = [
+  [&#x27;0836&#x27;, [5]],       // 馬祖
+  [&#x27;0826&#x27;, [5]],       // 烏坵
+  [&#x27;082&#x27;, [6]],        // 金門
+  [&#x27;089&#x27;, [6]],        // 臺東
+  [&#x27;049&#x27;, [7]],        // 南投
+  [&#x27;037&#x27;, [6]],        // 苗栗
+  [&#x27;02&#x27;, [8]],         // 臺北、新北、基隆
+  [&#x27;04&#x27;, [8, 7]],      // 臺中 8 碼，彰化 7 碼
+  [&#x27;03&#x27;, [7]],         // 桃園、新竹、宜蘭、花蓮
+  [&#x27;05&#x27;, [7]],         // 雲林、嘉義
+  [&#x27;06&#x27;, [7]],         // 臺南、澎湖
+  [&#x27;07&#x27;, [7]],         // 高雄
+  [&#x27;08&#x27;, [7]],         // 屏東
+];
+
+function parsePhone(text) {
+  let clean = text.normalize(&#x27;NFKC&#x27;).replace(/^\s*(\+886|886)[\s-]*0?/, &#x27;0&#x27;);
+  const [main, extension = &#x27;&#x27;] = clean.split(/#|ext\.?|分機|轉/i);
+  const digits = main.replace(/\D/g, &#x27;&#x27;);
+  const ext = extension.replace(/\D/g, &#x27;&#x27;);
+
+  if (/^09/.test(digits)) {
+    if (digits.length !== 10) return { error: `手機是 10 碼，現在有 ${digits.length} 碼。` };
+    return { text: digits.replace(/(\d{4})(\d{3})(\d{3})/, &#x27;$1-$2-$3&#x27;), digits, ext, type: &#x27;手機&#x27; };
+  }
+
+  const area = AREAS.find(([code]) =&gt; digits.startsWith(code));
+  if (!area) return { error: &#x27;請從區碼開始打，例如 02 或 09。&#x27; };
+
+  const [code, lengths] = area;
+  const rest = digits.slice(code.length);
+  if (!lengths.includes(rest.length)) {
+    return { error: `${code} 後面應該有 ${lengths.join(&#x27; 或 &#x27;)} 碼，現在有 ${rest.length} 碼。` };
+  }
+  const number = rest.length &gt; 6 ? `${rest.slice(0, -4)}-${rest.slice(-4)}` : rest;
+  return { text: `${code}-${number}${ext &amp;&amp; ` 分機 ${ext}`}`, digits, ext, type: &#x27;市話&#x27; };
+}
+
+const input = document.querySelector(&#x27;#phone&#x27;);
+const message = document.querySelector(&#x27;#phone-msg&#x27;);
+
+// 打完離開欄位才檢查，邊打邊加橫線會讓游標亂跳
+input.addEventListener(&#x27;change&#x27;, () =&gt; {
+  if (!input.value.trim()) {
+    message.textContent = &#x27;&#x27;;
+    input.removeAttribute(&#x27;aria-invalid&#x27;);
+    return;
+  }
+  const phone = parsePhone(input.value);
+  input.setAttribute(&#x27;aria-invalid&#x27;, String(Boolean(phone.error)));
+  if (phone.error) message.textContent = phone.error;
+  else {
+    input.value = phone.text;
+    message.textContent = `${phone.type}，格式正確。`;
+  }
+});
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});document.querySelector(&#x27;.try&#x27;).addEventListener(&#x27;click&#x27;,e=&gt;{const b=e.target.closest(&#x27;button&#x27;);if(b){input.value=b.textContent;input.dispatchEvent(new Event(&#x27;change&#x27;))}});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;label for="phone"&gt;聯絡電話（手機或市話）&lt;/label&gt;
+&lt;input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-msg"
+  placeholder="例如：0912-345-678"&gt;
+&lt;p id="phone-msg" role="status"&gt;&lt;/p&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code></code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>// 市話：[區碼, 區碼後面有幾碼]。長的區碼要排前面，才不會被 03、04、08 先比對到
+const AREAS = [
+  ['0836', [5]],       // 馬祖
+  ['0826', [5]],       // 烏坵
+  ['082', [6]],        // 金門
+  ['089', [6]],        // 臺東
+  ['049', [7]],        // 南投
+  ['037', [6]],        // 苗栗
+  ['02', [8]],         // 臺北、新北、基隆
+  ['04', [8, 7]],      // 臺中 8 碼，彰化 7 碼
+  ['03', [7]],         // 桃園、新竹、宜蘭、花蓮
+  ['05', [7]],         // 雲林、嘉義
+  ['06', [7]],         // 臺南、澎湖
+  ['07', [7]],         // 高雄
+  ['08', [7]],         // 屏東
+];
+
+function parsePhone(text) {
+  let clean = text.normalize('NFKC').replace(/^\s*(\+886|886)[\s-]*0?/, '0');
+  const [main, extension = ''] = clean.split(/#|ext\.?|分機|轉/i);
+  const digits = main.replace(/\D/g, '');
+  const ext = extension.replace(/\D/g, '');
+
+  if (/^09/.test(digits)) {
+    if (digits.length !== 10) return { error: `手機是 10 碼，現在有 ${digits.length} 碼。` };
+    return { text: digits.replace(/(\d{4})(\d{3})(\d{3})/, '$1-$2-$3'), digits, ext, type: '手機' };
+  }
+
+  const area = AREAS.find(([code]) =&gt; digits.startsWith(code));
+  if (!area) return { error: '請從區碼開始打，例如 02 或 09。' };
+
+  const [code, lengths] = area;
+  const rest = digits.slice(code.length);
+  if (!lengths.includes(rest.length)) {
+    return { error: `${code} 後面應該有 ${lengths.join(' 或 ')} 碼，現在有 ${rest.length} 碼。` };
+  }
+  const number = rest.length &gt; 6 ? `${rest.slice(0, -4)}-${rest.slice(-4)}` : rest;
+  return { text: `${code}-${number}${ext &amp;&amp; ` 分機 ${ext}`}`, digits, ext, type: '市話' };
+}
+
+const input = document.querySelector('#phone');
+const message = document.querySelector('#phone-msg');
+
+// 打完離開欄位才檢查，邊打邊加橫線會讓游標亂跳
+input.addEventListener('change', () =&gt; {
+  if (!input.value.trim()) {
+    message.textContent = '';
+    input.removeAttribute('aria-invalid');
+    return;
+  }
+  const phone = parsePhone(input.value);
+  input.setAttribute('aria-invalid', String(Boolean(phone.error)));
+  if (phone.error) message.textContent = phone.error;
+  else {
+    input.value = phone.text;
+    message.textContent = `${phone.type}，格式正確。`;
+  }
+});</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>先接受，再整理</h3><p>有人打橫線，有人打括號，有人從通訊錄貼上 +886。這些都對，由程式整理成一樣的格式，不要叫客人重打。</p><code>normalize(&#x27;NFKC&#x27;)</code></div>
+<div><h3>錯誤要說差在哪</h3><p>「電話格式錯誤」沒有幫助。寫「手機是 10 碼，現在有 9 碼」，對方馬上知道是少打一個數字。</p><code>現在有 9 碼</code></div>
+<div><h3>最常卡住的地方</h3><p>用 09 開頭、10 碼來檢查，公司的市話就填不進去。欄位寫「聯絡電話」，就要兩種都能接受。</p><code>/^09/</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">電話資料</h2>
+<div class="prose">
+<h3 id="table">區碼和位數</h3>
+<div class="tw"><table>
+<thead><tr><th>區碼</th><th>地區</th><th>後面幾碼</th></tr></thead>
+<tbody>
+<tr><td>02</td><td>臺北、新北、基隆</td><td>8</td></tr>
+<tr><td>03</td><td>桃園、新竹、宜蘭、花蓮</td><td>7</td></tr>
+<tr><td>037</td><td>苗栗</td><td>6</td></tr>
+<tr><td>04</td><td>臺中</td><td>8</td></tr>
+<tr><td>04</td><td>彰化</td><td>7</td></tr>
+<tr><td>049</td><td>南投</td><td>7</td></tr>
+<tr><td>05</td><td>雲林、嘉義</td><td>7</td></tr>
+<tr><td>06</td><td>臺南、澎湖</td><td>7</td></tr>
+<tr><td>07</td><td>高雄</td><td>7</td></tr>
+<tr><td>08</td><td>屏東</td><td>7</td></tr>
+<tr><td>089</td><td>臺東</td><td>6</td></tr>
+<tr><td>082</td><td>金門</td><td>6</td></tr>
+<tr><td>0826</td><td>烏坵</td><td>5</td></tr>
+<tr><td>0836</td><td>馬祖</td><td>5</td></tr>
+</tbody>
+</table></div>
+<p>少數地方的區碼和縣市界線不完全一致。0800、0809 免付費電話和 070 網路電話沒有放進來，因為客人不會拿來當自己的聯絡電話。</p>
+<h3 id="link">讓電話可以直接撥打</h3>
+<p>網站上的電話用 tel: 連結，手機點了就能打。分機前面加兩個逗號，撥通後會停一下再自動按：</p>
+<pre class="code"><code>&lt;a href="tel:+886223456789,,12"&gt;02-2345-6789 分機 12&lt;/a&gt;</code></pre>
+<p>用 +886 開頭、去掉區碼的 0，客人在國外也打得通。</p>
+<h3 id="save">後台怎麼存</h3>
+<ul>
+<li>只存數字，顯示的時候再加橫線，搜尋和比對才不會漏掉。</li>
+<li>一定要存成文字，存成數字的話開頭的 0 會不見。</li>
+<li>分機另外一格。</li>
+<li>要發簡訊的話，欄位直接寫「手機」，並只接受 09 開頭。</li>
+</ul>
+<h3 id="real">格式對不代表打得通</h3>
+<p>檢查只能抓到少打、多打。真的需要確認是本人，就要寄簡訊驗證碼。只是詢價或留言，不要多加這一步，會少很多人填。</p>
+<h3 id="why">說明為什麼要電話</h3>
+<p>很多人怕接到推銷電話，看到必填就離開。旁邊加一句「只會用來聯絡這次的詢問」，或讓人選「用 LINE 或 Email 聯絡我」，願意留資料的人會變多。</p>
+<h3 id="related">相關範例</h3>
+<ul><li><a href="example_tax_id_check.html">統一編號檢查</a>、<a href="example_taiwan_address.html">台灣縣市鄉鎮選單</a>：同一張表單常用的欄位。</li></ul>
+<h3 id="source">參考資料</h3>
+<ul><li><a href="https://en.wikipedia.org/wiki/Telephone_numbers_in_Taiwan" target="_blank" rel="noopener noreferrer nofollow">維基百科：臺灣電話號碼（英文）</a></li></ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>80+</b></li><li>Edge<b>80+</b></li><li>Safari<b>13.1+</b></li><li>Firefox<b>74+</b></li></ul>
+<p>這裡列的是整段程式可以直接使用的保守版本。type=&quot;tel&quot; 很早就有，手機會跳出數字鍵盤。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_form_draft.html" style="grid-column:span 3">表單打到一半不會不見</a>
+<a class="tile s" href="example_product_filter.html" style="grid-column:span 2">商品篩選，記在網址裡</a>
+<a class="tile r" href="example_photo_lightbox.html" style="grid-column:span 1">點照片放大看</a>
+<a class="tile n" href="example_roc_date.html" style="grid-column:2 / span 2">民國年和西元年互換</a>
+<a class="tile gd" href="example_money_chinese.html" style="grid-column:span 3">金額轉大寫國字</a>
+<a class="tile r" href="example_image_upload.html" style="grid-column:span 2">圖片上傳前先縮小</a>
+<a class="tile s" href="example_star_rating.html" style="grid-column:span 2">可以點的評分星星</a>
+<a class="tile g full" href="example_quantity_stepper.html" style="grid-column:span 2">購物車的數量加減</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>

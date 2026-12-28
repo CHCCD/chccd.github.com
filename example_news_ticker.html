@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公告跑馬燈範例：一次一則，可暫停、可手動切換｜文網</title>
+<meta name="description" content="首頁上方的最新公告，一次顯示一則，可以暫停、可以自己換下一則。滑鼠移上去或用鍵盤選到時會自動停住，設定減少動態時不會自己換。附 HTML、CSS、JavaScript 原始碼。">
+<link rel="canonical" href="https://chccd.github.io/example_news_ticker.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="公告跑馬燈範例：一次一則，可暫停、可手動切換｜文網">
+<meta property="og:description" content="首頁上方的最新公告，一次顯示一則，可以暫停、可以自己換下一則。滑鼠移上去或用鍵盤選到時會自動停住，設定減少動態時不會自己換。附 HTML、CSS、JavaScript 原始碼。">
+<meta property="og:url" content="https://chccd.github.io/example_news_ticker.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "公告跑馬燈，讓人看得完", "description": "首頁上方的最新公告，一次顯示一則，可以暫停、可以自己換下一則。滑鼠移上去或用鍵盤選到時會自動停住，設定減少動態時不會自己換。附 HTML、CSS、JavaScript 原始碼。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_news_ticker.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "可以暫停的公告跑馬燈", "item": "https://chccd.github.io/example_news_ticker.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 公告輪播</nav>
+<h1 class="phrase">公告跑馬燈，<wbr>讓人看得完</h1>
+<p>每五秒換一則。把滑鼠移上去會停住，也可以按暫停，或自己按下一則。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="可以暫停的公告跑馬燈示範" class="tall" style="--mh:230px" height="190" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+.ticker { display: flex; align-items: center; gap: 8px; }
+.ticker ul { flex: 1; display: grid; margin: 0; padding: 0; list-style: none; }
+
+/* 每一則疊在同一格，高度由最長的決定，切換時下面不會跳動 */
+.ticker li { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 0.3s; }
+.ticker li.now { visibility: visible; opacity: 1; }
+&lt;/style&gt;&lt;style&gt;body{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-height:100vh;background:#dfe9e4}.ticker{max-width:900px;width:100%;margin:0 auto;padding:10px 12px 10px 22px;color:#fff;background:#0b1512}.ticker a{display:block;padding:8px 0;color:#fff;font-size:19px;font-weight:700;text-underline-offset:5px}.ticker button{flex:none;min-height:46px;padding:0 16px;font:inherit;font-size:16px;font-weight:700;color:#fff;background:#007a4f;border:0;cursor:pointer}.ticker .pause{min-width:5em;background:#263832}@media(max-width:560px){body{padding:12px}.ticker{flex-wrap:wrap;padding:12px 16px}.ticker ul{flex:1 0 100%}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;section class=&quot;ticker&quot; aria-label=&quot;最新公告&quot;&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href=&quot;/news/1&quot;&gt;1 月 1 日公休一天，1 月 2 日正常營業&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;/news/2&quot;&gt;訂單滿 1,500 元免運費，離島除外&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;/news/3&quot;&gt;新的保養說明可以下載了&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;button type=&quot;button&quot; class=&quot;next&quot;&gt;下一則&lt;/button&gt;
+  &lt;button type=&quot;button&quot; class=&quot;pause&quot;&gt;暫停&lt;/button&gt;
+&lt;/section&gt;&lt;script&gt;
+const ticker = document.querySelector(&#x27;.ticker&#x27;);
+const items = [...ticker.querySelectorAll(&#x27;li&#x27;)];
+const pause = ticker.querySelector(&#x27;.pause&#x27;);
+const calm = matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;);
+let now = 0;
+let stopped = calm.matches; // 設定減少動態的人，一開始就不要自己動
+
+function show(i) {
+  now = i % items.length;
+  items.forEach((item, n) =&gt; item.classList.toggle(&#x27;now&#x27;, n === now));
+}
+
+function setStopped(value) {
+  stopped = value;
+  pause.textContent = stopped ? &#x27;繼續&#x27; : &#x27;暫停&#x27;;
+}
+
+setInterval(() =&gt; {
+  // 滑鼠在上面、鍵盤停在裡面、或分頁在背景時，都先不要換
+  if (stopped || document.hidden || ticker.matches(&#x27;:hover, :focus-within&#x27;)) return;
+  show(now + 1);
+}, 5000);
+
+pause.addEventListener(&#x27;click&#x27;, () =&gt; setStopped(!stopped));
+ticker.querySelector(&#x27;.next&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+  setStopped(true); // 自己動手換，就不要再搶著換
+  show(now + 1);
+});
+
+setStopped(stopped);
+show(0);
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;section class="ticker" aria-label="最新公告"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="/news/1"&gt;1 月 1 日公休一天，1 月 2 日正常營業&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/news/2"&gt;訂單滿 1,500 元免運費，離島除外&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/news/3"&gt;新的保養說明可以下載了&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;button type="button" class="next"&gt;下一則&lt;/button&gt;
+  &lt;button type="button" class="pause"&gt;暫停&lt;/button&gt;
+&lt;/section&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>.ticker { display: flex; align-items: center; gap: 8px; }
+.ticker ul { flex: 1; display: grid; margin: 0; padding: 0; list-style: none; }
+
+/* 每一則疊在同一格，高度由最長的決定，切換時下面不會跳動 */
+.ticker li { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 0.3s; }
+.ticker li.now { visibility: visible; opacity: 1; }</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>const ticker = document.querySelector('.ticker');
+const items = [...ticker.querySelectorAll('li')];
+const pause = ticker.querySelector('.pause');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let now = 0;
+let stopped = calm.matches; // 設定減少動態的人，一開始就不要自己動
+
+function show(i) {
+  now = i % items.length;
+  items.forEach((item, n) =&gt; item.classList.toggle('now', n === now));
+}
+
+function setStopped(value) {
+  stopped = value;
+  pause.textContent = stopped ? '繼續' : '暫停';
+}
+
+setInterval(() =&gt; {
+  // 滑鼠在上面、鍵盤停在裡面、或分頁在背景時，都先不要換
+  if (stopped || document.hidden || ticker.matches(':hover, :focus-within')) return;
+  show(now + 1);
+}, 5000);
+
+pause.addEventListener('click', () =&gt; setStopped(!stopped));
+ticker.querySelector('.next').addEventListener('click', () =&gt; {
+  setStopped(true); // 自己動手換，就不要再搶著換
+  show(now + 1);
+});
+
+setStopped(stopped);
+show(0);</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>一次一則，不要一直捲</h3><p>整排文字從右邊跑到左邊，要追著看，漏掉一個字就得等下一輪。一次停住一則，每個人都看得完。</p><code>grid-area: 1 / 1;</code></div>
+<div><h3>正在看的時候不要換</h3><p>滑鼠移上去或用鍵盤選到，代表正想點它。這時候換掉，就會點到別的公告。</p><code>&#x27;:hover, :focus-within&#x27;</code></div>
+<div><h3>最常卡住的地方</h3><p>公告有長有短，換一則，下面整頁就跟著跳一下。把每一則疊在同一格，高度固定用最長的那一則。</p><code>visibility: hidden;</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">使用建議</h2>
+<div class="prose">
+<h3 id="need">真的需要跑馬燈嗎</h3>
+<div class="tw"><table>
+<thead><tr><th>情況</th><th>建議</th></tr></thead>
+<tbody>
+<tr><td>只有一則公告</td><td>直接放著，不要動</td></tr>
+<tr><td>兩到四則，每則一行</td><td>適合這個做法</td></tr>
+<tr><td>五則以上</td><td>列出最新三則，再放「看全部公告」</td></tr>
+<tr><td>停業、系統故障等緊急消息</td><td>固定顯示，不要和其他公告輪流</td></tr>
+</tbody>
+</table></div>
+<p>輪到第三則要等十幾秒，大部分的人已經往下捲了。最重要的一定要放第一則。</p>
+<h3 id="time">幾秒換一次</h3>
+<p>先自己慢慢讀一次最長的那一則，時間乘以二。一行 15 到 20 個字，大約 5 秒。寧可慢一點，也不要讓人看到一半。</p>
+<h3 id="pause">暫停按鈕不能省</h3>
+<p>會自己動、超過 5 秒、旁邊還有其他內容，就要能讓人停下來。這是 W3C 無障礙標準的基本要求（A 級），政府和學校的網站會被檢查到。</p>
+<h3 id="old">還在用 marquee 標籤</h3>
+<p>marquee 是二十多年前的寫法，標準早就建議不要用。它不能暫停，手機上也跑得不順。舊網站改版時，可以優先換掉。</p>
+<h3 id="write">公告怎麼寫</h3>
+<ul>
+<li>重點放前面：「1 月 1 日公休」，不要寫「親愛的顧客您好，本公司將於…」。</li>
+<li>寫日期，不要寫「明天」、「本週」，過期了還會有人看到。</li>
+<li>過期的要拿掉。去年的公告還在跑，會讓人懷疑網站沒有人管理。</li>
+</ul>
+<h3 id="related">相關範例</h3>
+<ul><li><a href="example_reduced_motion.html">減少動態效果</a>：哪些動畫該關、哪些可以留。</li></ul>
+<h3 id="source">參考資料</h3>
+<ul><li><a href="https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html" target="_blank" rel="noopener noreferrer nofollow">W3C：暫停、停止、隱藏</a></li></ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>60+</b></li><li>Edge<b>79+</b></li><li>Safari<b>10.1+</b></li><li>Firefox<b>52+</b></li></ul>
+<p>更舊的瀏覽器會停在第一則，其他公告看不到，建議旁邊再放一個「看全部公告」的連結。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_pagination.html" style="grid-column:span 3">會自動縮短的分頁</a>
+<a class="tile s" href="example_taiwan_phone.html" style="grid-column:span 2">台灣電話格式檢查</a>
+<a class="tile r" href="example_photo_lightbox.html" style="grid-column:span 1">點照片放大看</a>
+<a class="tile n" href="example_product_filter.html" style="grid-column:2 / span 2">商品篩選，記在網址裡</a>
+<a class="tile gd" href="example_form_draft.html" style="grid-column:span 3">表單打到一半不會不見</a>
+<a class="tile r" href="example_roc_date.html" style="grid-column:span 2">民國年和西元年互換</a>
+<a class="tile s" href="example_money_chinese.html" style="grid-column:span 2">金額轉大寫國字</a>
+<a class="tile g full" href="example_image_upload.html" style="grid-column:span 2">圖片上傳前先縮小</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>
