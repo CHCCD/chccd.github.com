@@ -226,7 +226,7 @@
   $('button', pgD).addEventListener('click', () => swap(pgI, $('img', pgB[pgAt]), () => { pgD.hidden = true; pgL.hidden = false; pgB[pgAt].focus({ preventScroll: true }); }));
 
   const vrt = $('#ex-vert .vrt'), [vDir, vNum] = $$('#ex-vert .chk input');
-  const setV = () => { vrt.classList.toggle('flat', !vDir.checked); vrt.classList.toggle('lie', !vNum.checked); live('ex-vert', 'writing-mode: ' + (vDir.checked ? 'vertical-rl' : 'horizontal-tb') + '; text-combine-upright: ' + (vNum.checked ? 'all' : 'none') + ';'); };
+  const setV = () => { vrt.classList.toggle('flat', !vDir.checked); vrt.classList.toggle('lie', !vNum.checked); live('ex-vert', 'writing-mode: ' + (vDir.checked ? 'vertical-rl' : 'horizontal-tb') + '; ' + (vNum.checked ? '.upright { writing-mode: horizontal-tb; }' : '/* 數字躺著 */')); };
   vDir.addEventListener('change', setV); vNum.addEventListener('change', setV);
 
   const clm = $('#ex-calm .stage'), clmI = $('#ex-calm .chk input'), clmT = $('#ex-calm .clm-t'); let clmN = 0, clmW;

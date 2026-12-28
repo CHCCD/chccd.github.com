@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
-<link rel="stylesheet" href="css/site.css?v=1e3f051f">
+<link rel="stylesheet" href="css/site.css?v=28054e48">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "直排文字網頁，數字也要站好", "description": "用 CSS writing-mode 做直排中文，由上往下、由右往左讀。數字會自動轉正，手機放不下時從第一行開始左右滑。附 HTML、CSS、JavaScript 原始碼，以及哪些內容適合直排。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_vertical_text.html", "inLanguage": "zh-Hant-TW"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "直排文字，數字也站好", "item": "https://chccd.github.io/example_vertical_text.html"}]}</script>
 </head>
@@ -56,7 +56,12 @@
   padding-block-end: 12px;
   border-block-end: 4px solid #17c489;
 }
-.upright { text-combine-upright: all; } /* 數字轉正，擠進一格 */
+/* 數字放進一個小的橫排區塊，就會站正 */
+.upright {
+  display: inline-block;
+  writing-mode: horizontal-tb;
+  line-height: 1;
+}
 &lt;/style&gt;&lt;style&gt;body{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-height:100vh;background:#dfe9e4}.vertical[style*=&quot;horizontal&quot;]{inline-size:min(640px,100%)}.vertical{margin:0 auto;background:#fff;font-size:20px}.vertical h2{font-size:36px;font-weight:900;line-height:1.5}.vertical p{margin:0;margin-block-end:14px}@media(max-width:560px){body{padding:14px}.vertical{padding:20px;font-size:18px}.vertical h2{font-size:30px}.vertical p{margin-block-end:8px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;article class=&quot;vertical&quot; lang=&quot;zh-Hant-TW&quot; tabindex=&quot;0&quot; aria-label=&quot;茶會邀請&quot;&gt;
   &lt;h2&gt;歲末茶會&lt;/h2&gt;
   &lt;p&gt;天冷的午後，泡一壺熱茶，慢慢聊今年的事。「帶一個杯子就好」，茶葉和點心（三種）都準備好了。&lt;/p&gt;
@@ -114,7 +119,12 @@ for (const text of texts) {
   padding-block-end: 12px;
   border-block-end: 4px solid #17c489;
 }
-.upright { text-combine-upright: all; } /* 數字轉正，擠進一格 */</code></pre>
+/* 數字放進一個小的橫排區塊，就會站正 */
+.upright {
+  display: inline-block;
+  writing-mode: horizontal-tb;
+  line-height: 1;
+}</code></pre>
 <pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>// 把一到三位數的數字包起來。網址、電話、時間不會動到
 const article = document.querySelector('.vertical');
 const walker = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
@@ -140,7 +150,7 @@ for (const text of texts) {
 <h2 class="h2s">為什麼這樣寫</h2>
 <div class="why-l">
 <div><h3>一行就變直排</h3><p>vertical-rl 讓文字由上往下，行由右往左。逗號、引號和括號會自動換成直排的樣子，不用另外處理。</p><code>writing-mode: vertical-rl;</code></div>
-<div><h3>數字要自己轉正</h3><p>直排時，瀏覽器會讓英文和數字躺下來。加上 text-combine-upright，16 就會站好並擠進一格。</p><code>text-combine-upright: all;</code></div>
+<div><h3>數字要自己轉正</h3><p>直排時，瀏覽器會讓英文和數字躺下來。把 16 放進一個小的橫排區塊，它就會站正，夾在上下兩個字中間。</p><code>writing-mode: horizontal-tb;</code></div>
 <div><h3>最常卡住的地方</h3><p>左右捲動如果設在外面那一層，手機打開會先看到最後一行。和 writing-mode 寫在同一層，才會從第一行開始。</p><code>overflow-x: auto;</code></div>
 </div>
 </section>
@@ -162,11 +172,15 @@ for (const text of texts) {
 <h3 id="numbers">數字怎麼寫比較好看</h3>
 <ul>
 <li><strong>一到兩位數：</strong>轉正最清楚，日期、樓層、人數都適用。</li>
-<li><strong>三位數：</strong>會被壓窄，字小的時候看不清楚，標題盡量避開。</li>
+<li><strong>三位數：</strong>會比中文字寬，往左右兩邊凸出去，標題盡量避開。</li>
 <li><strong>四位數以上：</strong>不要硬擠。年份可以寫成「二〇二七年」，價格維持躺著，或改放橫排。</li>
 <li><strong>電話、網址、信箱：</strong>維持躺著，或另外用橫排寫，方便點選和複製。</li>
 </ul>
-<p>text-combine-upright 的規格裡，原本有自動抓幾位數的寫法（digits），但目前沒有瀏覽器支援。所以範例用一小段 JavaScript 把數字包起來。網頁是後台產生的，也可以在後台直接加上 span。</p>
+<p>瀏覽器目前不會自動判斷哪些數字要轉正，所以範例用一小段 JavaScript 把數字包起來。網頁是後台產生的，也可以在後台直接加上 span。</p>
+<h4 id="tcy">為什麼不用 text-combine-upright</h4>
+<p>CSS 有一個專門轉正數字的寫法，會把幾個數字擠進一格：</p>
+<pre class="code"><code>.upright { text-combine-upright: all; }</code></pre>
+<p>我們在 Chrome 159 測試，它的左右位置會受字型影響。用 Archivo 時數字偏左，用 Noto Sans TC 時偏右，要逐一微調。改成小的橫排區塊，兩種字型都接近置中。如果你的字型用專門的寫法剛好對齊，兩種都可以用。</p>
 <h3 id="direction">上下左右改成「行」和「段」</h3>
 <p>寫 margin-bottom，直排時距離還是加在下面，標題和內文之間就黏在一起。改用跟著文字方向走的寫法，切換直排、橫排都不用改：</p>
 <div class="tw"><table>
@@ -201,8 +215,8 @@ for (const text of texts) {
 
 <section class="sec" style="padding-top:112px">
 <h2 class="h2s">瀏覽器支援</h2>
-<ul class="sup"><li>Chrome<b>48+</b></li><li>Edge<b>79+</b></li><li>Safari<b>15.4+</b></li><li>Firefox<b>48+</b></li></ul>
-<p>這裡列的是數字轉正的版本。直排本身更早就能用。更舊的瀏覽器只有數字會躺著，文字照樣是直排。</p>
+<ul class="sup"><li>Chrome<b>48+</b></li><li>Edge<b>12+</b></li><li>Safari<b>10.1+</b></li><li>Firefox<b>43+</b></li></ul>
+<p>這裡列的是 writing-mode 的版本。更舊的瀏覽器會維持一般的橫排，內容還是讀得到。</p>
 </section>
 
 <section class="sec" style="padding-top:120px;padding-bottom:128px">
