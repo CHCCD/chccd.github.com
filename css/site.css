@@ -153,6 +153,23 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--mint);curso
 .crd>div{padding:14px 16px 18px}
 .crd strong{font-size:22px;font-weight:900}
 .crd p{margin:2px 0 0;font-size:16px;line-height:1.6}
+.tb{container:tb/inline-size;max-width:100%;background:#fff;color:var(--ink)}
+.tb table{width:100%;border-collapse:separate;border-spacing:0;font-size:17px;line-height:1.6}
+.tb :is(th,td){padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+.tb thead th{background:var(--night);color:#fff;font-weight:700}
+.tb tbody th{font-weight:900}
+@container tb (max-width:270px){.tb thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tb :is(table,tbody,tr,tbody th){display:block}.tb :is(tbody th,td){padding:7px 14px}.tb tr{border-bottom:4px solid var(--green)}.tb td{display:flex;justify-content:space-between}.tb td::before{content:attr(data-label);font-weight:700;color:var(--green)}}
+.stage.ask{justify-content:center;align-items:flex-start}
+.ask>p{margin:0;font-size:19px;font-weight:700;line-height:1.7}
+.ask .btn{border:0;cursor:pointer;font-family:inherit}
+.ask dialog{width:min(440px,calc(100% - 32px));padding:0;border:0;color:var(--ink)}
+.ask dialog::backdrop{background:rgb(11 21 18/.75)}
+.ask form{padding:28px}
+.ask h4{font-size:26px;line-height:1.4}
+.ask form p{margin:8px 0 24px}
+.ask form button{min-height:48px;margin-right:8px;padding:0 22px;font:inherit;font-weight:700;color:#fff;background:var(--ink);border:0;cursor:pointer}
+.ask form button+button{background:#b8371a}
+html:has(dialog[open]){overflow:hidden}
 @container card (min-width:290px){.crd{grid-template-columns:1fr 1fr;align-items:center}.crd img{aspect-ratio:3/4}}
 .read{flex:1;display:flex;flex-direction:column;min-height:470px;background:var(--night);color:#fff}
 .read-bar{height:10px;background:var(--slate)}
@@ -308,7 +325,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--mint);curso
 .tiles>*{grid-column:auto!important}
 .tiles>.full,.tiles>:first-child{grid-column:1/-1!important}
 .demo-in{padding:18px}
-.demo-in iframe.tall{height:680px}
+.demo-in iframe.tall{height:var(--mh,680px)}
 .demo-in .tip{display:block}
 .ctls{grid-template-columns:minmax(0,1fr);gap:8px}
 .code-h>.code-t{width:100%}

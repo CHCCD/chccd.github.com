@@ -59,7 +59,7 @@
 
 <main id="main">
 <section class="sec" id="examples" style="padding-top:120px;padding-bottom:128px;scroll-margin-top:40px">
-<div class="split"><h2 class="h2">先動手玩，再看原始碼</h2><p>下面九個都不是截圖。拉一拉、打幾個字，底下的程式碼會跟著你的操作改變。點標題看完整的 HTML、CSS、JavaScript。</p></div>
+<div class="split"><h2 class="h2">先動手玩，再看原始碼</h2><p>下面十二個都不是截圖。拉一拉、打幾個字，底下的程式碼會跟著你的操作改變。點標題看完整的 HTML、CSS、JavaScript。</p></div>
 <div class="exs">
 <article class="ex w8" id="ex-nav">
 <div class="stage n">
@@ -124,6 +124,29 @@
 <label class="ctl">欄位寬度<input type="range" min="50" max="100" value="60"></label>
 </div>
 <div><h3><a href="example_container_card.html">放哪裡都好看的卡片</a></h3><code class="live">.slot { width: 60%; } /* 直式 */</code></div>
+</article>
+<article class="ex w4" id="ex-table">
+<div class="stage g">
+<div class="tb"><table><thead><tr><th scope="col">會議室</th><th scope="col">人數</th><th scope="col">可預約</th></tr></thead><tbody><tr><th scope="row">小會議室</th><td data-label="人數">4 人</td><td data-label="可預約">平日</td></tr><tr><th scope="row">大會議室</th><td data-label="人數">12 人</td><td data-label="可預約">每天</td></tr></tbody></table></div>
+<label class="ctl">表格寬度<input type="range" min="60" max="100" value="100"></label>
+</div>
+<div><h3><a href="example_mobile_table.html">手機表格的三種做法</a></h3><code class="live">.table-box { width: 100%; } /* 表格 */</code></div>
+</article>
+<article class="ex w4" id="ex-font">
+<div class="stage pale form">
+<label for="demo-font">網頁上會出現的文字</label>
+<input id="demo-font" type="text" autocomplete="off" value="中文網頁的字型為什麼比較慢？" aria-describedby="demo-font-msg">
+<p id="demo-font-msg" aria-live="polite">不重複的字有 14 個，要下載 5 個字型檔，共 162 KB。</p>
+</div>
+<div><h3><a href="example_chinese_webfont.html">中文字型要下載多大</a></h3><code class="live">font-display: swap; /* 5 個切片 */</code></div>
+</article>
+<article class="ex w4" id="ex-dialog">
+<div class="stage n ask">
+<p>視窗打開後，試試 Tab、Esc，或點旁邊的空白處。</p>
+<button class="btn" type="button">刪除這張照片</button>
+<dialog aria-labelledby="demo-ask"><form method="dialog"><h4 id="demo-ask">確定要刪除嗎？</h4><p>這是示範，不會真的刪除東西。</p><button value="cancel" autofocus>先不要</button><button value="delete">刪除照片</button></form></dialog>
+</div>
+<div><h3><a href="example_dialog_modal.html">用 dialog 做彈出視窗</a></h3><code class="live">dialog.showModal();</code></div>
 </article>
 </div>
 </section>

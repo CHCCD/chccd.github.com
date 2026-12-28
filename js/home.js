@@ -99,7 +99,7 @@
   const onScroll = () => stick.classList.toggle('on', hero.getBoundingClientRect().bottom < 72);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  /* ---------- 九個示範 ---------- */
+  /* ---------- 十二個示範 ---------- */
   const live = (id, text) => { $('#' + id + ' .live').textContent = text; };
 
   const mock = $('#ex-nav .mock');
@@ -140,6 +140,26 @@
   const slot = $('#ex-card .slot'), setSlot = (v) => { slot.style.width = v + '%'; live('ex-card', '.slot { width: ' + v + '%; } /* ' + (slot.clientWidth >= 290 ? '橫式' : '直式') + ' */'); };
   $('#ex-card input').addEventListener('input', (e) => setSlot(e.target.value));
   setSlot($('#ex-card input').value);
+
+  const tb = $('#ex-table .tb'), setTb = (v) => { tb.style.width = v + '%'; live('ex-table', '.table-box { width: ' + v + '%; } /* ' + (tb.clientWidth > 270 ? '表格' : '卡片') + ' */'); };
+  $('#ex-table input').addEventListener('input', (e) => setTb(e.target.value));
+  setTb($('#ex-table input').value);
+
+  // 字型切片資料在第一次打字時才下載
+  const fi = $('#demo-font'), fm = $('#demo-font-msg'); let font;
+  fi.addEventListener('input', async () => {
+    try { font = font || fetch('data/noto-sans-tc.json').then((r) => { if (!r.ok) throw 0; return r.json(); }); const { slices } = await font;
+      const pts = [...new Set(fi.value)].filter((c) => c.trim()).map((c) => c.codePointAt(0));
+      const hit = slices.filter((s) => s[0].split(',').some((r) => { const [a, b = a] = r.split('-').map((n) => parseInt(n, 16)); return pts.some((p) => p >= a && p <= b); }));
+      fm.textContent = pts.length ? '不重複的字有 ' + pts.length + ' 個，要下載 ' + hit.length + ' 個字型檔，共 ' + Math.round(hit.reduce((n, s) => n + s[1][0], 0) / 1000).toLocaleString() + ' KB。' : '打幾個字試試看。';
+      live('ex-font', 'font-display: swap; /* ' + hit.length + ' 個切片 */');
+    } catch { font = null; fm.textContent = '字型資料讀取失敗，請重新整理頁面。'; }
+  });
+
+  const ask = $('#ex-dialog dialog');
+  $('#ex-dialog .btn').addEventListener('click', () => { ask.returnValue = ''; ask.showModal(); live('ex-dialog', 'dialog.showModal();'); });
+  ask.addEventListener('click', (e) => { if (e.target === ask) ask.close('cancel'); });
+  ask.addEventListener('close', () => live('ex-dialog', "dialog.returnValue // '" + (ask.returnValue || 'cancel') + "'"));
 
   const box = $('#ex-scroll .read-t'), bar = $('#ex-scroll .read-bar i');
   box.addEventListener('scroll', () => { const r = box.scrollTop / Math.max(1, box.scrollHeight - box.clientHeight); bar.style.transform = 'scaleX(' + r + ')'; live('ex-scroll', 'transform: scaleX(' + Math.min(1, r).toFixed(2) + ');'); }, { passive: true });
