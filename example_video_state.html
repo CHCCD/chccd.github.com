@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>影片播放按鈕範例：:playing、:muted 只用 CSS 切換狀態｜文網</title>
+<meta name="description" content="用 CSS 的 :playing、:paused、:muted 依影片狀態換按鈕文字和畫面，不必再用 JavaScript 記錄狀態。舊瀏覽器自動改用內建控制列，附七個狀態的說明和原始碼。">
+<link rel="canonical" href="https://chccd.github.io/example_video_state.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="影片播放按鈕範例：:playing、:muted 只用 CSS 切換狀態｜文網">
+<meta property="og:description" content="用 CSS 的 :playing、:paused、:muted 依影片狀態換按鈕文字和畫面，不必再用 JavaScript 記錄狀態。舊瀏覽器自動改用內建控制列，附七個狀態的說明和原始碼。">
+<meta property="og:url" content="https://chccd.github.io/example_video_state.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "影片播放、暫停、靜音，用 CSS 換樣式", "description": "用 CSS 的 :playing、:paused、:muted 依影片狀態換按鈕文字和畫面，不必再用 JavaScript 記錄狀態。舊瀏覽器自動改用內建控制列，附七個狀態的說明和原始碼。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2026-12-30", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_video_state.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "影片按鈕自己換狀態", "item": "https://chccd.github.io/example_video_state.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / 影片狀態</nav>
+<h1 class="phrase">影片播放、暫停、靜音，<wbr>用 CSS 換樣式</h1>
+<p>按播放、按靜音，看按鈕和畫面怎麼變。這些變化都不是 JavaScript 做的。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="影片按鈕自己換狀態示範" class="tall" style="--mh:300px" height="560" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+.bar { display: none; } /* 舊瀏覽器看到的是內建控制列 */
+
+@supports selector(:playing) {
+  .bar { display: flex; gap: 8px; }
+  .wait { display: none; }
+
+  /* 播放中：把「播放」藏起來 */
+  .player:has(video:playing) .to-play { display: none; }
+  .player:has(video:paused) .to-pause { display: none; }
+
+  /* 靜音中：把「靜音」藏起來 */
+  .player:has(video:muted) .to-mute { display: none; }
+  .player:has(video:not(:muted)) .to-sound { display: none; }
+
+  /* 暫停時畫面變暗，靜音時加上框線 */
+  video:paused { filter: brightness(.55); }
+  video:muted { outline: 6px solid #b8351b; }
+
+  /* 網路太慢，等資料的時候 */
+  .player:has(video:buffering) .wait { display: inline; }
+}
+&lt;/style&gt;&lt;style&gt;body{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;background:#dfe9e4}.player{width:min(720px,100%)}video{display:block;width:100%;height:auto;background:#0b1512;outline-offset:-6px;transition:filter .2s}@media(prefers-reduced-motion:reduce){video{transition:none}}.bar{align-items:center;padding:12px 0 0}.bar button{min-width:112px;min-height:48px;padding:0 20px;border:0;color:#fff;background:#007a4f;font:inherit;font-weight:900;cursor:pointer}.bar .mute{background:#101010}.wait{font-weight:700}.sup1{margin:12px 0 0;font-weight:700}@media(max-width:560px){body{padding:12px}.bar button{min-width:0;flex:1}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;player&quot;&gt;&lt;video poster=&quot;images/tiles-cover.jpg&quot; width=&quot;640&quot; height=&quot;360&quot; controls playsinline preload=&quot;metadata&quot; aria-label=&quot;彩色方塊跟著音樂跳動的動畫，12 秒&quot;&gt;&lt;source src=&quot;demo/tiles.mp4&quot; type=&quot;video/mp4&quot;&gt;&lt;source src=&quot;demo/tiles.webm&quot; type=&quot;video/webm&quot;&gt;&lt;/video&gt;&lt;div class=&quot;bar&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;play&quot;&gt;&lt;span class=&quot;to-play&quot;&gt;播放&lt;/span&gt;&lt;span class=&quot;to-pause&quot;&gt;暫停&lt;/span&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;mute&quot;&gt;&lt;span class=&quot;to-mute&quot;&gt;靜音&lt;/span&gt;&lt;span class=&quot;to-sound&quot;&gt;開聲音&lt;/span&gt;&lt;/button&gt;&lt;span class=&quot;wait&quot;&gt;載入中…&lt;/span&gt;&lt;/div&gt;&lt;p class=&quot;sup1&quot;&gt;&lt;/p&gt;&lt;/div&gt;&lt;script&gt;
+const player = document.querySelector(&#x27;.player&#x27;);
+const video = player.querySelector(&#x27;video&#x27;);
+
+// 支援的瀏覽器才換成自己的按鈕
+if (CSS.supports(&#x27;selector(:playing)&#x27;)) video.controls = false;
+
+player.querySelector(&#x27;.play&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+  if (video.paused) video.play();
+  else video.pause();
+});
+
+player.querySelector(&#x27;.mute&#x27;).addEventListener(&#x27;click&#x27;, () =&gt; {
+  video.muted = !video.muted;
+});
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});document.querySelector(&#x27;.sup1&#x27;).textContent=CSS.supports(&#x27;selector(:playing)&#x27;)?&#x27;你的瀏覽器支援。&#x27;:&#x27;你的瀏覽器還不支援，所以顯示內建的控制列。&#x27;;&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;div class="player"&gt;
+  &lt;video src="intro.mp4" poster="cover.jpg" width="640" height="360"
+         controls playsinline preload="metadata"&gt;&lt;/video&gt;
+
+  &lt;div class="bar"&gt;
+    &lt;button type="button" class="play"&gt;
+      &lt;span class="to-play"&gt;播放&lt;/span&gt;
+      &lt;span class="to-pause"&gt;暫停&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button type="button" class="mute"&gt;
+      &lt;span class="to-mute"&gt;靜音&lt;/span&gt;
+      &lt;span class="to-sound"&gt;開聲音&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;span class="wait"&gt;載入中…&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>.bar { display: none; } /* 舊瀏覽器看到的是內建控制列 */
+
+@supports selector(:playing) {
+  .bar { display: flex; gap: 8px; }
+  .wait { display: none; }
+
+  /* 播放中：把「播放」藏起來 */
+  .player:has(video:playing) .to-play { display: none; }
+  .player:has(video:paused) .to-pause { display: none; }
+
+  /* 靜音中：把「靜音」藏起來 */
+  .player:has(video:muted) .to-mute { display: none; }
+  .player:has(video:not(:muted)) .to-sound { display: none; }
+
+  /* 暫停時畫面變暗，靜音時加上框線 */
+  video:paused { filter: brightness(.55); }
+  video:muted { outline: 6px solid #b8351b; }
+
+  /* 網路太慢，等資料的時候 */
+  .player:has(video:buffering) .wait { display: inline; }
+}</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>const player = document.querySelector('.player');
+const video = player.querySelector('video');
+
+// 支援的瀏覽器才換成自己的按鈕
+if (CSS.supports('selector(:playing)')) video.controls = false;
+
+player.querySelector('.play').addEventListener('click', () =&gt; {
+  if (video.paused) video.play();
+  else video.pause();
+});
+
+player.querySelector('.mute').addEventListener('click', () =&gt; {
+  video.muted = !video.muted;
+});</code></pre>
+<p class="note">示範用的影片和配樂是我們自己做的，點下去才會播放聲音。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>狀態只有一個來源</h3><p>以前按下播放，要用 JavaScript 換一次樣式。使用者改用鍵盤或耳機按暫停，按鈕就可能顯示錯。現在直接問影片本身，不會對不上。</p><code>video:playing</code></div>
+<div><h3>讓外層知道影片狀態</h3><p>按鈕不在影片標籤裡面，所以用 :has() 問外層：「你裡面有沒有正在播放的影片？」有的話才換按鈕文字。</p><code>.player:has(video:playing)</code></div>
+<div><h3>舊瀏覽器有退路</h3><p>HTML 先寫好內建控制列。瀏覽器支援新寫法，才拿掉它、顯示自己的按鈕。不支援的人照樣能播放。</p><code>@supports selector(:playing)</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">使用建議</h2>
+<div class="prose">
+<h3 id="seven">七個狀態</h3>
+<div class="tw"><table>
+<thead><tr><th>寫法</th><th>什麼時候成立</th><th>可以拿來做什麼</th></tr></thead>
+<tbody>
+<tr><td>:playing</td><td>沒有暫停</td><td>換成暫停按鈕</td></tr>
+<tr><td>:paused</td><td>暫停、還沒播、播完了</td><td>畫面變暗，顯示標題</td></tr>
+<tr><td>:muted</td><td>靜音</td><td>提醒「點一下開聲音」</td></tr>
+<tr><td>:buffering</td><td>正在等資料</td><td>顯示載入中</td></tr>
+<tr><td>:stalled</td><td>等了一陣子，資料還是沒來</td><td>提醒檢查網路</td></tr>
+<tr><td>:seeking</td><td>正在跳到別的時間點</td><td>暫時隱藏字卡</td></tr>
+<tr><td>:volume-locked</td><td>音量由手機控制，網頁不能改</td><td>藏起沒有作用的音量滑桿</td></tr>
+</tbody>
+</table></div>
+<p>聲音檔 &lt;audio&gt; 也能用同樣的寫法。</p>
+<h3 id="trap">等資料的時候，也算播放中</h3>
+<p>網路太慢、畫面停住的時候，:playing 還是成立，因為使用者沒有按暫停。只想在畫面真的有動的時候套用樣式，要多排除兩個狀態：</p>
+<pre class="code"><code>video:playing:not(:buffering, :stalled) {
+  outline: 6px solid #007a4f;
+}</code></pre>
+<h3 id="js">還是需要一點 JavaScript</h3>
+<p>CSS 只能改變樣子，不能讓影片開始播放。按下按鈕要做什麼，仍然由 JavaScript 負責。省掉的是監聽播放、暫停、靜音，再逐一換樣式的程式。</p>
+<h3 id="youtube">YouTube 影片不能用</h3>
+<p>嵌入的 YouTube 在另一個網站的框裡面，你的 CSS 讀不到它的狀態。這個寫法只適合放在自己主機上的影片。YouTube 可以看<a href="example_youtube_facade.html">點了才載入</a>。</p>
+<h3 id="old">現在就能用嗎</h3>
+<p>Safari 從 2022 年就支援，Chrome 和 Edge 到 2026 年 11 月才跟上，還有很多人沒更新。所以一定要保留內建控制列當退路，像這個範例的寫法。</p>
+<p>新寫法要放在 @supports 裡面，不要和舊的寫在同一條。瀏覽器只要看不懂其中一個選擇器，整條都會略過。</p>
+<h3 id="auto">會自動播放的背景影片</h3>
+<ul>
+<li>一定要加 muted，否則瀏覽器會擋下來。</li>
+<li>超過 5 秒的動態畫面，要提供暫停按鈕。這是無障礙規範的要求。</li>
+<li>使用者設定了減少動態效果，就不要自動播放，做法在<a href="example_reduced_motion.html">減少動態效果</a>。</li>
+</ul>
+<h3 id="caption">有人說話，就要有字幕</h3>
+<p>很多人看影片不開聲音。用 &lt;track&gt; 加上字幕檔，比把字直接壓在畫面上好，字幕可以放大，搜尋引擎也讀得到。</p>
+<pre class="code"><code>&lt;video src="intro.mp4" controls&gt;
+  &lt;track kind="captions" src="intro.vtt"
+         srclang="zh-Hant" label="繁體中文" default&gt;
+&lt;/video&gt;</code></pre>
+<h3 id="source">參考資料</h3>
+<ul>
+<li><a href="https://web.dev/blog/web-platform-11-2026" target="_blank" rel="noopener noreferrer nofollow">web.dev：11 月的網頁新功能</a></li>
+<li><a href="https://developer.mozilla.org/docs/Web/CSS/Reference/Selectors/:playing" target="_blank" rel="noopener noreferrer nofollow">MDN：:playing 說明</a></li>
+<li><a href="https://chromestatus.com/release-notes/158" target="_blank" rel="noopener noreferrer nofollow">Chrome 158 更新說明</a></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>158+</b></li><li>Edge<b>158+</b></li><li>Safari<b>15.4+</b></li><li>Firefox<b>150+</b></li></ul>
+<p>七個狀態的支援版本都相同。更舊的瀏覽器會顯示內建控制列，影片照樣能播放。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_news_ticker.html" style="grid-column:span 3">可以暫停的公告跑馬燈</a>
+<a class="tile s" href="example_pagination.html" style="grid-column:span 2">會自動縮短的分頁</a>
+<a class="tile r" href="example_photo_lightbox.html" style="grid-column:span 1">點照片放大看</a>
+<a class="tile n" href="example_taiwan_phone.html" style="grid-column:2 / span 2">台灣電話格式檢查</a>
+<a class="tile gd" href="example_product_filter.html" style="grid-column:span 3">商品篩選，記在網址裡</a>
+<a class="tile r" href="example_form_draft.html" style="grid-column:span 2">表單打到一半不會不見</a>
+<a class="tile s" href="example_roc_date.html" style="grid-column:span 2">民國年和西元年互換</a>
+<a class="tile g full" href="example_money_chinese.html" style="grid-column:span 2">金額轉大寫國字</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 點擊計算示範</title>
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#fff;color:#101010;font:500 16px/1.7 Archivo,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+:focus-visible{outline:3px solid #007a4f;outline-offset:3px}
+h2{margin:0 0 12px;font-size:19px;line-height:1.5}p{margin:0 0 12px}
+label.f{display:block;font-weight:700}
+.in{display:block;width:100%;max-width:340px;height:48px;margin-top:6px;padding:0 14px;border:1px solid #101010;border-radius:0;background:#fff;color:#101010;font:inherit;font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:16px 24px;margin:0 0 20px}.row label{flex:1 1 220px}.row .in{max-width:none}
+.res{padding:20px;color:#fff;background:#007a4f}.res.w{background:#7a5200}.res.b{background:#a02c12}.res.n{color:#101010;background:#e3ece8}
+.res b.big{display:block;margin-bottom:6px;font-size:24px;line-height:1.4}.res p:last-child{margin:0}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:0 0 20px}.g .in{max-width:none}.g p{grid-column:1/-1;margin:6px 0 -6px;font-weight:900}.k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}.k div{font-size:15px;line-height:1.5}.k b{display:block;font-size:30px;line-height:1.3}@media(max-width:480px){.k{grid-template-columns:1fr;gap:6px}.k div{display:flex;justify-content:space-between;align-items:baseline}.k b{order:2;font-size:24px}}
+</style>
+</head>
+<body>
+<div class="g"><p>「搜尋結果」報表</p><label class="f">總點擊次數<input class="in" id="c" inputmode="numeric" value="1200" maxlength="12"></label><label class="f">曝光總數<input class="in" id="i" inputmode="numeric" value="40000" maxlength="12"></label>
+<p>「生成式 AI」報表</p><label class="f">總點擊次數<input class="in" id="ac" inputmode="numeric" value="60" maxlength="12"></label><label class="f">曝光總數<input class="in" id="ai" inputmode="numeric" value="3000" maxlength="12"></label></div>
+<div class="res" id="r" role="status"></div>
+<script>
+const $=i=>document.getElementById(i),P=x=>(x*100).toFixed(1)+'%';
+const num=i=>{const s=$(i).value.normalize('NFKC').replace(/[,\s]/g,'');return /^\d+$/.test(s)?+s:NaN};
+function el(t,s,c){const e=document.createElement(t);if(s!==undefined)e.textContent=s;if(c)e.className=c;return e}
+function msg(t,p){$('r').className='res n';$('r').replaceChildren(el('b',t,'big'),el('p',p))}
+function run(){
+  const [c,i,ac,ai]=['c','i','ac','ai'].map(num);
+  if([c,i,ac,ai].some(Number.isNaN))return msg('請填入四個數字','從兩張報表抄同一段日期的數字。');
+  if(!i||!c)return msg('還沒有資料','搜尋結果報表的點擊和曝光要大於 0。');
+  if(c>i||ac>ai)return msg('請再檢查一次','點擊次數不會比曝光總數多。');
+  if(ac>c||ai>i)return msg('請再檢查一次','AI 的數字已經包含在搜尋結果報表裡，不會比較多。確認兩邊的日期相同。');
+  if(!ai)return msg('AI 曝光是 0','這段期間，網站沒有出現在 AI 摘要和 AI 模式裡。');
+  $('r').className='res';const k=el('div',undefined,'k');
+  [['AI 占全部點擊',ac/c],['AI 點閱率',ac/ai],['全部點閱率',c/i]].forEach(([n,v])=>{const d=el('div');d.append(el('b',P(v)),n);k.append(d)});
+  const few=ac<30?'AI 點擊還不到 30 次，數字容易跳動，把日期拉長再看。':ac/ai<c/i?'AI 的點閱率比較低很常見，因為答案已經寫在搜尋頁上。':'AI 的點閱率比整體高，看看是哪些網頁做到的。';
+  $('r').replaceChildren(k,el('p',few));
+}
+document.querySelectorAll('input').forEach(x=>x.oninput=run);run();
+</script>
+</body>
+</html>
