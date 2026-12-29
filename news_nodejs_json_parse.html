@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node.js 26 重大漏洞 CVE-2026-143945：哪些網站要馬上更新｜文網</title>
+<meta name="description" content="Node.js 26.15.0 以前的 26 版，收到特製的 JSON 就可能當機，甚至被執行程式。說明哪些網站受影響、怎麼查版本，以及更新到 26.15.1 後要重新啟動的地方。">
+<link rel="canonical" href="https://chccd.github.io/news_nodejs_json_parse.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Node.js 26 重大漏洞 CVE-2026-143945：哪些網站要馬上更新｜文網">
+<meta property="og:description" content="Node.js 26.15.0 以前的 26 版，收到特製的 JSON 就可能當機，甚至被執行程式。說明哪些網站受影響、怎麼查版本，以及更新到 26.15.1 後要重新啟動的地方。">
+<meta property="og:url" content="https://chccd.github.io/news_nodejs_json_parse.html">
+<meta property="og:image" content="https://chccd.github.io/images/n06.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Node.js 26 有重大漏洞，哪些網站要馬上更新", "description": "Node.js 26.15.0 以前的 26 版，收到特製的 JSON 就可能當機，甚至被執行程式。說明哪些網站受影響、怎麼查版本，以及更新到 26.15.1 後要重新啟動的地方。", "image": "https://chccd.github.io/images/n06.jpg", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/news_nodejs_json_parse.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "最新訊息", "item": "https://chccd.github.io/news.html"}, {"@type": "ListItem", "position": 3, "name": "Node.js 26 有重大漏洞，哪些網站要馬上更新", "item": "https://chccd.github.io/news_nodejs_json_parse.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="news.html">最新訊息</a> / 資安</nav>
+<h1 class="phrase">Node.js 26 有重大漏洞，哪些網站要馬上更新</h1>
+</div>
+</div>
+
+<main id="main">
+<article class="art sec">
+<aside class="side"><dl><dt>整理</dt><dd>文網</dd><dt>日期</dt><dd><time datetime="2026-12-29">2026-12-29</time></dd></dl><nav class="toc" aria-label="本頁目錄"><strong>本頁目錄</strong><a href="#who">你的網站要不要處理</a><a href="#check">怎麼查版本</a><a href="#trap">容易漏掉的地方</a><a href="#risk">現在有人在攻擊嗎</a><a href="#source">參考資料</a></nav></aside>
+<div class="prose">
+<p>Node.js 在 2026 年 12 月 17 日公布一個重大漏洞，編號 CVE-2026-143945。攻擊者不用登入，只要把特製的 JSON 傳給網站，就能讓伺服器當機。在特定條件下，還能在伺服器上執行程式。</p>
+<p>唯一的解法是更新到 <strong>26.15.1</strong> 以上。Node.js 22 和 24 沒有這個漏洞。</p>
+
+<h2 id="who">你的網站要不要處理</h2>
+<div class="tw"><table>
+<thead><tr><th>網站類型</th><th>要做什麼</th></tr></thead>
+<tbody>
+<tr><td>WordPress、XOOPS 等 PHP 網站</td><td>網站本身不是用 Node.js 執行，不受影響。同一台主機如果另外跑了 Node.js 程式，還是要查</td></tr>
+<tr><td>GitHub Pages 這類純靜態網站</td><td>訪客不會碰到你的 Node.js，不受影響</td></tr>
+<tr><td>自己架的 Next.js、Express、NestJS</td><td>馬上查版本</td></tr>
+<tr><td>LINE 機器人、金流通知、表單 API</td><td>這些程式專門接收 JSON，用 Node.js 寫的都要查</td></tr>
+<tr><td>放在雲端平台的 Node.js 程式</td><td>到後台看設定的版本，再查平台的公告</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="check">怎麼查版本</h2>
+<p>在主機上執行：</p>
+<pre><code>node --version</code></pre>
+<p>用 Docker 的話，查容器裡面的版本，不是主機的版本：</p>
+<pre><code>docker exec 容器名稱 node --version</code></pre>
+<div class="tw"><table>
+<thead><tr><th>看到的版本</th><th>該怎麼做</th></tr></thead>
+<tbody>
+<tr><td>v26.0.0 到 v26.15.0</td><td>有漏洞，更新到 26.15.1 以上</td></tr>
+<tr><td>v26.15.1 以上</td><td>已經修好</td></tr>
+<tr><td>v24、v22</td><td>沒有這個漏洞。但 12 月 9 日另有一批安全更新，至少要到 24.24.0 或 22.24.0</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="trap">容易漏掉的地方</h2>
+<ul>
+<li><strong>12 月 9 日更新過，不代表沒事。</strong>那次發布的 26.15.0 修了 17 個其他漏洞，沒有修到這一個。</li>
+<li><strong>更新完要重新啟動。</strong>已經在執行的程式，用的還是舊版。每一個 Node.js 程式都要重開。</li>
+<li><strong>Docker 映像檔要重新建立。</strong>只更新主機，容器裡面還是舊版。</li>
+<li><strong>用 try/catch 接住錯誤沒有用。</strong>錯誤被接住的時候，記憶體已經壞了。Express 這類框架內建的 JSON 解析也一樣。</li>
+<li><strong>前面有 nginx 也要更新。</strong>測試中，nginx 擋下了已知的那種入侵方法，但擋不住當機。</li>
+</ul>
+<p>可以在程式啟動時印出版本，重開之後看一眼紀錄，就知道跑的是不是新版：</p>
+<pre><code>console.log('Node.js', process.version);</code></pre>
+
+<h2 id="risk">現在有人在攻擊嗎</h2>
+<p>微軟在 12 月 22 日的文章中說，還沒有看到實際的攻擊。不過讓網站當機的示範程式已經公開，資安公司 ReversingLabs 也在 12 月 20 日發現了針對這個漏洞的攻擊程式。建議不要等。</p>
+<p>如果今天真的沒辦法更新，微軟建議先限制誰能連進來，並暫時關掉不必要、又會接收外部 JSON 的功能。這只是爭取時間，不能代替更新。</p>
+
+<h2 id="source">參考資料</h2>
+<ul>
+<li><a href="https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability" target="_blank" rel="noopener noreferrer nofollow">Node.js 官方公告</a></li>
+<li><a href="https://www.microsoft.com/en-us/security/blog/2026/12/22/defending-against-critical-json-parse-vulnerability-node-js/" target="_blank" rel="noopener noreferrer nofollow">微軟：防範 Node.js 的 JSON.parse 漏洞</a></li>
+<li><a href="https://hackread.com/node-js-rce-exploit-found-after-flaw-disclosure/" target="_blank" rel="noopener noreferrer nofollow">Hackread：ReversingLabs 發現攻擊程式</a></li>
+<li><a href="https://patchstack.com/articles/nodejs-december-2026-security-release/" target="_blank" rel="noopener noreferrer nofollow">Patchstack：12 月 9 日的 17 個漏洞</a></li>
+</ul>
+</div>
+</article>
+<section class="sec" style="padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">接著看</h2>
+<div class="tiles">
+<a class="tile g" href="news_safari_27_3.html" style="grid-column:span 3">Safari 27.3 要檢查什麼</a>
+<a class="tile s" href="example_form_validation.html" style="grid-column:span 2">邊打邊檢查的表單</a>
+<a class="tile r" href="example_tax_id_check.html" style="grid-column:span 1">統一編號檢查</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Wrapped 2026：Chrome 今年 33 個新功能，先學這五個（附示範）｜文網</title>
+<meta name="description" content="Chrome 團隊公布 2026 年的 33 個 CSS 和網頁介面新功能。挑出五個最實用的，附可以操作的示範、原始碼和各瀏覽器支援版本，並說明哪些現在就能放心用。">
+<link rel="canonical" href="https://chccd.github.io/news_css_2026.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="CSS Wrapped 2026：Chrome 今年 33 個新功能，先學這五個（附示範）｜文網">
+<meta property="og:description" content="Chrome 團隊公布 2026 年的 33 個 CSS 和網頁介面新功能。挑出五個最實用的，附可以操作的示範、原始碼和各瀏覽器支援版本，並說明哪些現在就能放心用。">
+<meta property="og:url" content="https://chccd.github.io/news_css_2026.html">
+<meta property="og:image" content="https://chccd.github.io/images/n03.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Chrome 今年的 CSS 新功能，先學這五個", "description": "Chrome 團隊公布 2026 年的 33 個 CSS 和網頁介面新功能。挑出五個最實用的，附可以操作的示範、原始碼和各瀏覽器支援版本，並說明哪些現在就能放心用。", "image": "https://chccd.github.io/images/n03.jpg", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/news_css_2026.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "最新訊息", "item": "https://chccd.github.io/news.html"}, {"@type": "ListItem", "position": 3, "name": "Chrome 今年的 CSS 新功能，先學這五個", "item": "https://chccd.github.io/news_css_2026.html"}]}</script>
+<style>.d26{display:block;width:100%;height:1150px;border:1px solid #101010}@media(max-width:560px){.d26{height:1350px}}@media(max-width:360px){.d26{height:1440px}}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="news.html">最新訊息</a> / CSS</nav>
+<h1 class="phrase">Chrome 今年的 CSS 新功能，先學這五個</h1>
+</div>
+</div>
+
+<main id="main">
+<article class="art sec">
+<aside class="side"><dl><dt>整理</dt><dd>文網</dd><dt>日期</dt><dd><time datetime="2026-12-29">2026-12-29</time></dd></dl><nav class="toc" aria-label="本頁目錄"><strong>本頁目錄</strong><a href="#support">瀏覽器支援</a><a href="#contrast">文字自動選黑或白</a><a href="#random">每個元素的值都不一樣</a><a href="#fit">標題自動填滿一整行</a><a href="#gap">格子中間直接畫線</a><a href="#balance">標籤換行時，每行差不多長</a><a href="#when">新功能什麼時候可以用</a><a href="#source">參考資料</a></nav></aside>
+<div class="prose">
+<p>Chrome 團隊每年 12 月會整理當年的網頁新功能。2026 年的 CSS Wrapped 在 12 月 8 日公布，一共列了 33 個。數量很多，我們挑了五個中文網站也用得上的，做成示範。</p>
+<p>前兩個現在四大瀏覽器的最新版都支援。後三個目前只有 Chrome 和 Edge，其他瀏覽器會看到一般的樣子，不會壞掉。</p>
+<iframe class="d26" title="五個 CSS 新功能示範" src="demo/css-2026.html"></iframe>
+
+<h2 id="support">瀏覽器支援</h2>
+<div class="tw"><table>
+<thead><tr><th>功能</th><th>Chrome、Edge</th><th>Safari</th><th>Firefox</th></tr></thead>
+<tbody>
+<tr><td><code>contrast-color()</code></td><td>147+</td><td>26+</td><td>146+</td></tr>
+<tr><td><code>random()</code></td><td>156+</td><td>26.2+</td><td>161+</td></tr>
+<tr><td><code>text-fit</code></td><td>150+</td><td>不支援</td><td>不支援</td></tr>
+<tr><td><code>row-rule</code></td><td>149+</td><td>不支援</td><td>不支援</td></tr>
+<tr><td><code>flex-wrap: balance</code></td><td>150+</td><td>不支援</td><td>不支援</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="contrast">文字自動選黑或白</h2>
+<p>讓客戶自己選按鈕顏色，最怕選了黃色配白字，誰都看不清楚。這個函式會依底色回傳黑色或白色。</p>
+<pre><code>.button {
+  background: var(--brand);
+  color: #fff;                        /* 舊瀏覽器用這行 */
+  color: contrast-color(var(--brand));
+}</code></pre>
+<p>它只會給黑或白，沒辦法指定深綠或米色。想要品牌色的文字，還是要自己挑。</p>
+
+<h2 id="random">每個元素的值都不一樣</h2>
+<p>便條紙、照片牆、飄雪，以前要用 JavaScript 產生亂數。現在一行 CSS 就好。</p>
+<pre><code>.note {
+  rotate: random(-7deg, 7deg);
+}</code></pre>
+<p>只用在裝飾。每次重新整理的結果都不同，不要用它決定內容的順序或大小。</p>
+
+<h2 id="fit">標題自動填滿一整行</h2>
+<p>活動標題有長有短，想要剛好撐滿版面，以前得靠程式反覆計算字級。</p>
+<pre><code>.banner-title {
+  font-size: 30px;      /* 不支援時的大小 */
+  white-space: nowrap;
+  text-fit: grow;
+}</code></pre>
+<p>適合字數不多的活動標題。只有兩三個字時會放得非常大，可以限制容器的寬度。一般的標題，用<a href="example_fluid_type.html">字級隨螢幕縮放</a>就夠了。</p>
+
+<h2 id="gap">格子中間直接畫線</h2>
+<p>以前要在格子之間加線，得幫每一格寫框線，再想辦法拿掉最外圈的。現在線直接畫在間距裡，外圈不會出現。</p>
+<pre><code>.week {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  column-rule: 1px solid #007a4f;
+  row-rule: 1px solid #007a4f;
+}</code></pre>
+<p>不支援的瀏覽器只是沒有線，間距還在。如果少了線就看不懂，先不要用。</p>
+
+<h2 id="balance">標籤換行時，每行差不多長</h2>
+<p>一排標籤放不下時，常常最後一行只剩一個。這個設定會把它們平均分配。</p>
+<pre><code>.tags {
+  display: flex;
+  flex-wrap: wrap;      /* 不支援時照舊 */
+  flex-wrap: balance;
+  gap: 10px;
+}</code></pre>
+<p>兩行都要寫，順序不能對調。不認得 <code>balance</code> 的瀏覽器會略過它，使用上一行。</p>
+
+<h2 id="when">新功能什麼時候可以用</h2>
+<p>問自己一個問題：看不到這個效果，網站還能正常使用嗎？可以的話，現在就能加上去。不行的話，等四個瀏覽器都支援，再多等一段時間，讓還沒更新的人跟上。</p>
+<p>怎麼查支援版本，可以看 <a href="mdn.html">MDN Web Docs 介紹</a>。</p>
+
+<h2 id="source">參考資料</h2>
+<ul>
+<li><a href="https://chrome.dev/css-wrapped-2026/" target="_blank" rel="noopener noreferrer nofollow">Chrome：CSS Wrapped 2026</a></li>
+<li><a href="https://developer.chrome.com/blog/css-wrapped-2026-case-study" target="_blank" rel="noopener noreferrer nofollow">Chrome：CSS Wrapped 2026 製作過程</a></li>
+<li><a href="https://github.com/mdn/browser-compat-data" target="_blank" rel="noopener noreferrer nofollow">MDN：瀏覽器支援資料（版本 8.1.14）</a></li>
+</ul>
+</div>
+</article>
+<section class="sec" style="padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">接著看</h2>
+<div class="tiles">
+<a class="tile g" href="news_google_core_update_2026_12.html" style="grid-column:span 3">Google 核心更新怎麼看</a>
+<a class="tile s" href="example_heading_break.html" style="grid-column:span 2">中文標題斷行</a>
+<a class="tile r" href="example_auto_grid.html" style="grid-column:span 1">自動排列卡片</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+</body>
+</html>

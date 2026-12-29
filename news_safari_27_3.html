@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safari 27.3 會把亮色網站變深色：網站要檢查的三件事｜文網</title>
+<meta name="description" content="Safari 27.3 新增自動深色模式，會把沒有深色設計的網站變暗。教你怎麼關閉或自訂，並檢查預先載入造成的空白頁，以及 closedby 等可以少寫 JavaScript 的新功能。">
+<link rel="canonical" href="https://chccd.github.io/news_safari_27_3.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Safari 27.3 會把亮色網站變深色：網站要檢查的三件事｜文網">
+<meta property="og:description" content="Safari 27.3 新增自動深色模式，會把沒有深色設計的網站變暗。教你怎麼關閉或自訂，並檢查預先載入造成的空白頁，以及 closedby 等可以少寫 JavaScript 的新功能。">
+<meta property="og:url" content="https://chccd.github.io/news_safari_27_3.html">
+<meta property="og:image" content="https://chccd.github.io/images/n04.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Safari 27.3 更新後，網站要檢查的三件事", "description": "Safari 27.3 新增自動深色模式，會把沒有深色設計的網站變暗。教你怎麼關閉或自訂，並檢查預先載入造成的空白頁，以及 closedby 等可以少寫 JavaScript 的新功能。", "image": "https://chccd.github.io/images/n04.jpg", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/news_safari_27_3.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "最新訊息", "item": "https://chccd.github.io/news.html"}, {"@type": "ListItem", "position": 3, "name": "Safari 27.3 更新後，網站要檢查的三件事", "item": "https://chccd.github.io/news_safari_27_3.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="news.html">最新訊息</a> / 瀏覽器</nav>
+<h1 class="phrase">Safari 27.3 更新後，網站要檢查的三件事</h1>
+</div>
+</div>
+
+<main id="main">
+<article class="art sec">
+<aside class="side"><dl><dt>整理</dt><dd>文網</dd><dt>日期</dt><dd><time datetime="2026-12-29">2026-12-29</time></dd></dl><nav class="toc" aria-label="本頁目錄"><strong>本頁目錄</strong><a href="#dark">一、自動深色模式會改掉你的顏色</a><a href="#prefetch">二、預先載入可能讓頁面空白</a><a href="#new">三、可以少寫一些 JavaScript</a><a href="#source">參考資料</a></nav></aside>
+<div class="prose">
+<p>蘋果在 2026 年 12 月 14 日推出 Safari 27.3，iPhone、iPad 和 Mac 都有。對網站影響最大的有兩件：訪客可以把亮色網站變成深色，以及一個可能讓頁面空白的問題。</p>
+
+<h2 id="dark">一、自動深色模式會改掉你的顏色</h2>
+<p>這個功能叫 Adaptive Dark Mode，預設是關閉的。訪客的手機設成深色外觀，又自己打開這個功能之後，Safari 才會把沒有深色設計的網站變暗。</p>
+<div class="tw"><table>
+<thead><tr><th>網頁上的東西</th><th>會怎麼變</th></tr></thead>
+<tbody>
+<tr><td>淺色背景、深色文字</td><td>背景變深，文字變淺，色相大致保留</td></tr>
+<tr><td>SVG 圖示和標誌</td><td>需要時會換顏色</td></tr>
+<tr><td>簡單的黑白標誌圖檔</td><td>會反轉顏色</td></tr>
+<tr><td>一般照片</td><td>大多不變</td></tr>
+<tr><td>本來就是深色的網頁</td><td>不變</td></tr>
+</tbody>
+</table></div>
+<p>網站用 JavaScript 偵測不到這個功能，問顏色也只會得到原本的值。所以只能事先決定，在網頁裡寫清楚。三種做法選一種：</p>
+<h3>什麼都不加</h3>
+<p>讓 Safari 自己換色。適合以文字為主的網站。記得用 iPhone 實際看一次，最容易出問題的是有白色底的標誌圖檔，改用透明背景或 SVG 會好很多。</p>
+<h3>不要變色</h3>
+<p>品牌顏色不能改，或是網頁上有色票要準確，可以關掉。放在網頁的 <code>head</code> 裡：</p>
+<pre><code>&lt;meta name="color-scheme" content="light only"&gt;</code></pre>
+<p>只想保護某一塊，用 CSS 寫在那一塊上：</p>
+<pre><code>.brand-card {
+  color-scheme: light only;
+}</code></pre>
+<h3>自己做深色版</h3>
+<p>效果最好，也最花時間。網站做好深色樣式之後，再這樣宣告：</p>
+<pre><code>:root {
+  color-scheme: light dark;
+}</code></pre>
+<p>還沒做深色樣式的網站，不要先寫這一行。瀏覽器會以為你準備好了，把預設背景變黑，深色的文字就看不見了。做法可以看<a href="example_dark_mode.html">深色模式切換範例</a>。</p>
+
+<h2 id="prefetch">二、預先載入可能讓頁面空白</h2>
+<p>Speculation Rules 是一種加速方法，在訪客點下連結前後，先把下一頁抓回來。Safari 27.3 開始支援，但 Shopify 發現，它在 iPhone 上會造成空白頁，或是點了連結卻卡住。</p>
+<p>Safari 背後的 WebKit 團隊在 12 月 18 日先把這個功能關掉，等問題修好。不過這是開發中的版本，已經裝了 27.3 的手機，要等蘋果推出更新才會改變。12 月 21 日的 iOS 27.3.1 只寫了安全性修正，沒有提到這個問題。到 12 月 29 日為止，我們還沒查到已經修好的正式說明。</p>
+<h3>我的網站有用到嗎</h3>
+<p>打開網頁原始碼，搜尋 <code>speculationrules</code>。<strong>WordPress 6.8 之後預設就會加上</strong>，前提是網址用了自訂的固定網址，而且訪客沒有登入。很多店家可能不知道自己有開。</p>
+<h3>要關掉嗎</h3>
+<p>先用裝了 27.3 的 iPhone，登出網站，連續點十幾個連結。沒有問題可以先不動。如果出現空白頁或卡住，再把下面這行加到子佈景主題的 <code>functions.php</code>：</p>
+<pre><code>add_filter( 'wp_speculation_rules_configuration', '__return_null' );</code></pre>
+<p>改完記得清除快取。關掉之後網站一樣能用，只是換頁少了預先載入的加速。等蘋果修好，再把這行刪掉。</p>
+
+<h2 id="new">三、可以少寫一些 JavaScript</h2>
+<p>這次更新也補上了幾個功能。前兩個現在 Chrome、Edge、Firefox 和 Safari 的最新版都支援了：</p>
+<div class="tw"><table>
+<thead><tr><th>寫法</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td><code>&lt;dialog closedby="any"&gt;</code></td><td>點視窗外面就關掉，不用寫程式</td></tr>
+<tr><td><code>popover="hint"</code></td><td>提示泡泡打開時，不會關掉其他選單</td></tr>
+<tr><td><code>interactive-widget</code></td><td>手機鍵盤跳出來時，決定畫面要不要跟著縮。寫在 viewport 設定裡</td></tr>
+</tbody>
+</table></div>
+<p>還沒更新手機的人仍然很多，所以舊的寫法先留著。實際做法可以看<a href="example_dialog_modal.html">彈出視窗範例</a>和<a href="example_popover_tip.html">提示泡泡範例</a>。</p>
+
+<h2 id="source">參考資料</h2>
+<ul>
+<li><a href="https://webkit.org/blog/18661/webkit-features-for-safari-27-3/" target="_blank" rel="noopener noreferrer nofollow">WebKit：Safari 27.3 的新功能</a></li>
+<li><a href="https://webkit.org/blog/18541/introducing-adaptive-dark-mode/" target="_blank" rel="noopener noreferrer nofollow">WebKit：介紹 Adaptive Dark Mode</a></li>
+<li><a href="https://github.com/WebKit/WebKit/pull/85790" target="_blank" rel="noopener noreferrer nofollow">WebKit：暫時關閉 Speculation Rules 的紀錄</a></li>
+<li><a href="https://core.svn.wordpress.org/trunk/wp-includes/speculative-loading.php" target="_blank" rel="noopener noreferrer nofollow">WordPress：預先載入的原始碼</a></li>
+<li><a href="https://www.macrumors.com/2026/12/21/apple-releases-ios-27-3-1-with-bug-fixes/" target="_blank" rel="noopener noreferrer nofollow">MacRumors：iOS 27.3.1 更新內容</a></li>
+</ul>
+</div>
+</article>
+<section class="sec" style="padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">接著看</h2>
+<div class="tiles">
+<a class="tile g" href="news_css_2026.html" style="grid-column:span 3">今年的五個 CSS 新功能</a>
+<a class="tile s" href="example_dark_mode.html" style="grid-column:span 2">深色模式切換不閃白</a>
+<a class="tile r" href="example_dialog_modal.html" style="grid-column:span 1">不裝套件的彈出視窗</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+</body>
+</html>

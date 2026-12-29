@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 CSS 新功能示範</title>
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#fff;color:#101010;font:500 16px/1.7 Archivo,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+:focus-visible{outline:3px solid #17c489;outline-offset:3px}
+section{padding:0 0 28px}section+section{padding-top:24px;border-top:1px solid #d5dfda}
+.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin:0 0 14px}
+h2{margin:0;font-size:19px;line-height:1.5}
+.ok{padding:3px 10px;font-size:14px;font-weight:700;color:#fff;background:#007a4f}.ok.no{background:#a02c12}
+label{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+input[type=color]{width:64px;height:44px;padding:4px;border:1px solid #101010;background:#fff}
+input[type=range]{flex:1;min-width:0;height:44px;accent-color:#007a4f}
+button.re{min-height:44px;margin-top:14px;padding:0 18px;border:0;color:#fff;background:#101010;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.chip{display:inline-block;padding:14px 26px;font-size:20px;font-weight:700;--c:#007a4f;background:var(--c);color:#fff;color:contrast-color(var(--c))}
+.notes{display:flex;flex-wrap:wrap;gap:16px;padding:14px 6px}
+.notes b{padding:16px 18px;background:#cfe6db;rotate:random(-7deg,7deg)}
+.fit{margin:0;font-weight:900;line-height:1.2;font-size:30px;white-space:nowrap;text-fit:grow}
+.box{overflow:hidden}
+.gd{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;column-rule:1px solid #007a4f;row-rule:1px solid #007a4f}
+.gd span{text-align:center}
+.tags{display:flex;flex-wrap:wrap;flex-wrap:balance;gap:10px;margin:0;padding:0;list-style:none}
+.tags li{padding:6px 14px;background:#0b1512;color:#fff}
+</style>
+</head>
+<body>
+<section>
+<div class="hd"><h2>按鈕換底色，文字自動選黑或白</h2><span class="ok" data-t="color:contrast-color(red)"></span></div>
+<label>選一個底色 <input type="color" id="c" value="#ffd23f"></label>
+<span class="chip" id="chip">立即預約</span>
+</section>
+<section>
+<div class="hd"><h2>每張便條紙歪的角度都不一樣</h2><span class="ok" data-t="rotate:random(1deg,2deg)"></span></div>
+<div class="notes" id="notes"><b>買牛奶</b><b>回客戶信</b><b>換首頁圖</b><b>繳電話費</b></div>
+<button class="re" type="button" id="re">重新排一次</button>
+</section>
+<section>
+<div class="hd"><h2>標題自動填滿一整行</h2><span class="ok" data-t="text-fit:grow"></span></div>
+<label>容器寬度 <input type="range" id="w" min="45" max="100" value="100"></label>
+<div class="box" id="box"><p class="fit">週年慶全館八折</p></div>
+</section>
+<section>
+<div class="hd"><h2>格子中間直接畫線</h2><span class="ok" data-t="row-rule:1px solid red"></span></div>
+<div class="gd"><span>週一</span><span>週二</span><span>週三</span><span>週四</span><span>週五</span><span>週六</span></div>
+</section>
+<section style="padding-bottom:0">
+<div class="hd"><h2>標籤換行時，每行差不多長</h2><span class="ok" data-t="flex-wrap:balance"></span></div>
+<ul class="tags"><li>網頁設計</li><li>響應式</li><li>表單</li><li>購物車</li><li>中文字型</li><li>無障礙</li><li>搜尋</li><li>動畫</li><li>版面</li></ul>
+</section>
+<script>
+document.querySelectorAll('[data-t]').forEach(e=>{const y=CSS.supports(e.dataset.t);e.textContent=y?'你的瀏覽器支援':'你的瀏覽器還不支援';e.classList.toggle('no',!y)});
+c.oninput=()=>chip.style.setProperty('--c',c.value);chip.style.setProperty('--c',c.value);
+w.oninput=()=>box.style.width=w.value+'%';
+re.onclick=()=>{const n=notes.cloneNode(true);const s=[...n.children];const d=notes;d.replaceChildren(...s.map(x=>{const b=document.createElement('b');b.textContent=x.textContent;return b}))};
+</script>
+</body>
+</html>
