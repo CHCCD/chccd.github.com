@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>網站無障礙規範 115.11 新版上路：多了哪些要求（附示範）｜文網</title>
+<meta name="description" content="數位發展部新版網站無障礙規範 115.11，從 2026 年 11 月 30 日起用在標章檢測。整理新增的六項要求，附可操作的修正前後對照、程式寫法，以及舊標章還能不能用。">
+<link rel="canonical" href="https://chccd.github.io/news_accessibility_115.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="網站無障礙規範 115.11 新版上路：多了哪些要求（附示範）｜文網">
+<meta property="og:description" content="數位發展部新版網站無障礙規範 115.11，從 2026 年 11 月 30 日起用在標章檢測。整理新增的六項要求，附可操作的修正前後對照、程式寫法，以及舊標章還能不能用。">
+<meta property="og:url" content="https://chccd.github.io/news_accessibility_115.html">
+<meta property="og:image" content="https://chccd.github.io/images/n05.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "無障礙新規範上路，網站多了哪些要求", "description": "數位發展部新版網站無障礙規範 115.11，從 2026 年 11 月 30 日起用在標章檢測。整理新增的六項要求，附可操作的修正前後對照、程式寫法，以及舊標章還能不能用。", "image": "https://chccd.github.io/images/n05.jpg", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/news_accessibility_115.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "最新訊息", "item": "https://chccd.github.io/news.html"}, {"@type": "ListItem", "position": 3, "name": "無障礙新規範上路，網站多了哪些要求", "item": "https://chccd.github.io/news_accessibility_115.html"}]}</script>
+<style>.fr{display:block;width:100%;height:1260px;border:1px solid #101010}@media(max-width:400px){.fr{height:1300px}}@media(max-width:330px){.fr{height:1390px}}@media(max-width:600px){.prose table{min-width:0}.prose td,.prose th{padding-left:8px;padding-right:8px}.prose td code{overflow-wrap:anywhere}}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="news.html">最新訊息</a> / 無障礙</nav>
+<h1 class="phrase">無障礙新規範上路，網站多了哪些要求</h1>
+</div>
+</div>
+
+<main id="main">
+<article class="art sec">
+<aside class="side"><dl><dt>整理</dt><dd>文網</dd><dt>日期</dt><dd><time datetime="2026-12-30">2026-12-30</time></dd></dl><nav class="toc" aria-label="本頁目錄"><strong>本頁目錄</strong><a href="#who">誰一定要做</a><a href="#old">舊標章還能用嗎</a><a href="#new">新增的六項要求</a><a href="#focus">選到的項目不能被蓋住</a><a href="#size">點的地方不能太小</a><a href="#drag">拖曳要有其他方法</a><a href="#login">登入不能只靠記憶</a><a href="#again">不要重複輸入</a><a href="#note">送件前</a><a href="#source">參考資料</a></nav></aside>
+<div class="prose">
+<p>數位發展部的新版「網站無障礙規範（115.11）」，從 2026 年 11 月 30 日起用在無障礙標章的檢測。它參考國際標準 WCAG 2.2，取代 2021 年的舊版。</p>
+<p>新增的要求多數不難，改幾行程式就能做到。先切換看看差別：</p>
+<iframe class="fr" title="無障礙新要求的修正前後對照" src="demo/a11y-115.html"></iframe>
+
+<h2 id="who">誰一定要做</h2>
+<div class="tw"><table>
+<thead><tr><th>網站</th><th>要求</th></tr></thead>
+<tbody>
+<tr><td>政府機關、學校</td><td>法律規定要通過檢測，取得標章</td></tr>
+<tr><td>承接政府或學校網站的公司</td><td>看合約。驗收時通常會要求標章</td></tr>
+<tr><td>一般公司、店家</td><td>這條法律沒有強制，可以自願申請</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="old">舊標章還能用嗎</h2>
+<p>可以。11 月 29 日以前取得的標章，照樣有三年效期。依核發辦法，政府抽測時，也是依照當初取得標章的規範版本來檢查。</p>
+<p>到期後重新申請，就要用新版。明年有標章到期的網站，現在可以先把下面六項改好。</p>
+
+<h2 id="new">新增的六項要求</h2>
+<p>下面是 A 和 AA 等級新增的項目：</p>
+<div class="tw"><table>
+<thead><tr><th>項目</th><th>白話說</th><th>等級</th></tr></thead>
+<tbody>
+<tr><td>求助方式位置一致</td><td>每一頁的電話、客服連結，都放在相同的順序</td><td>A</td></tr>
+<tr><td>不要重複輸入</td><td>同一個流程填過的資料，不要叫人再打一次</td><td>A</td></tr>
+<tr><td>選到的項目不能被蓋住</td><td>用鍵盤移動時，不能躲在固定選單後面</td><td>AA</td></tr>
+<tr><td>拖曳要有其他方法</td><td>能拖曳的，也要能用點的</td><td>AA</td></tr>
+<tr><td>點的地方不能太小</td><td>至少 24×24 像素</td><td>AA</td></tr>
+<tr><td>登入不能只靠記憶</td><td>要能貼上密碼，或用其他方式登入</td><td>AA</td></tr>
+</tbody>
+</table></div>
+<p>AAA 等級另外還有三項，一般網站可以先不管。</p>
+
+<h2 id="focus">選到的項目不能被蓋住</h2>
+<p>網站有固定在上方的選單，或固定在下方的 LINE 按鈕，就要檢查。把固定區塊的高度告訴瀏覽器：</p>
+<pre><code>html {
+  scroll-padding-top: 88px;     /* 上方選單的高度再多一點 */
+  scroll-padding-bottom: 72px;  /* 下方固定列的高度再多一點 */
+}</code></pre>
+<p>測試方法：不要用滑鼠，從網址列開始一直按 Tab，看目前選到的連結是不是都看得到。詳細做法在<a href="example_sticky_header.html">固定選單蓋住標題</a>。</p>
+
+<h2 id="size">點的地方不能太小</h2>
+<p>最常不合格的是輪播下面的小圓點、關閉按鈕和分頁數字。圖示可以維持原本的大小，把可以點的範圍加大：</p>
+<pre><code>.icon-button {
+  min-width: 44px;
+  min-height: 44px;
+}</code></pre>
+<p>規範的最低標準是 24×24，我們建議手機直接做到 44×44，手指比較好按。文章段落裡的連結不受這條限制。按鈕雖然小，但彼此隔得夠開，也可以通過。</p>
+
+<h2 id="drag">拖曳要有其他方法</h2>
+<p>排順序的清單，加上「上移」「下移」按鈕。拖曳滑桿，改用內建的滑桿就能同時支援點選和鍵盤：</p>
+<pre><code>&lt;label&gt;
+  預算
+  &lt;input type="range" min="0" max="100" step="5"&gt;
+&lt;/label&gt;</code></pre>
+<p>輪播除了滑動，也要有上一張、下一張的按鈕，可以看<a href="example_scroll_snap_carousel.html">圖片輪播範例</a>。</p>
+
+<h2 id="login">登入不能只靠記憶</h2>
+<p>不要禁止貼上，並標示欄位的用途，讓密碼管理工具可以自動填：</p>
+<pre><code>&lt;input type="email" autocomplete="username"&gt;
+&lt;input type="password" autocomplete="current-password"&gt;
+&lt;input inputmode="numeric" autocomplete="one-time-code"&gt;</code></pre>
+<p>看歪掉的字、算數學題這類驗證碼，要另外提供別的方法。讓人看得到自己打的密碼也有幫助，可以看<a href="example_password_toggle.html">顯示密碼按鈕</a>。</p>
+
+<h2 id="again">不要重複輸入</h2>
+<p>最常見的是「收件人同訂購人」。給一個勾選框，自動把資料帶過去就可以。同一個流程的第二步，也要保留第一步填過的內容。</p>
+
+<h2 id="note">送件前</h2>
+<p>這篇的六項要求，是依照 W3C 對 WCAG 2.2 的說明整理的。台灣的規範有自己的檢測碼，送件前請以數位發展部公布的全文為準，並用官方的 Freego 工具檢測。工具通過之後，還有人工檢測。</p>
+
+<h2 id="source">參考資料</h2>
+<ul>
+<li><a href="https://accessibility.moda.gov.tw/" target="_blank" rel="noopener noreferrer nofollow">數位發展部：無障礙網路空間服務網</a></li>
+<li><a href="https://law.moda.gov.tw/LawContent.aspx?id=FL071221" target="_blank" rel="noopener noreferrer nofollow">無障礙檢測及認證標章核發辦法</a></li>
+<li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/" target="_blank" rel="noopener noreferrer nofollow">W3C：WCAG 2.2 新增的項目</a></li>
+<li><a href="https://makewebsites.tw/posts/website-accessibility/" target="_blank" rel="noopener noreferrer nofollow">makewebsites：台灣規範換版時間整理</a></li>
+</ul>
+</div>
+</article>
+<section class="sec" style="padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">接著看</h2>
+<div class="tiles">
+<a class="tile g" href="news_ssl_100_days.html" style="grid-column:span 3">SSL 憑證最長 100 天</a>
+<a class="tile s" href="example_reduced_motion.html" style="grid-column:span 2">減少動態效果</a>
+<a class="tile r" href="example_sticky_header.html" style="grid-column:span 1">固定選單不蓋標題</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+</body>
+</html>

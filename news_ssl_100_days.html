@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSL 憑證效期縮短：2027 年 3 月 15 日起最長 100 天，網站要準備什麼｜文網</title>
+<meta name="description" content="2027 年 3 月 15 日起，新發出的 SSL 憑證最長只有 100 天，Let’s Encrypt 在 2 月 10 日先改成 64 天。輸入日期就能算到期日，並說明哪些網站要處理、怎麼改成自動更新。">
+<link rel="canonical" href="https://chccd.github.io/news_ssl_100_days.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="SSL 憑證效期縮短：2027 年 3 月 15 日起最長 100 天，網站要準備什麼｜文網">
+<meta property="og:description" content="2027 年 3 月 15 日起，新發出的 SSL 憑證最長只有 100 天，Let’s Encrypt 在 2 月 10 日先改成 64 天。輸入日期就能算到期日，並說明哪些網站要處理、怎麼改成自動更新。">
+<meta property="og:url" content="https://chccd.github.io/news_ssl_100_days.html">
+<meta property="og:image" content="https://chccd.github.io/images/n04.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "SSL 憑證效期縮短，網站要準備什麼", "description": "2027 年 3 月 15 日起，新發出的 SSL 憑證最長只有 100 天，Let’s Encrypt 在 2 月 10 日先改成 64 天。輸入日期就能算到期日，並說明哪些網站要處理、怎麼改成自動更新。", "image": "https://chccd.github.io/images/n04.jpg", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/news_ssl_100_days.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "最新訊息", "item": "https://chccd.github.io/news.html"}, {"@type": "ListItem", "position": 3, "name": "SSL 憑證效期縮短，網站要準備什麼", "item": "https://chccd.github.io/news_ssl_100_days.html"}]}</script>
+<style>.fr{display:block;width:100%;height:345px;border:1px solid #101010}@media(max-width:600px){.fr{height:440px}}@media(max-width:330px){.fr{height:495px}}@media(max-width:600px){.prose table{min-width:0}.prose td,.prose th{padding-left:8px;padding-right:8px}.prose td code{overflow-wrap:anywhere}}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="news.html">最新訊息</a> / 主機</nav>
+<h1 class="phrase">SSL 憑證效期縮短，網站要準備什麼</h1>
+</div>
+</div>
+
+<main id="main">
+<article class="art sec">
+<aside class="side"><dl><dt>整理</dt><dd>文網</dd><dt>日期</dt><dd><time datetime="2026-12-30">2026-12-30</time></dd></dl><nav class="toc" aria-label="本頁目錄"><strong>本頁目錄</strong><a href="#dates">什麼時候改</a><a href="#who">你的網站要不要處理</a><a href="#buy">付費憑證還買得到一年嗎</a><a href="#auto">已經用 certbot 的檢查方法</a><a href="#expiry">查憑證哪一天到期</a><a href="#todo">2 月以前做完這些</a><a href="#source">參考資料</a></nav></aside>
+<div class="prose">
+<p>SSL 憑證就是讓網址變成 https 的那張證明。憑證過期，訪客會看到「你的連線不是私人連線」，多數人會直接離開。</p>
+<p>2027 年 3 月 15 日起，新發出的憑證最長只能用 100 天，付費的也一樣。每年手動換一次的做法，之後行不通了。選日期算算看：</p>
+<iframe class="fr" title="憑證到期日計算" src="demo/ssl-days.html"></iframe>
+
+<h2 id="dates">什麼時候改</h2>
+<p>所有公開網站使用的憑證：</p>
+<div class="tw"><table>
+<thead><tr><th>憑證發出的日期</th><th>最長天數</th></tr></thead>
+<tbody>
+<tr><td>2026 年 3 月 15 日起（現在）</td><td>200 天</td></tr>
+<tr><td>2027 年 3 月 15 日起</td><td><strong>100 天</strong></td></tr>
+<tr><td>2029 年 3 月 15 日起</td><td>47 天</td></tr>
+</tbody>
+</table></div>
+<p>免費的 Let’s Encrypt 有自己的時間表，而且更早：</p>
+<div class="tw"><table>
+<thead><tr><th>憑證發出的日期</th><th>預設天數</th></tr></thead>
+<tbody>
+<tr><td>現在</td><td>90 天</td></tr>
+<tr><td>2027 年 2 月 10 日起</td><td><strong>64 天</strong></td></tr>
+<tr><td>2028 年 2 月 16 日起</td><td>45 天</td></tr>
+</tbody>
+</table></div>
+<p>已經發出的憑證不受影響，可以用到原本的到期日。</p>
+
+<h2 id="who">你的網站要不要處理</h2>
+<div class="tw"><table>
+<thead><tr><th>目前的做法</th><th>要做什麼</th></tr></thead>
+<tbody>
+<tr><td>GitHub Pages、Cloudflare 這類平台代管</td><td>平台會自動更新，不用處理</td></tr>
+<tr><td>虛擬主機附的免費憑證</td><td>問主機商是不是自動更新</td></tr>
+<tr><td>自己的主機，用 certbot 這類工具</td><td>檢查排程，看下一段</td></tr>
+<tr><td><strong>付費買憑證，手動上傳</strong></td><td><strong>最需要改。</strong>一年要換好幾次，請改成自動更新</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="buy">付費憑證還買得到一年嗎</h2>
+<p>可以付一年的費用，但不會拿到一張用一年的憑證，中間要換好幾次。續約前先問清楚兩件事：中間換發要不要加錢，能不能自動更新。</p>
+<p>只是要讓網址變成 https，免費憑證的加密效果和付費的一樣。</p>
+
+<h2 id="auto">已經用 certbot 的檢查方法</h2>
+<p>先測試自動更新能不能成功，這個指令不會真的換掉憑證：</p>
+<pre><code>sudo certbot renew --dry-run</code></pre>
+<p>再檢查排程。如果寫的是「每 60 天執行一次」，憑證縮短到 45 天時一定會過期。改成<strong>每天執行</strong>，工具自己會判斷要不要更新。</p>
+<p>更新成功之後，網站伺服器要重新載入，才會使用新憑證：</p>
+<pre><code>sudo certbot renew --deploy-hook "systemctl reload nginx"</code></pre>
+
+<h2 id="expiry">查憑證哪一天到期</h2>
+<p>在 Chrome 點網址左邊的圖示，選「已建立安全連線」，再點憑證就看得到。網站很多的話，用指令比較快：</p>
+<pre><code>echo | openssl s_client -connect example.com:443 \
+  -servername example.com 2&gt;/dev/null \
+  | openssl x509 -noout -issuer -enddate</code></pre>
+<p>別只查網站。郵件主機、後台、API 和子網域，也可能各有一張憑證。</p>
+
+<h2 id="todo">2 月以前做完這些</h2>
+<ol>
+<li>列出所有網址，寫下憑證是誰發的、哪一天到期、誰負責更新。</li>
+<li>手動更新的改成自動，或請主機商處理。</li>
+<li>另外設定到期提醒，剩 14 天就通知。Let’s Encrypt 已經不寄到期通知信了。</li>
+<li>換過一次之後，確認網站真的用了新憑證。</li>
+</ol>
+
+<h2 id="source">參考資料</h2>
+<ul>
+<li><a href="https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/" target="_blank" rel="noopener noreferrer nofollow">CA/Browser Forum：縮短憑證效期的決議</a></li>
+<li><a href="https://letsencrypt.org/2025/12/02/from-90-to-45" target="_blank" rel="noopener noreferrer nofollow">Let’s Encrypt：從 90 天縮短到 45 天</a></li>
+<li><a href="https://windowsforum.com/news/2027-tls-certificate-changes-100-day-limit-and-lets-encrypts-64-day-certificates.458531/" target="_blank" rel="noopener noreferrer nofollow">Windows Forum：2027 年憑證變更整理</a></li>
+</ul>
+</div>
+</article>
+<section class="sec" style="padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">接著看</h2>
+<div class="tiles">
+<a class="tile g" href="news_php_82_eol.html" style="grid-column:span 3">PHP 8.2 停止安全更新</a>
+<a class="tile s" href="example_countdown.html" style="grid-column:span 2">活動倒數計時</a>
+<a class="tile r" href="web_design_domain.html" style="grid-column:span 1">註冊網站域名</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+</body>
+</html>

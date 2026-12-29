@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP 8.2 停止安全更新：2026 年 12 月 31 日之後該升到哪一版｜文網</title>
+<meta name="description" content="PHP 8.2 的官方安全更新只到 2026 年 12 月 31 日。輸入版本就能查支援期限，並說明 WordPress、XOOPS 和自己寫的網站該升到哪一版，以及升級前要檢查的地方。">
+<link rel="canonical" href="https://chccd.github.io/news_php_82_eol.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="PHP 8.2 停止安全更新：2026 年 12 月 31 日之後該升到哪一版｜文網">
+<meta property="og:description" content="PHP 8.2 的官方安全更新只到 2026 年 12 月 31 日。輸入版本就能查支援期限，並說明 WordPress、XOOPS 和自己寫的網站該升到哪一版，以及升級前要檢查的地方。">
+<meta property="og:url" content="https://chccd.github.io/news_php_82_eol.html">
+<meta property="og:image" content="https://chccd.github.io/images/n06.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "PHP 8.2 停止安全更新，網站該升到哪一版", "description": "PHP 8.2 的官方安全更新只到 2026 年 12 月 31 日。輸入版本就能查支援期限，並說明 WordPress、XOOPS 和自己寫的網站該升到哪一版，以及升級前要檢查的地方。", "image": "https://chccd.github.io/images/n06.jpg", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/news_php_82_eol.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "最新訊息", "item": "https://chccd.github.io/news.html"}, {"@type": "ListItem", "position": 3, "name": "PHP 8.2 停止安全更新，網站該升到哪一版", "item": "https://chccd.github.io/news_php_82_eol.html"}]}</script>
+<style>.fr{display:block;width:100%;height:370px;border:1px solid #101010}@media(max-width:700px){.fr{height:370px}}@media(max-width:400px){.fr{height:490px}}@media(max-width:600px){.prose table{min-width:0}.prose td,.prose th{padding-left:8px;padding-right:8px}.prose td code{overflow-wrap:anywhere}}</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="news.html">最新訊息</a> / PHP</nav>
+<h1 class="phrase">PHP 8.2 停止安全更新，網站該升到哪一版</h1>
+</div>
+</div>
+
+<main id="main">
+<article class="art sec">
+<aside class="side"><dl><dt>整理</dt><dd>文網</dd><dt>日期</dt><dd><time datetime="2026-12-30">2026-12-30</time></dd></dl><nav class="toc" aria-label="本頁目錄"><strong>本頁目錄</strong><a href="#dates">各版本支援到什麼時候</a><a href="#check">怎麼查自己的版本</a><a href="#risk">不升級會怎樣</a><a href="#which">該升到哪一版</a><a href="#code">舊程式最容易壞的地方</a><a href="#steps">升級的順序</a><a href="#source">參考資料</a></nav></aside>
+<div class="prose">
+<p>PHP 官方對 8.2 版的安全更新，到 2026 年 12 月 31 日為止。之後再發現漏洞，官方不會再修。網站不會在元旦突然壞掉，但會一天比一天危險。</p>
+<p>大部分網站建議升到 <strong>8.4 或 8.5</strong>。先輸入你的版本查一查：</p>
+<iframe class="fr" title="PHP 版本支援期限查詢" src="demo/php-version.html"></iframe>
+
+<h2 id="dates">各版本支援到什麼時候</h2>
+<div class="tw"><table>
+<thead><tr><th>版本</th><th>官方安全更新到</th><th>建議</th></tr></thead>
+<tbody>
+<tr><td>8.1 以前</td><td>已經停止</td><td>盡快升級</td></tr>
+<tr><td>8.2</td><td>2026 年 12 月 31 日</td><td>現在安排升級</td></tr>
+<tr><td>8.3</td><td>2027 年 12 月 31 日</td><td>可以用，但一年後又要升</td></tr>
+<tr><td>8.4</td><td>2028 年 12 月 31 日</td><td><strong>多數網站適合</strong></td></tr>
+<tr><td>8.5</td><td>2029 年 12 月 31 日</td><td><strong>程式和外掛都支援的話，選這個</strong></td></tr>
+<tr><td>8.6</td><td>2030 年 12 月 31 日</td><td>11 月才推出，先在測試站試</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="check">怎麼查自己的版本</h2>
+<p>主機的控制台通常看得到。也可以新增一個檔案，用瀏覽器打開：</p>
+<pre><code>&lt;?php
+echo PHP_VERSION;</code></pre>
+<p>看完就把檔案刪掉，不要讓別人知道你的版本。在終端機執行 <code>php -v</code> 也能查，但它顯示的版本，有時候和網站實際使用的不同。</p>
+
+<h2 id="risk">不升級會怎樣</h2>
+<p>2026 年 10 月就有一個例子。PHP2Shell 是兩個重大漏洞，攻擊者不用登入，就能在網站主機上執行程式，而且已經有人拿來攻擊。</p>
+<p>官方在 10 月 21 日推出 8.2.35、8.3.36、8.4.27 和 8.5.12 修正。<strong>8.1 以前的版本，沒有推出官方修正版。</strong>明年再發生一次，8.2 也會在沒有修正的那一邊。</p>
+<h3>有例外：作業系統自己修</h3>
+<p>Debian 12 內建的就是 PHP 8.2，Debian 會自己繼續修補到 2028 年 6 月 30 日。你的 PHP 如果是從這裡安裝的，就沒有那麼急。Docker 官方的 PHP 8.2 映像檔沒有這種保障。</p>
+<p>不確定的話，直接問主機商：<strong>「我的 PHP 是誰在修補，修到什麼時候？」</strong></p>
+
+<h2 id="which">該升到哪一版</h2>
+<div class="tw"><table>
+<thead><tr><th>網站</th><th>可以用的版本</th><th>先注意</th></tr></thead>
+<tbody>
+<tr><td>WordPress</td><td>官方建議 8.3 以上</td><td>先更新外掛和佈景，再換 PHP</td></tr>
+<tr><td>XOOPS 2.7.4</td><td>8.2 到 8.5</td><td>2.7 換成 Smarty 4，舊佈景可能要改</td></tr>
+<tr><td>XOOPS 2.5 系列</td><td>官方說明寫 7.4 以上，建議 8.1 以上</td><td>沒有寫明支援 8.4、8.5。長期建議升到 2.7，升級前先執行 <code>upgrade/preflight.php</code></td></tr>
+<tr><td>自己寫的 PHP</td><td>8.4 或 8.5</td><td>照下面的清單檢查程式</td></tr>
+</tbody>
+</table></div>
+<p>XOOPS 的麻煩通常不在核心，而在模組。舊模組要一個一個測，尤其是新增、修改資料和上傳檔案的功能。</p>
+
+<h2 id="code">舊程式最容易壞的地方</h2>
+<p>從 PHP 7 升上來，影響最大的是這幾項：</p>
+<div class="tw"><table>
+<thead><tr><th>寫法</th><th>升級後</th></tr></thead>
+<tbody>
+<tr><td><code>0 == 'news'</code></td><td>PHP 7 是成立，PHP 8 變成不成立。分類、權限的判斷可能跑錯，而且不會出現錯誤訊息</td></tr>
+<tr><td><code>each()</code>、<code>create_function()</code></td><td>已經移除，執行到就停住</td></tr>
+<tr><td><code>get_magic_quotes_gpc()</code></td><td>已經移除，很多老程式都有</td></tr>
+<tr><td><code>count($x)</code>，但 <code>$x</code> 不是陣列</td><td>直接停住</td></tr>
+<tr><td>讀取不存在的陣列欄位</td><td>多出警告。如果網站會顯示錯誤，版面會跑掉</td></tr>
+</tbody>
+</table></div>
+<p>第一項最難發現。搜尋程式裡拿 <code>0</code> 和文字比較的地方，改成三個等號：</p>
+<pre><code>// 舊寫法：PHP 7 和 PHP 8 的結果不同
+if ($type == 0) { … }
+
+// 先決定型別，再用三個等號
+if ((string) $type === '0') { … }</code></pre>
+<p>從 8.2 升到 8.4 的變化比較小。留意 <code>round()</code> 的四捨五入修正過，少數金額可能差一點；用 PHP 收信的 IMAP 功能，8.4 起要另外安裝。</p>
+
+<h2 id="steps">升級的順序</h2>
+<ol>
+<li>備份檔案和資料庫，並確定備份還原得回來。</li>
+<li>複製一份到測試站，在測試站升級。</li>
+<li>先更新程式、外掛、模組和佈景，再換 PHP 版本。</li>
+<li>打開錯誤紀錄，把首頁、登入、表單、購物車、後台都走一遍。</li>
+<li>選人少的時段更新正式網站，保留切回舊版的方法。</li>
+<li>隔天再看一次錯誤紀錄。</li>
+</ol>
+
+<h2 id="source">參考資料</h2>
+<ul>
+<li><a href="https://www.php.net/supported-versions.php" target="_blank" rel="noopener noreferrer nofollow">PHP 官方：支援中的版本</a></li>
+<li><a href="https://www.php.net/manual/en/migration80.incompatible.php" target="_blank" rel="noopener noreferrer nofollow">PHP 官方：升級到 8.0 的不相容變更</a></li>
+<li><a href="https://www.php.net/manual/en/migration84.incompatible.php" target="_blank" rel="noopener noreferrer nofollow">PHP 官方：升級到 8.4 的不相容變更</a></li>
+<li><a href="https://www.helpnetsecurity.com/2026/10/21/php2shell-php-vulnerabilities-patched-cve-2026-109618-cve-2026-109619/" target="_blank" rel="noopener noreferrer nofollow">Help Net Security：PHP2Shell 漏洞</a></li>
+<li><a href="https://wordpress.org/about/requirements/" target="_blank" rel="noopener noreferrer nofollow">WordPress：主機需求</a></li>
+<li><a href="https://xoops.org/modules/publisher/item.php?itemid=6140" target="_blank" rel="noopener noreferrer nofollow">XOOPS：2.7.4 發布說明</a></li>
+<li><a href="https://github.com/XOOPS/XoopsCore25/blob/master/release_notes.txt" target="_blank" rel="noopener noreferrer nofollow">XOOPS：2.5 系列版本說明</a></li>
+<li><a href="https://wz-it.com/en/blog/php-8-2-end-of-life-application-compatibility-upgrade/" target="_blank" rel="noopener noreferrer nofollow">WZ-IT：各作業系統對 PHP 8.2 的支援</a></li>
+</ul>
+</div>
+</article>
+<section class="sec" style="padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">接著看</h2>
+<div class="tiles">
+<a class="tile g" href="news_accessibility_115.html" style="grid-column:span 3">無障礙新規範</a>
+<a class="tile s" href="news_nodejs_json_parse.html" style="grid-column:span 2">Node.js 26 重大漏洞</a>
+<a class="tile r" href="web_design_update.html" style="grid-column:span 1">網站維護</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+</body>
+</html>

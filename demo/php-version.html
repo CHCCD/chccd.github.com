@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHP 版本檢查示範</title>
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;background:#fff;color:#101010;font:500 16px/1.7 Archivo,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+:focus-visible{outline:3px solid #007a4f;outline-offset:3px}
+h2{margin:0 0 12px;font-size:19px;line-height:1.5}p{margin:0 0 12px}
+label.f{display:block;font-weight:700}
+.in{display:block;width:100%;max-width:340px;height:48px;margin-top:6px;padding:0 14px;border:1px solid #101010;border-radius:0;background:#fff;color:#101010;font:inherit;font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:16px 24px;margin:0 0 20px}.row label{flex:1 1 220px}.row .in{max-width:none}
+.res{padding:20px;color:#fff;background:#007a4f}.res.w{background:#7a5200}.res.b{background:#a02c12}.res.n{color:#101010;background:#e3ece8}
+.res b.big{display:block;margin-bottom:6px;font-size:24px;line-height:1.4}.res p:last-child{margin:0}
+.q{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}.q button{min-height:44px;padding:0 16px;border:1px solid #101010;background:#fff;color:#101010;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<label class="f">輸入 PHP 版本<input class="in" id="v" value="8.2.37" autocomplete="off" spellcheck="false" maxlength="40"></label>
+<div class="q"><button type="button">7.4.33</button><button type="button">8.1.34</button><button type="button">8.2.20</button><button type="button">8.4.29</button></div>
+<div class="res" id="r" role="status"></div>
+<script>
+const END={'8.2':[2026,'8.2.35'],'8.3':[2027,'8.3.36'],'8.4':[2028,'8.4.27'],'8.5':[2029,'8.5.12'],'8.6':[2030,'8.6.0']};
+const v=document.getElementById('v'),r=document.getElementById('r');
+const show=(c,t,...p)=>{r.className='res '+c;r.replaceChildren();const b=document.createElement('b');b.className='big';b.textContent=t;r.append(b,...p.map(x=>{const e=document.createElement('p');e.textContent=x;return e}))};
+function run(){
+  const m=v.value.trim().match(/^(?:php\s*)?(\d+)\.(\d+)(?:\.(\d+))?(.*)$/i);
+  if(!m)return show('n','請輸入版本，例如 8.2.37');
+  const k=m[1]+'.'+m[2],n=+m[1]*100+ +m[2],e=END[k],os=/deb|ubuntu|el\d|\+/i.test(m[4]);
+  if(os)return show('w','這是作業系統提供的 PHP','修補紀錄和官方編號不同，不能只看數字。請問主機商，這個版本修補到什麼時候。');
+  if(n<802)return show('b','官方早已停止更新','PHP '+k+' 沒有官方安全更新，2026 年 10 月的 PHP2Shell 漏洞也沒有推出官方修正版。建議盡快升級。');
+  if(!e)return show('n','查不到這個版本','這裡只整理到 PHP 8.6。');
+  const over=Date.now()>=Date.UTC(e[0]+1,0,1),old=m[3]!==undefined&&+m[3]<+e[1].split('.')[2];
+  const d='官方安全更新到 '+e[0]+' 年 12 月 31 日。';
+  if(old)return show('b','有已知的重大漏洞，請馬上更新','至少要更新到 '+e[1]+'。',over?'PHP '+k+' 也已經停止支援，建議直接升到 8.4 或 8.5。':d);
+  if(over)return show('b','官方已停止更新','PHP '+k+' 的安全更新在 '+e[0]+' 年 12 月 31 日結束。建議升到 8.4 或 8.5。');
+  if(k==='8.2')return show('w','即將停止更新',d,'建議升到 8.4 或 8.5。');
+  show('','還在官方支援期間',d,m[3]===undefined?'再確認最後一碼，至少要 '+e[1]+'。':'記得持續更新最後一碼。');
+}
+v.oninput=run;document.querySelectorAll('.q button').forEach(b=>b.onclick=()=>{v.value=b.textContent;run()});run();
+</script>
+</body>
+</html>
