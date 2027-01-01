@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML &lt;output&gt; 標籤介紹：用法、屬性與分帳計算機範例｜文網</title>
+<meta name="description" content="HTML 的 &lt;output&gt; 標籤用來顯示計算或操作的結果。介紹 for、form、name 三個屬性，說明它和 span、唯讀欄位的差別，附可操作的分帳計算機和 JavaScript 原始碼。">
+<link rel="canonical" href="https://chccd.github.io/example_output_element.html">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="文網前端實作範例庫">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="HTML &lt;output&gt; 標籤介紹：用法、屬性與分帳計算機範例｜文網">
+<meta property="og:description" content="HTML 的 &lt;output&gt; 標籤用來顯示計算或操作的結果。介紹 for、form、name 三個屬性，說明它和 span、唯讀欄位的差別，附可操作的分帳計算機和 JavaScript 原始碼。">
+<meta property="og:url" content="https://chccd.github.io/example_output_element.html">
+<meta property="og:image" content="https://chccd.github.io/images/n07.jpg">
+<meta name="theme-color" content="#0b1512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap">
+<link rel="stylesheet" href="css/site.css?v=18e979aa">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "HTML output 標籤，顯示計算結果", "description": "HTML 的 <output> 標籤用來顯示計算或操作的結果。介紹 for、form、name 三個屬性，說明它和 span、唯讀欄位的差別，附可操作的分帳計算機和 JavaScript 原始碼。", "image": "https://chccd.github.io/images/n07.jpg", "datePublished": "2027-01-01", "author": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "publisher": {"@type": "Organization", "name": "文網", "url": "https://chccd.github.io/", "logo": "https://chccd.github.io/images/logo.svg"}, "mainEntityOfPage": "https://chccd.github.io/example_output_element.html", "inLanguage": "zh-Hant-TW"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "文網前端實作範例庫", "item": "https://chccd.github.io/"}, {"@type": "ListItem", "position": 2, "name": "顯示計算結果的 output", "item": "https://chccd.github.io/example_output_element.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<div class="top">
+<header class="bar sec">
+<a class="brand" href="index.html"><img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN"><span>前端實作範例庫</span></a>
+<nav class="tabsnav" aria-label="主選單"><a class="tile g" href="index.html#examples" aria-current="page">範例總覽</a><a class="tile s" href="article.html">技術文章</a><a class="tile r" href="visit_web_design_tutorial_sites.html">學習資源</a><a class="tile gd" href="https://github.com/CHCCD/chccd.github.com">GitHub</a></nav>
+<button class="burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="m-top"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path class="m" d="M3 7.5h24M3 15h24M3 22.5h24"/><path class="x" d="M6 6l18 18M24 6L6 24"/></svg></button>
+</header>
+<nav class="drop" id="m-top" aria-label="手機選單" hidden><a href="index.html#examples">範例總覽</a><a href="article.html">技術文章</a><a href="visit_web_design_tutorial_sites.html">學習資源</a><a href="https://github.com/CHCCD/chccd.github.com">GitHub 原始碼</a><a href="about.html">關於文網</a><a href="contact_us.html">聯絡我們</a></nav>
+<div class="lead big demo sec">
+<nav class="crumb" aria-label="所在位置"><a class="lk" href="index.html#examples">範例總覽</a> / HTML 標籤</nav>
+<h1 class="phrase">HTML output 標籤，<wbr>顯示計算結果</h1>
+<p>改金額或人數，看每人要付多少。再按「重設」和「看送出的資料」，認識 output 的特性。</p>
+</div>
+</div>
+
+<main id="main">
+<section class="demo-box sec" aria-label="示範">
+<div class="demo-in">
+<iframe title="顯示計算結果的 output示範" class="tall" style="--mh:590px" height="480" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&quot;zh-Hant-TW&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&amp;amp;family=JetBrains+Mono:wght@500;700&amp;amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;amp;display=swap&quot;&gt;&lt;style&gt;*{box-sizing:border-box}body{margin:0;padding:28px;background:#fff;color:#101010;font:500 17px/1.7 Archivo,&quot;Noto Sans TC&quot;,&quot;Microsoft JhengHei&quot;,sans-serif}:focus-visible{outline:3px solid #17c489;outline-offset:3px}&lt;/style&gt;&lt;style&gt;
+output {
+  display: block; /* 預設和 span 一樣排在文字裡 */
+  font-size: 48px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums; /* 數字等寬，更新時不會左右跳 */
+}
+&lt;/style&gt;&lt;style&gt;body{background:#dfe9e4}form{max-width:680px;margin:0 auto;padding:28px;background:#fff;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}label{display:block;margin-bottom:4px;font-weight:700}input,select{width:100%;height:52px;padding:0 12px;border:2px solid #101010;border-radius:0;background:#fff;color:#101010;font:inherit;font-size:19px}.r,.b,#sent{grid-column:1/-1}.r{padding:16px 20px;background:#0b1512;color:#fff}.r label{margin:0}output{line-height:1.3}.b{display:flex;flex-wrap:wrap;gap:10px}button{min-height:48px;padding:0 20px;border:0;background:#007a4f;color:#fff;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer}#see{background:#101010}#sent{margin:0;min-height:3.4em;overflow-wrap:anywhere}@media(max-width:560px){body{padding:12px}form{padding:18px 16px;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.f:first-child{grid-column:1/-1}output{font-size:36px}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;form id=&quot;split&quot;&gt;&lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;total&quot;&gt;總金額&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;total&quot; name=&quot;total&quot; value=&quot;2400&quot; min=&quot;0&quot; inputmode=&quot;numeric&quot;&gt;&lt;/div&gt;&lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;people&quot;&gt;人數&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;people&quot; name=&quot;people&quot; value=&quot;4&quot; min=&quot;1&quot; inputmode=&quot;numeric&quot;&gt;&lt;/div&gt;&lt;div class=&quot;f&quot;&gt;&lt;label for=&quot;rate&quot;&gt;服務費&lt;/label&gt;&lt;select id=&quot;rate&quot; name=&quot;rate&quot;&gt;&lt;option value=&quot;0&quot;&gt;不收&lt;/option&gt;&lt;option value=&quot;10&quot; selected&gt;10%&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;div class=&quot;r&quot;&gt;&lt;label for=&quot;each&quot;&gt;每人付&lt;/label&gt;&lt;output id=&quot;each&quot; name=&quot;each&quot; for=&quot;total people rate&quot;&gt;660 元&lt;/output&gt;&lt;/div&gt;&lt;div class=&quot;b&quot;&gt;&lt;button type=&quot;reset&quot;&gt;重設&lt;/button&gt;&lt;button type=&quot;button&quot; id=&quot;see&quot;&gt;看送出的資料&lt;/button&gt;&lt;/div&gt;&lt;p id=&quot;sent&quot; role=&quot;status&quot;&gt;&lt;/p&gt;&lt;/form&gt;&lt;script&gt;
+const form = document.querySelector(&#x27;#split&#x27;);
+const { total, people, rate, each } = form.elements; // output 也拿得到
+
+function update() {
+  const money = Number(total.value);
+  const count = Number(people.value);
+  const ok = money &gt; 0 &amp;&amp; Number.isInteger(count) &amp;&amp; count &gt; 0;
+
+  // 先乘成整數再除，避免小數誤差多收一元
+  each.value = ok
+    ? Math.ceil(money * (100 + Number(rate.value)) / (100 * count)).toLocaleString(&#x27;zh-TW&#x27;) + &#x27; 元&#x27;
+    : &#x27;請填金額和人數&#x27;;
+}
+
+form.addEventListener(&#x27;input&#x27;, update);
+update(); // 有些瀏覽器重新整理後會保留填過的數字，所以先算一次
+&lt;/script&gt;&lt;script&gt;document.addEventListener(&quot;click&quot;,function(e){if(e.target.closest(&quot;a&quot;))e.preventDefault()});const sent=document.querySelector(&#x27;#sent&#x27;);document.querySelector(&#x27;#see&#x27;).onclick=()=&gt;{sent.textContent=&#x27;會送出：&#x27;+new URLSearchParams(new FormData(form))+&#x27;。裡面沒有 each，也就是 output 的結果。&#x27;};form.addEventListener(&#x27;input&#x27;,()=&gt;sent.textContent=&#x27;&#x27;);form.addEventListener(&#x27;reset&#x27;,()=&gt;sent.textContent=&#x27;&#x27;);form.onsubmit=e=&gt;e.preventDefault();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+</div>
+</section>
+
+<section class="sec" style="padding-top:104px">
+<div class="code-h">
+<h2 class="h2s">原始碼</h2>
+<div class="code-t"><div class="code-t" role="tablist" aria-label="選擇檔案"><button type="button" role="tab" id="t0" aria-controls="c0" aria-selected="false" tabindex="-1">HTML</button><button type="button" role="tab" id="t1" aria-controls="c1" aria-selected="true" tabindex="0">CSS</button><button type="button" role="tab" id="t2" aria-controls="c2" aria-selected="false" tabindex="-1">JS</button></div><button type="button" class="copy">複製</button><span class="copy-s skip" role="status"></span></div>
+</div>
+<pre class="code" id="c0" role="tabpanel" aria-labelledby="t0" tabindex="0" hidden><code>&lt;form id="split"&gt;
+  &lt;label for="total"&gt;總金額&lt;/label&gt;
+  &lt;input type="number" id="total" name="total" value="2400" min="0" inputmode="numeric"&gt;
+
+  &lt;label for="people"&gt;人數&lt;/label&gt;
+  &lt;input type="number" id="people" name="people" value="4" min="1" inputmode="numeric"&gt;
+
+  &lt;label for="rate"&gt;服務費&lt;/label&gt;
+  &lt;select id="rate" name="rate"&gt;
+    &lt;option value="0"&gt;不收&lt;/option&gt;
+    &lt;option value="10" selected&gt;10%&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;label for="each"&gt;每人付&lt;/label&gt;
+  &lt;output id="each" name="each" for="total people rate"&gt;660 元&lt;/output&gt;
+
+  &lt;button type="reset"&gt;重設&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<pre class="code" id="c1" role="tabpanel" aria-labelledby="t1" tabindex="0"><code>output {
+  display: block; /* 預設和 span 一樣排在文字裡 */
+  font-size: 48px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums; /* 數字等寬，更新時不會左右跳 */
+}</code></pre>
+<pre class="code" id="c2" role="tabpanel" aria-labelledby="t2" tabindex="0" hidden><code>const form = document.querySelector('#split');
+const { total, people, rate, each } = form.elements; // output 也拿得到
+
+function update() {
+  const money = Number(total.value);
+  const count = Number(people.value);
+  const ok = money &gt; 0 &amp;&amp; Number.isInteger(count) &amp;&amp; count &gt; 0;
+
+  // 先乘成整數再除，避免小數誤差多收一元
+  each.value = ok
+    ? Math.ceil(money * (100 + Number(rate.value)) / (100 * count)).toLocaleString('zh-TW') + ' 元'
+    : '請填金額和人數';
+}
+
+form.addEventListener('input', update);
+update(); // 有些瀏覽器重新整理後會保留填過的數字，所以先算一次</code></pre>
+<p class="note">示範另外加了字型、顏色和留白，功能只靠這裡的程式碼。</p>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">為什麼這樣寫</h2>
+<div class="why-l">
+<div><h3>告訴瀏覽器這是結果</h3><p>用 span 也能顯示數字，但瀏覽器只當成普通文字。output 表示「這是算出來的結果」，螢幕閱讀器會在數字改變時念出來。</p><code>&lt;output for=&quot;total people rate&quot;&gt;</code></div>
+<div><h3>重設時自動還原</h3><p>按下重設，金額和人數回到預設值，output 也會回到一開始的「660 元」，不用另外寫程式。</p><code>&lt;button type=&quot;reset&quot;&gt;</code></div>
+<div><h3>最常卡住的地方</h3><p>更新結果要用 value。如果改用 textContent，瀏覽器會把新數字當成預設值，按重設就回不去了。</p><code>each.value = &#x27;660 元&#x27;;</code></div>
+</div>
+</section>
+
+<section class="why sec" style="padding-top:112px">
+<h2 class="h2s">使用說明</h2>
+<div class="prose">
+<h3 id="what">output 是什麼</h3>
+<p><code>&lt;output&gt;</code> 是 HTML 內建的標籤，用來放計算的結果，或是使用者操作之後的結果。試算價格、計算 BMI、顯示拉桿目前的數字，都適合用它。</p>
+<p>它不會自己計算。算式還是要用 JavaScript 寫，output 負責顯示。</p>
+<h3 id="attr">三個屬性</h3>
+<div class="tw"><table>
+<thead><tr><th>屬性</th><th>用途</th><th>要不要寫</th></tr></thead>
+<tbody>
+<tr><td><code>for</code></td><td>寫出結果是由哪些欄位算出來的。填欄位的 <code>id</code>，多個用空格隔開</td><td>建議寫</td></tr>
+<tr><td><code>name</code></td><td>取名字，之後可以用 <code>form.elements.each</code> 找到它</td><td>要用程式存取時寫</td></tr>
+<tr><td><code>form</code></td><td>output 放在表單外面時，填表單的 <code>id</code>，把兩者連起來</td><td>放在表單裡面就不用</td></tr>
+</tbody>
+</table></div>
+<p>這裡的 <code>for</code> 和 <code>label</code> 的 <code>for</code> 不同。label 的只能填一個 <code>id</code>，output 的可以填很多個。</p>
+<h3 id="range">最簡單的用法：顯示拉桿的數字</h3>
+<p>拉桿本身不會顯示數字，旁邊放一個 output 就清楚了：</p>
+<pre class="code"><code>&lt;label for="size"&gt;字級&lt;/label&gt;
+&lt;input type="range" id="size" min="14" max="30" value="18"
+       oninput="this.nextElementSibling.value = this.value"&gt;
+&lt;output for="size"&gt;18&lt;/output&gt;</code></pre>
+<h3 id="diff">和其他標籤有什麼不同</h3>
+<div class="tw"><table>
+<thead><tr><th>標籤</th><th>適合放</th><th>會跟表單送出嗎</th><th>重設會還原嗎</th></tr></thead>
+<tbody>
+<tr><td><code>&lt;output&gt;</code></td><td>算出來的結果</td><td>不會</td><td>會</td></tr>
+<tr><td><code>&lt;span&gt;</code></td><td>沒有特別意思的文字</td><td>不會</td><td>不會</td></tr>
+<tr><td><code>&lt;input readonly&gt;</code></td><td>不能改，但要送出的資料</td><td>會</td><td>會</td></tr>
+<tr><td><code>&lt;meter&gt;</code></td><td>有範圍的數值，例如硬碟用了多少</td><td>不會</td><td>不會</td></tr>
+<tr><td><code>&lt;progress&gt;</code></td><td>工作完成了多少</td><td>不會</td><td>不會</td></tr>
+<tr><td><code>&lt;samp&gt;</code></td><td>引用程式執行後印出的文字，用在教學文章</td><td>不會</td><td>不會</td></tr>
+</tbody>
+</table></div>
+<h3 id="send">需要送出結果怎麼辦</h3>
+<p>output 的內容不會跟著表單送出。送出金額和人數，讓伺服器再算一次就好。價格一定要在伺服器重新計算，因為網頁上的數字，任何人都能改。</p>
+<h3 id="html">只能放文字嗎</h3>
+<ul>
+<li>標籤裡面可以放 <code>strong</code>、<code>span</code> 這類行內標籤，不能放 <code>p</code>、<code>div</code> 或 <code>ul</code>。</li>
+<li>用 <code>value</code> 更新時，內容一律當成文字。就算寫入 <code>&lt;b&gt;</code>，也會照字面顯示，不會變粗體。這樣也比較安全，不怕有人從欄位塞進程式碼。</li>
+</ul>
+<h3 id="a11y">螢幕閱讀器會怎麼念</h3>
+<p>瀏覽器會把 output 當成狀態訊息。內容改變時，螢幕閱讀器等目前的句子念完，再念出新的結果，不會打斷使用者，也不會移動游標。要讓這個功能正常，留意四件事：</p>
+<ul>
+<li>output 一開始就要放在網頁裡，再更新內容。等到有結果才插入標籤，可能不會念。</li>
+<li>內容簡短。整段說明放進去，每改一次數字就會從頭念一遍。</li>
+<li>不要把連結或按鈕放在裡面，念出來可能只剩文字。</li>
+<li>重要的結果，畫面上也要清楚看得到。2026 年 1 月的公開測試中，Mac 的 VoiceOver 搭配 Safari 念得不太穩定，iPhone 則正常。</li>
+</ul>
+<h3 id="float">小數誤差會多收一元</h3>
+<p>總金額 720 元加一成服務費，兩個人分，答案是 396 元。如果寫成 <code>720 * 1.1 / 2</code>，電腦會算出 396.00000000000006，無條件進位就變成 397 元。範例先乘成整數再除，就不會有這個問題。</p>
+<h3 id="related">相關範例</h3>
+<ul>
+<li><a href="example_quantity_stepper.html">購物車數量加減</a>：數量改變時更新小計。</li>
+<li><a href="example_money_chinese.html">金額轉大寫國字</a>：算完的金額寫成壹貳參。</li>
+<li><a href="example_form_validation.html">表單即時驗證</a>：先檢查欄位，再計算。</li>
+</ul>
+<h3 id="source">參考資料</h3>
+<ul>
+<li><a href="https://html.spec.whatwg.org/multipage/form-elements.html#the-output-element" target="_blank" rel="noopener noreferrer nofollow">HTML 標準：output 元素</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/output" target="_blank" rel="noopener noreferrer nofollow">MDN：output</a></li>
+<li><a href="https://adrianroselli.com/2026/01/live-region-support.html" target="_blank" rel="noopener noreferrer nofollow">Adrian Roselli：螢幕閱讀器對狀態訊息的支援測試</a></li>
+</ul>
+</div>
+</section>
+
+<section class="sec" style="padding-top:112px">
+<h2 class="h2s">瀏覽器支援</h2>
+<ul class="sup"><li>Chrome<b>10+</b></li><li>Edge<b>18+</b></li><li>Safari<b>7+</b></li><li>Firefox<b>4+</b></li></ul>
+<p>四大瀏覽器都支援很久了，可以放心使用。</p>
+</section>
+
+<section class="sec" style="padding-top:120px;padding-bottom:128px">
+<h2 class="h2s" style="margin-bottom:28px">再玩一個</h2>
+<div class="tiles">
+<a class="tile g" href="example_video_state.html" style="grid-column:span 3">影片按鈕自己換狀態</a>
+<a class="tile s" href="example_news_ticker.html" style="grid-column:span 2">可以暫停的公告跑馬燈</a>
+<a class="tile r" href="example_photo_lightbox.html" style="grid-column:span 1">點照片放大看</a>
+<a class="tile n" href="example_taiwan_phone.html" style="grid-column:2 / span 2">台灣電話格式檢查</a>
+<a class="tile gd" href="example_pagination.html" style="grid-column:span 3">會自動縮短的分頁</a>
+<a class="tile r" href="example_product_filter.html" style="grid-column:span 2">商品篩選，記在網址裡</a>
+<a class="tile s" href="example_form_draft.html" style="grid-column:span 2">表單打到一半不會不見</a>
+<a class="tile g full" href="example_roc_date.html" style="grid-column:span 2">民國年和西元年互換</a>
+</div>
+</section>
+</main>
+
+<footer class="foot sec" id="contact">
+<div class="foot-in">
+<img src="images/logo-light.svg" width="220" height="66" alt="文網 THE BEST DESIGN" loading="lazy">
+<address><a class="lk tel" href="tel:+88634681000">03-468-1000</a><a class="lk" href="mailto:admin@nc.com.tw">admin@nc.com.tw</a><a class="lk" href="https://goo.gl/maps/FXMG9cAh5RMx3VAFA" target="_blank" rel="noopener noreferrer nofollow">桃園市平鎮區環南路二段195號</a><a class="lk" href="contact_us.html">各服務據點電話</a></address>
+<nav aria-label="頁尾選單"><a class="lk" href="index.html#examples">範例總覽</a><a class="lk" href="service.html">服務介紹</a><a class="lk" href="article.html">技術文章</a><a class="lk" href="about.html">關於文網</a><a class="lk" href="news.html">最新訊息</a><a class="lk" href="contact_us.html">聯絡我們</a></nav>
+</div>
+<p class="legal"><span>© 2026 CHCCD Digital</span><a class="lk" href="https://findbiz.nat.gov.tw/fts/query/QueryBar/queryInit.do" target="_blank" rel="noopener noreferrer nofollow">統一編號 28499021</a><a class="lk" href="https://www.facebook.com/cadch.com.tw" rel="noopener noreferrer nofollow">Facebook</a><a class="lk" href="https://www.linkedin.com/in/cadch" rel="noopener noreferrer nofollow">LinkedIn</a></p>
+</footer>
+<script src="js/site.js?v=650cb4f4"></script>
+<script src="js/example.js?v=761b40c1"></script>
+</body>
+</html>
